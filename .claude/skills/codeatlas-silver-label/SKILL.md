@@ -5,7 +5,7 @@ description: Silver-label one frozen CodeAtlas real case (e.g. AR-02) in codeatl
 
 # CodeAtlas silver labelling
 
-Version: codeatlas-silver-label 1.1 (28 Nov 2026). Rule book: "CodeAtlas Labelling Guidelines v1 (Real Cases)"
+Version: codeatlas-silver-label 1.2 (29 Nov 2026). Rule book: "CodeAtlas Labelling Guidelines v1 (Real Cases)"
 (21 Nov 2026) and "CodeAtlas Silver Labelling Plan and Guidelines (FYP-1)" (28 Nov 2026). Where they differ, the
 Silver Plan wins only on who labels, where files go and the checks; every rule definition comes from v1.
 
@@ -49,6 +49,16 @@ Paths below: `C` = the case folder, `R` = `eval/repos/<repo>` (the local clone),
 7. Commits are made in the user's name with exactly the messages below and **no trailers** (no Co-Authored-By,
    no "Generated with"). Never force-push, never rewrite history.
 
+## 1a. Clarifications agreed 29 Nov 2026 (Saleha and Yusra)
+
+1. **C9 "modified":** any change inside a function's or method's body counts, including docstring or comment lines.
+   C9 is NOT_APPLICABLE only when no non-test function or method under the analysis root changed.
+2. **No-key cases** (no packet, so no `entities.csv`): find the changed functions from the diff at `H` yourself.
+   With no Jira key anywhere: C9 VIOLATED if any function changed, C1 and C6 INSUFFICIENT_EVIDENCE ("no scored
+   key"), and the verdict from section 3.5.
+3. **INDETERMINATE** = `relevant: []`, `no_match: false`, `confidence: unsure`, `note: "INDETERMINATE: <reason>"`.
+4. Rules stay case-free: never take an expected outcome for a specific case from anywhere but its own frozen files.
+
 ## 2. Before you start (stop and tell the user if any check fails)
 
 ```bash
@@ -62,6 +72,8 @@ python -c "import yaml"                              # PyYAML present (else: pip
 - `C/silver/<L>.draft.yaml` must not already be committed (`git log --oneline -- C/silver/<L>.draft.yaml`).
 - The clone must contain `H`: `git -C R cat-file -e H^{commit}`. Arrow and Spark heads are often not on the main
   branch: `git -C R fetch origin "+refs/pull/<pr_number>/head:refs/pull/<pr_number>/head"`.
+- Repo-wide searches must run locally: if `git grep` at `H` fails with "could not fetch ... from promisor remote"
+  or is very slow, stop and ask the user to run `python scripts/prefetch_cases.py --case <CASE_ID>` once.
 - Skill fingerprint for `silver.skill_sha256`: the `skill fingerprint` line printed by
   `python scripts/preflight_silver.py <L>` (sha256 with CRLF read as LF, so Windows and Linux agree). If the skill
   file is missing, stop: both labellers must use the committed copy.
@@ -72,7 +84,7 @@ Note the start time (UTC).
 
 Copy `eval/templates/silver.yaml` to `C/silver/<L>.draft.yaml` and fill: `case_id`, `labeller: <L>`,
 `labelled_on` (today), `minutes_spent: 0`, and under `silver:` `model` (your exact model id), `skill_version:
-codeatlas-silver-label 1.1`, `skill_sha256`, `drafted_at`. Leave `reviewer`, `reviewed_on` empty. Then work in
+codeatlas-silver-label 1.2`, `skill_sha256`, `drafted_at`. Leave `reviewer`, `reviewed_on` empty. Then work in
 this order; each step uses the one before.
 
 ### 3.1 Read the case
@@ -98,8 +110,10 @@ One entry per key in `case.yaml` `jira_links`, none added or dropped:
 
 ### 3.3 Semantic labels (v1 section 6) before the rules
 
-A case with no packet (the `no_key` cases, e.g. SP-03, SP-04) has no criteria: write `semantic: {criteria: []}` and
-find the changed functions for C9 from the diff in `files.json` and the code at `H`.
+A case with no packet (a `no_key` case) has no criteria: write `semantic: {criteria: []}`. It also has no
+`entities.csv`, so find the changed functions for C9 yourself from the diff in `files.json` and the file at `H`
+(read the file at `H` to see which function or method holds each changed line). Do not take the checker's
+"changed entities" for such a case: without `entities.csv` it cannot compute them.
 
 Label **every row of `packet/criteria.csv`, in order**. `criterion_id` copied exactly; `text` = the row's
 `criterion_text` copied exactly (YAML block scalar `|-` for multi-line text). Never rewrite, merge, split or invent
@@ -159,14 +173,16 @@ decide each, then VIOLATED if any is, else INSUFFICIENT_EVIDENCE if any is, else
 
 **C9.** Changed entities = functions and methods (not classes, not module-level code) that the PR adds or
 modifies in `.py` files under the analysis root, not in test files (`tests/` in the path, `test_*.py`, `*_test.py`,
-`conftest.py`), not deleted ones. An entity is explained when (a) a commit that touched it has a Jira key in its
+`conftest.py`), not deleted ones. Any change inside a function's or method's body counts as modifying it,
+**including docstring or comment lines**; the innermost function or method holding the changed line is the changed
+entity. An entity is explained when (a) a commit that touched it has a Jira key in its
 message (check with `git -C R log --format='%h %s' <merge_base_sha>..H -L:<name>:<file>` or the commits' diffs),
 and (b) for one of those keys it is in a `relevant` list of one of that key's criteria, or is a mechanical
 follow-on of such an entity (write "follows from <entity>" in the reason).
 
 | situation | C9 |
 | --- | --- |
-| no changed entities | NOT_APPLICABLE |
+| no non-test function or method under the analysis root changed | NOT_APPLICABLE |
 | some entity fails (a), or passes (a) but fails (b) for a key whose issue text you could label | VIOLATED, naming up to 3 entities and why |
 | none VIOLATED, but (b) cannot be judged for some entity (key not scored, issue text unavailable) | INSUFFICIENT_EVIDENCE |
 | every changed entity explained | SATISFIED |
