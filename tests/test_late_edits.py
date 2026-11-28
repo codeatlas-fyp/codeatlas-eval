@@ -32,7 +32,8 @@ def commits(*dates):
 def pool_row(pr, cat="requirement_changed", key=None, merged="2022-04-10T00:00:00Z", **kw):
     row = {"repo": "arrow", "pr_number": str(pr), "pr_url": f"u/{pr}", "merged_at": merged,
            "provisional_category": cat, "included": "yes", "keys_found": key or f"ARROW-{pr}",
-           "title": f"PR {pr}", "base_at_merge": "b", "head_at_merge": "h", "merge_base_sha": "m"}
+           "title": f"PR {pr}", "base_at_merge": "b", "head_at_merge": "h", "merge_base_sha": "m",
+           "key_locations": f"{key or f'ARROW-{pr}'}:commit+title"}
     row.update(kw)
     return row
 
@@ -101,6 +102,40 @@ class MainTests(unittest.TestCase):
             self.assertNotIn("#6", text)                     # a revert
             self.assertIn("1. arrow #1", text)
             self.assertEqual([(c["case_id"], c["pr_number"], c["set"]) for c in cases[2:]], [("AR-R02", "1", "rare")])
+
+    def test_a_late_edit_on_an_uncertain_key_is_listed_but_never_added(self):
+        # airflow #6805 (28 Nov 2026): AIRFLOW-6240 was only in the PR description, so prepare_packets.py could not
+        # score it. The row stays in the seeded order, marked, and --add takes the next row instead.
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            rows = [pool_row(1, key_locations="ARROW-1:body"), pool_row(2)]
+            for pr in (1, 2):
+                self.write_commits(tmp, pr, "2022-04-05T00:00:00Z")
+            issues = {k: {"changelog": {"histories": [edit("2022-04-06T00:00:00.000+0000")]}}
+                      for k in ("ARROW-1", "ARROW-2")}
+            order = le.seeded_order([("arrow", "1"), ("arrow", "2")])
+            text, cases = self.run_main(tmp, issues, rows, add=True)
+            self.assertIn("| arrow | #1 | ARROW-1 | late_edit |", text)   # still reported as a late edit
+            self.assertIn("#1 - not scorable: the late-edited key's link is uncertain", text)
+            self.assertNotIn("#2 - not scorable", text)
+            self.assertEqual([i for i, c in enumerate(order) if c[1] == "1"][0] + 1,
+                             int(text.split(". arrow #1")[0].split("\n")[-1]))      # order unchanged
+            self.assertEqual([(c["case_id"], c["pr_number"]) for c in cases], [("AR-R01", "2")])
+
+    def test_only_uncertain_late_edits_means_sandbox_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            self.write_commits(tmp, 1, "2022-04-05T00:00:00Z")
+            issues = {"ARROW-1": {"changelog": {"histories": [edit("2022-04-06T00:00:00.000+0000")]}}}
+            text, cases = self.run_main(tmp, issues, [pool_row(1, key_locations="ARROW-1:body")], add=True)
+            self.assertIn("has a scorable late-edited key, so C6 VIOLATED is covered only by the sandbox", text)
+            self.assertEqual(cases, [])
+
+    def test_scorable_and_late_keys(self):
+        self.assertEqual(le.scorable_keys({"key_locations": "A-1:body;A-2:title;A-3:commit+body"}), {"A-2", "A-3"})
+        self.assertEqual(le.scorable_keys({"key_locations": ""}), set())
+        self.assertEqual(le.late_keys("last commit x, merged y; edited A-1 t1, A-1 t2, A-2 t3"), {"A-1", "A-2"})
+        self.assertEqual(le.late_keys("no summary or description edit"), set())
 
     def test_unknown_history_is_never_a_late_edit(self):
         with tempfile.TemporaryDirectory() as tmp:
