@@ -1,0 +1,8 @@
+criterion_id,key,version_no,criterion_text
+AIRFLOW-6316:v1:ac1,AIRFLOW-6316,1,"Use sphinx render in tutorial.rst
+
+Recently we hard code in tutorial.rst which
+is hard to maintain, such as `set_upstream`
+is change to shift in tutorial.py but still
+in tutorial.rst."
+AIRFLOW-6316:v1:ac2,AIRFLOW-6316,1,Use sphinx is a better way.

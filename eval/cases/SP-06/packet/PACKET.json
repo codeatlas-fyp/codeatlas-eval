@@ -1,0 +1,21 @@
+{
+  "case_id": "SP-06",
+  "head_at_merge": "cb28f909e8b34f452ce84b2c9489d5ec4ed0523d",
+  "analysis_root": "python/pyspark",
+  "requirement_version": 1,
+  "keys_used": [
+    {
+      "key": "SPARK-37405",
+      "reconstruction_status": "reconstructed",
+      "criteria": 1
+    }
+  ],
+  "keys_skipped": [],
+  "entities": 9198,
+  "prepare_case_sha256": "4b4dba9913bd930740357c07d02ee62591e67d78ff8fe872652dcf204604a109",
+  "codeatlas_commit": "f168306b5e2666065feff50c799131caf3689f48",
+  "deleted_code": "entities are the code at head_at_merge; code the PR deleted is not a candidate",
+  "prepare_case_output": {
+    "SPARK-37405": "repo spark @ cb28f909e8b34f452ce84b2c9489d5ec4ed0523d\nentities.csv: 9198 entities (2917 in test files)\ncriteria.csv: 1 criteria for SPARK-37405 v1"
+  }
+}
