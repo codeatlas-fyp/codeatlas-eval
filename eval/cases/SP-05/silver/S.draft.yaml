@@ -1,0 +1,72 @@
+case_id: SP-05
+labeller: S
+labelled_on: '2026-11-29'
+labelling_guide_version: silver-v1
+minutes_spent: 0
+silver:
+  model: claude-opus-5-5
+  skill_version: codeatlas-silver-label 1.2
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: '2026-11-28T21:06:01Z'
+  draft_minutes: 0
+  reviewer: ''
+  reviewed_on: ''
+  changed_fields: []
+  overrides: []
+jira_links:
+- key: SPARK-38854
+  relevance: relevant
+  reason: Title at merge '[SPARK-38854][PYTHON][TEST] Improve the test coverage for pyspark/statcounter.py'; commit e1dd3e0582 'Increasing code coverage for statcounter' adds tests to test_statcounter.py, the issue's request.
+rules:
+  C1:
+    result: SATISFIED
+    reason: 'SPARK-38854 (reconstructed): only requirement edit is description at 2022-04-11T07:39:44Z, before the first commit 2022-04-11T14:42:02Z.'
+    source_record: sources/jira_SPARK-38854.json changelog.histories; sources/commits.json e1dd3e0582
+  C2:
+    result: SATISFIED
+    reason: Only changed file python/pyspark/tests/test_statcounter.py matches no governance_paths entry.
+    source_record: sources/files.json; sources/effective_policy.yaml governance_paths
+  C3:
+    result: ''
+    reason: ''
+    source_record: ''
+  C4:
+    result: ''
+    reason: ''
+    source_record: ''
+  C5:
+    result: NOT_APPLICABLE
+    reason: no CODEOWNERS file at the base commit
+    source_record: sources/CODEOWNERS_at_base.txt
+  C6:
+    result: SATISFIED
+    reason: 'SPARK-38854 (reconstructed): description edit 2022-04-11T07:39:44Z is before the last commit 2022-04-12T09:02:23Z.'
+    source_record: sources/jira_SPARK-38854.json changelog.histories; sources/commits.json 4d9a79a906
+  C7:
+    result: NOT_APPLICABLE
+    reason: no requirement asks for test evidence
+    source_record: sources/jira_SPARK-38854_at_cutoff.txt
+  C8:
+    result: ''
+    reason: ''
+    source_record: ''
+  C9:
+    result: NOT_APPLICABLE
+    reason: Only a test file (python/pyspark/tests/test_statcounter.py) changed; no non-test function or method changed.
+    source_record: sources/files.json
+overall_verdict:
+  verdict: PASS
+  reason: 'PASS: C1, C2, C6 SATISFIED; C5 and C9 NOT_APPLICABLE'
+semantic:
+  criteria:
+  - criterion_id: SPARK-38854:v1:ac1
+    text: "Improve the test coverage for pyspark/statcounter.py\r\n\r\nImprove the test coverage of statcounter.py."
+    relevant: []
+    related:
+    - python/pyspark/statcounter.py::StatCounter.mergeStats
+    - python/pyspark/statcounter.py::StatCounter.merge
+    - python/pyspark/statcounter.py::StatCounter.__init__
+    no_match: true
+    no_match_rationale: 'Criterion asks for more test coverage; tests are never relevant. Searched statcounter, StatCounter, mergeStats in python/pyspark/ at H: the only non-test code is python/pyspark/statcounter.py, which is the code under test (mergeStats/merge/__init__ exercised by the new tests, related) and does not itself carry out ''improve test coverage''.'
+    confidence: sure
+    note: 'C7 kept NOT_APPLICABLE: the issue asks to write tests, not for test evidence as a merge condition.'
