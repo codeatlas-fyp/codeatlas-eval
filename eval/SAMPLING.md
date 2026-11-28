@@ -96,8 +96,11 @@ evaluated on the challenge set (CH-11), not on the real pilot.
      only real way to see C6 VIOLATED. The last commit comes from the cached `eval/pool/raw/<repo>/<pr>/commits.json`
      and the issue from the cached REST copy or the mail archive; a row without them, or with an unknown edit
      history (created_text_only), is listed as unknown, never guessed. Late-edit rows are put in a seeded order
-     (seed 20261114) and `--add` appends the first as set `rare` with the next rare ID of its repo. The report is
-     `eval/results/late_requirement_edits.md`; if there is none, C6 VIOLATED is covered only by the sandbox.
+     (seed 20261114) and `--add` appends the first **scorable** one as set `rare` with the next rare ID of its repo.
+     Scorable means the late-edited key's link is not uncertain (not found only in the PR description), because
+     `prepare_packets.py` scores only verified keys. A row that is not scorable stays in the order, marked, and is
+     passed over; the order never changes. The report is `eval/results/late_requirement_edits.md`; if no row is
+     scorable, C6 VIOLATED is covered only by the sandbox.
 
      ```
      python scripts/sample_cases.py --extend
@@ -163,4 +166,5 @@ written to `eval/cases.csv`) is in `eval/results/dataset_integrity_fixes.md`.
 | 23 Nov 2026 | 9 cases (3/2/2/1/1, 3 per repo); reverts excluded from the draw and the dev case; seeded rare case added as set `rare`; one Airflow dev case | Dataset Plan (Final) and Sandbox and Rare-Case Plan, 21 Nov 2026, tasks 3 and 4 | (to sign off at task 1) |
 | 28 Nov 2026 | airflow #6241 and #6783 (AIRFLOW-3014, original and revert) recorded as case group G-01 | Open decision of 21 Nov, settled before the extension | Yusra, Saleha |
 | 28 Nov 2026 | Late-edit check for a C6 rare case (`late_requirement_edits.py`), result in `eval/results/late_requirement_edits.md` | Silver Labelling Plan (FYP-1), section 4 | (to agree) |
+| 28 Nov 2026 | Late-edit `--add` passes over rows whose late-edited key is uncertain; AF-R03 is the next scorable row in the unchanged seeded order (airflow #6805, the first, was dropped: AIRFLOW-6240 only in the PR description, no packet) | `prepare_packets.py` on AF-R03, 28 Nov 2026 | (to agree) |
 | 28 Nov 2026 | Draw extended from 9 to 24 cases (`--extend`, same seed, pools and rules; the 9 kept); rare cases from 1 to 3 (AF-R01, AF-R02 from the same seeded order). Pool sha256 in `eval/results/sampling_report_extend.md` | Silver Labelling Plan (FYP-1), 28 Nov 2026; silver labelling approved orally by the supervisor, Dr. Ali Zeeshan Ijaz, on 26 Nov 2026 | (to agree) |
