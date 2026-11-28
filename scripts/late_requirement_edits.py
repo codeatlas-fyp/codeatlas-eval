@@ -19,10 +19,15 @@ case (eval/dev_cases.csv) and in no case group with one of them:
 - late edit = a changelog entry that changes summary or description with last_commit < time <= merged_at.
 
 Rows with a late edit are put in a seeded order (seed 20261114: sorted by repo and PR number, then shuffled), fixed
-before anyone looks at them. The report lists every row with its status and reason. With --add the first one is
-appended to the cases file as set "rare" with the next rare ID of its repo (AF-R03, AR-R02, SP-R01 ...); freeze it
+before anyone looks at them. The report lists every row with its status and reason. With --add the first one in
+that order whose late-edited key is scorable is appended to the cases file as set "rare" with the next rare ID of its repo (AF-R03, AR-R02, SP-R01 ...); freeze it
 with freeze_case.py like any other case. If there is none, the report says so and C6 VIOLATED is covered only by the
 sandbox.
+
+Scorable: a key whose pool link status (links.pool_key_status, from where the key was found) is not "uncertain".
+prepare_packets.py scores only verified keys, so a late edit on a key found only in the PR description (airflow #6805,
+AIRFLOW-6240, 28 Nov 2026) can never show C6 VIOLATED. Such a row stays in the seeded order, marked "not scorable",
+and --add moves on to the next row; the order itself never changes.
 """
 
 from __future__ import annotations
@@ -38,6 +43,7 @@ import common
 from case_groups import group_of, is_revert, load_groups
 from common import EVAL, load_repos, read_csv, write_csv
 from jira_archive import CREATED_TEXT_ONLY, reconstruct_at
+from links import UNCERTAIN, parse_locations, pool_key_status
 from sample_cases import DEFAULT_REPOS, DEV_FILE, SEED, _case_fields, case_row
 
 LATE = "late_edit"
@@ -71,6 +77,19 @@ def seeded_order(candidates: list[tuple[str, str]], seed: int = SEED) -> list[tu
     order = sorted(candidates, key=lambda c: (c[0], int(c[1])))
     random.Random(seed).shuffle(order)
     return order
+
+
+def scorable_keys(row: dict[str, str]) -> set[str]:
+    """Keys of the row whose pool link status is not uncertain (found in a commit, the branch, the merge commit or the
+    title). A key with no recorded location counts as uncertain."""
+    where = parse_locations(row.get("key_locations", ""))
+    return {k for k, locs in where.items() if pool_key_status(locs) != UNCERTAIN}
+
+
+def late_keys(reason: str) -> set[str]:
+    """Keys named in a late_edit reason ('...; edited KEY time, KEY time')."""
+    _, _, edits = reason.partition("; edited ")
+    return {e.split()[0] for e in edits.split(", ") if e}
 
 
 def check_row(cfg: dict[str, Any], row: dict[str, str], raw_dir: Path) -> tuple[str, str]:
@@ -134,6 +153,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{repo} #{pr}: {status} - {why}")
 
     late = seeded_order([(r["repo"], r["pr"]) for r in results if r["status"] == LATE], a.seed)
+    reasons = {(r["repo"], r["pr"]): r["reason"] for r in results}
+    usable = [c for c in late if late_keys(reasons[c]) & scorable_keys(rows_by_key[c])]
     out = ["# Late requirement edits (C6 rare case)", "",
            f"Seed {a.seed}; repos {', '.join(a.repos)}. Requirement_changed pool rows, checked for a summary or "
            "description edit after the PR's last commit and before the merge (Silver Labelling Plan, section 4).", "",
@@ -147,16 +168,20 @@ def main(argv: list[str] | None = None) -> int:
     if counts[UNKNOWN]:
         none += (f" {counts[UNKNOWN]} row(s) could not be checked (status unknown above); run this on the machine "
                  "that holds eval/pool/raw/ before relying on that.")
-    out += [f"{i}. {r} #{pr}" for i, (r, pr) in enumerate(late, start=1)] or [none]
-    if late and a.add:
-        repo, pr = late[0]
+    out += [f"{i}. {r} #{pr}" + ("" if (r, pr) in usable else " - not scorable: the late-edited key's link is uncertain")
+            for i, (r, pr) in enumerate(late, start=1)] or [none]
+    if late and not usable:
+        out += ["", "None of the late-edit rows has a scorable late-edited key, so C6 VIOLATED is covered only by the "
+                "sandbox."]
+    elif usable and a.add:
+        repo, pr = usable[0]
         prefix = cfgs[repo]["case_prefix"]
         n = 1 + sum(r["set"] == "rare" and r["repo"] == repo for r in kept)
         new = case_row(rows_by_key[(repo, pr)], repo, f"{prefix}-R{n:02d}", "rare", cfgs[repo])
         write_csv(a.cases, [*kept, new], _case_fields())
         out += ["", f"Added: {new['case_id']} = {repo} #{pr} (set rare) to {a.cases.name}."]
-    elif late:
-        out += ["", f"First candidate: {late[0][0]} #{late[0][1]}. Run again with --add to add it as a rare case."]
+    elif usable:
+        out += ["", f"First candidate: {usable[0][0]} #{usable[0][1]}. Run again with --add to add it as a rare case."]
     a.report.parent.mkdir(parents=True, exist_ok=True)
     a.report.write_text("\n".join(out) + "\n", encoding="utf-8")
     print("\n".join(out[-3:]))
