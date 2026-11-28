@@ -1,0 +1,83 @@
+case_id: AR-08
+labeller: S
+labelled_on: '2026-11-29'
+labelling_guide_version: silver-v1
+minutes_spent: 0
+silver:
+  model: claude-opus-5-5
+  skill_version: codeatlas-silver-label 1.2
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: '2026-11-28T21:04:57Z'
+  draft_minutes: 0
+  reviewer: ''
+  reviewed_on: ''
+  changed_fields: []
+  overrides: []
+jira_links:
+- key: ARROW-16302
+  relevance: relevant
+  reason: 'Title at merge ''ARROW-16302: [C++] Null values in partitioning field for FilenamePartitioning''; commit 2c3cfb0b3e ''fix: use StripPrefix() for FilenamePartitioning'' fixes the null partition values the issue reports (C++ partition.cc).'
+rules:
+  C1:
+    result: SATISFIED
+    reason: 'ARROW-16302 (reconstructed): requirement edits description 2022-04-24T22:59:56Z and summary 2022-04-24T23:01:46Z, both before the first commit 2022-05-21T14:03:40Z.'
+    source_record: sources/jira_ARROW-16302.json changelog.histories; sources/commits.json 2c3cfb0b3e
+  C2:
+    result: SATISFIED
+    reason: Changed files under cpp/src/arrow/dataset, cpp/src/arrow/filesystem, python/pyarrow/dataset.py and python/pyarrow/tests/test_dataset.py match no governance_paths entry.
+    source_record: sources/files.json; sources/effective_policy.yaml governance_paths
+  C3:
+    result: ''
+    reason: ''
+    source_record: ''
+  C4:
+    result: ''
+    reason: ''
+    source_record: ''
+  C5:
+    result: NOT_APPLICABLE
+    reason: no CODEOWNERS file at the base commit
+    source_record: sources/CODEOWNERS_at_base.txt
+  C6:
+    result: SATISFIED
+    reason: 'ARROW-16302 (reconstructed): last requirement edit 2022-04-24T23:01:46Z (summary) is before the last commit 2022-05-26T08:06:35Z.'
+    source_record: sources/jira_ARROW-16302.json changelog.histories; sources/commits.json 718c924f1d
+  C7:
+    result: NOT_APPLICABLE
+    reason: no requirement asks for test evidence
+    source_record: sources/jira_ARROW-16302_at_cutoff.txt
+  C8:
+    result: ''
+    reason: ''
+    source_record: ''
+  C9:
+    result: VIOLATED
+    reason: 'Changed entity python/pyarrow/dataset.py::partitioning (removed comment ''# default flavor'' in its body) was changed only by commit 2c3cfb0b3e ''fix: use StripPrefix() for FilenamePartitioning'', whose message has no Jira key (fails a); it is also not in any relevant list.'
+    source_record: sources/commits.json 2c3cfb0b3e; git log -L:partitioning:python/pyarrow/dataset.py c544a8bb..718c924f
+overall_verdict:
+  verdict: REVIEW
+  reason: 'REVIEW: C9 VIOLATED'
+semantic:
+  criteria:
+  - criterion_id: ARROW-16302:v1:ac1
+    text: "[C++] Null values in partitioning field for FilenamePartitioning\r\n\r\nWhile using FilenamePartitioning, currently when we read a dataset, say from PyArrow, the partitioning field only has Null values."
+    relevant: []
+    related:
+    - python/pyarrow/dataset.py::partitioning
+    - python/pyarrow/dataset.py::dataset
+    - python/pyarrow/dataset.py::_filesystem_dataset
+    no_match: true
+    no_match_rationale: 'Searched FilenamePartitioning, StripPrefix, partitioning, flavor=''filename'' in python/ at H: dataset.py::partitioning only constructs the Cython FilenamePartitioning (_dataset.pyx); parsing partition values from filenames (the bug and fix) is C++ (cpp/src/arrow/dataset/partition.cc, StripPrefix in path_util.cc); no Python function carries it out.'
+    confidence: sure
+    note: ''
+  - criterion_id: ARROW-16302:v1:ac2
+    text: "The issue can be reproduced with the following code\r\n\r\n\r\n\r\n \r\n\r\n{code:python}\r\n\r\ntable = pa.table([\r\n\r\n            pa.array(range(20)), pa.array(np.random.randn(20)),\r\n\r\n            pa.array(np.repeat(['a', 'b'], 10))],\r\n\r\n            names=[\"f1\", \"f2\", \"part\"]\r\n\r\n        ) \r\n\r\n\r\n\r\npart = ds.partitioning(pa.schema([(\"part\", pa.string())]), flavor=\"filename\")\r\n\r\n\r\n\r\n# test is the directory where partitions are written\r\n\r\nds.write_dataset(\r\n\r\n            table, \"test\",\r\n\r\n            format=\"parquet\",  partitioning=part\r\n\r\n        )\r\n\r\n\r\n\r\nresult = ds.dataset(\r\n\r\n             \"test\",  format=\"parquet\", partitioning=part,\r\n\r\n         ).to_table(){code}\r\n\r\nThis results in something this:\r\n\r\n{code:python}\r\n\r\npyarrow.Table\r\n\r\nf1: int64\r\n\r\nf2: double\r\n\r\npart: string\r\n\r\n----\r\n\r\nf1: [[0,1,2,3,4,5,6,7,8,9],[10,11,12,13,14,15,16,17,18,19]]\r\n\r\nf2: [[-1.1753280347394899,-0.9640239222827617,0.7907247451009602,1.3667778347936321,0.005079832420686733,0.9024313772071855,-1.01618656608383,-1.1459911861999188,-0.7407261867306765,-0.012823499364722428],[0.29893685698088185,1.3907720928021299,-0.48826416913435605,-1.3436821154932153,-0.5492388164165941,-0.07093280675027104,0.009918818541272493,-1.05561750529359,-2.0209000426858927,-0.28081085330210676]]\r\n\r\npart: [[null,null,null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null,null,null]] {code}."
+    relevant: []
+    related:
+    - python/pyarrow/dataset.py::partitioning
+    - python/pyarrow/dataset.py::write_dataset
+    - python/pyarrow/dataset.py::dataset
+    no_match: true
+    no_match_rationale: Reproduction code (ds.partitioning(..., flavor='filename'), ds.write_dataset, ds.dataset(...).to_table()); these Python functions only pass the partitioning through to Cython/C++; the value parsing that yields nulls is C++ partition.cc. No Python function carries out the fix.
+    confidence: unsure
+    note: Reproduction text; labelled as ac1.
