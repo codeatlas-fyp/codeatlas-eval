@@ -1,0 +1,80 @@
+case_id: AF-07
+labeller: S
+labelled_on: '2026-11-29'
+labelling_guide_version: silver-v1
+minutes_spent: 0
+silver:
+  model: claude-opus-5-5
+  skill_version: codeatlas-silver-label 1.2
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: '2026-11-28T21:00:14Z'
+  draft_minutes: 0
+  reviewer: ''
+  reviewed_on: ''
+  changed_fields: []
+  overrides: []
+jira_links:
+- key: AIRFLOW-3189
+  relevance: relevant
+  reason: Commit 1859f04e24 '[AIRFLOW-3189] Remove schema from get_uri response if None' adds the schema check in DbApiHook.get_uri that the issue asks for.
+rules:
+  C1:
+    result: SATISFIED
+    reason: 'AIRFLOW-3189 (reconstructed): no summary/description edit by the cutoff, so none after the first commit 2019-12-16T22:40:24Z.'
+    source_record: sources/jira_AIRFLOW-3189.json changelog.histories; sources/commits.json 1859f04e24
+  C2:
+    result: SATISFIED
+    reason: Changed files airflow/hooks/dbapi_hook.py and tests/hooks/test_dbapi_hook.py match no governance_paths entry.
+    source_record: sources/files.json; sources/effective_policy.yaml governance_paths
+  C3:
+    result: ''
+    reason: ''
+    source_record: ''
+  C4:
+    result: ''
+    reason: ''
+    source_record: ''
+  C5:
+    result: NOT_APPLICABLE
+    reason: no CODEOWNERS file at the base commit
+    source_record: sources/CODEOWNERS_at_base.txt
+  C6:
+    result: SATISFIED
+    reason: 'AIRFLOW-3189 (reconstructed): no summary/description edit by the cutoff, so none after the last commit 2019-12-16T22:40:24Z.'
+    source_record: sources/jira_AIRFLOW-3189.json changelog.histories; sources/commits.json 1859f04e24
+  C7:
+    result: NOT_APPLICABLE
+    reason: no requirement asks for test evidence
+    source_record: sources/jira_AIRFLOW-3189_at_cutoff.txt
+  C8:
+    result: ''
+    reason: ''
+    source_record: ''
+  C9:
+    result: SATISFIED
+    reason: Only changed entity DbApiHook.get_uri was changed by commit 1859f04e24 [AIRFLOW-3189] and is relevant to AIRFLOW-3189:v1:ac1/ac2.
+    source_record: sources/files.json dbapi_hook.py; sources/commits.json 1859f04e24
+overall_verdict:
+  verdict: PASS
+  reason: 'PASS: C1, C2, C6, C9 SATISFIED and C5 NOT_APPLICABLE'
+semantic:
+  criteria:
+  - criterion_id: AIRFLOW-3189:v1:ac1
+    text: "DbAPI get_uri returns invalid uri if schema is None\r\n\r\nthe current implementation of get_uri attaches the schema name to the URI even if no schema was specified."
+    relevant:
+    - airflow/hooks/dbapi_hook.py::DbApiHook.get_uri
+    related: []
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: get_uri builds '{conn_type}://{login}{host}/' and now appends conn.schema only if set. Other hooks' own get_uri overrides (mysql, druid, pinot, snowflake, Connection) are not the DbAPI one.
+  - criterion_id: AIRFLOW-3189:v1:ac2
+    text: "This leads to errors in downstream functions such as returning an invalid sqlalchemy engine.\r\n\r\nwe should add a simple check, such when the schema is None, it should not be appended to the URI."
+    relevant:
+    - airflow/hooks/dbapi_hook.py::DbApiHook.get_uri
+    related:
+    - airflow/hooks/dbapi_hook.py::DbApiHook.get_sqlalchemy_engine
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: 'The check ''if conn.schema: uri += conn.schema'' is in get_uri; get_sqlalchemy_engine is the downstream consumer (create_engine(self.get_uri())), related only.'
