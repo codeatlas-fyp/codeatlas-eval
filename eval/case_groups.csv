@@ -1,1 +1,3 @@
 group_id,repo,pr_number,reason,decided_on
+G-01,airflow,6241,"original of #6783 (its revert), both AIRFLOW-3014",2026-11-28
+G-01,airflow,6783,"revert of #6241, both AIRFLOW-3014",2026-11-28
