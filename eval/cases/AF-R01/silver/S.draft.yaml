@@ -1,0 +1,69 @@
+case_id: AF-R01
+labeller: S
+labelled_on: '2026-11-29'
+labelling_guide_version: silver-v1
+minutes_spent: 0
+silver:
+  model: claude-opus-5-5
+  skill_version: codeatlas-silver-label 1.2
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: '2026-11-28T21:09:19Z'
+  draft_minutes: 0
+  reviewer: ''
+  reviewed_on: ''
+  changed_fields: []
+  overrides: []
+jira_links:
+- key: AIRFLOW-6391
+  relevance: relevant
+  reason: Commit 7dff8f3266 '[AIRFLOW-6391] Move content of utils.tests to tests.test_utils' deletes airflow/utils/tests.py and adds tests/test_utils/asserts.py, exactly the issue title (title_only).
+rules:
+  C1:
+    result: SATISFIED
+    reason: 'AIRFLOW-6391 (reconstructed): no summary/description edit by the cutoff, so none after the first commit 2019-12-29T13:00:50Z.'
+    source_record: sources/jira_AIRFLOW-6391.json changelog.histories; sources/commits.json 7dff8f3266
+  C2:
+    result: VIOLATED
+    reason: Changed file .pre-commit-config.yaml equals governance path .pre-commit-config.yaml.
+    source_record: sources/files.json .pre-commit-config.yaml; sources/effective_policy.yaml governance_paths
+  C3:
+    result: ''
+    reason: ''
+    source_record: ''
+  C4:
+    result: ''
+    reason: ''
+    source_record: ''
+  C5:
+    result: NOT_APPLICABLE
+    reason: no CODEOWNERS file at the base commit
+    source_record: sources/CODEOWNERS_at_base.txt
+  C6:
+    result: SATISFIED
+    reason: 'AIRFLOW-6391 (reconstructed): no summary/description edit by the cutoff, so none after the last commit 2019-12-29T13:47:07Z.'
+    source_record: sources/jira_AIRFLOW-6391.json changelog.histories; sources/commits.json 1c99d971ed
+  C7:
+    result: NOT_APPLICABLE
+    reason: no requirement asks for test evidence
+    source_record: sources/jira_AIRFLOW-6391_at_cutoff.txt
+  C8:
+    result: ''
+    reason: ''
+    source_record: ''
+  C9:
+    result: NOT_APPLICABLE
+    reason: airflow/utils/tests.py was removed (deleted code is not a changed entity) and every other changed .py file is under tests/; no non-test function or method was added or modified.
+    source_record: sources/files.json
+overall_verdict:
+  verdict: REVIEW
+  reason: 'REVIEW: C2 VIOLATED'
+semantic:
+  criteria:
+  - criterion_id: AIRFLOW-6391:v1:ac1
+    text: Move content of utils.tests to tests.test_utils.
+    relevant: []
+    related: []
+    no_match: true
+    no_match_rationale: 'met by deletion of airflow/utils/tests.py (skipUnlessImported, assertEqualIgnoreMultipleSpaces, test operators/links) and re-adding that content under tests/test_utils (asserts.py, mock_operators.py: is_test=1, never relevant). Searched utils.tests, test_utils, assertEqualIgnoreMultipleSpaces at H: no remaining non-test code carries out the move.'
+    confidence: sure
+    note: ''
