@@ -90,6 +90,14 @@ evaluated on the challenge set (CH-11), not on the real pilot.
      are added up to 3 in all (`--rare`), the next PRs of the same seeded order, numbered per repo (AF-R01,
      AF-R02). The report goes to `eval/results/sampling_report_extend.md`; the report of the first draw is kept.
      A second `--extend` on 24 cases refuses. Then freeze, `--verify` and build packets as for the 9.
+  6. **late-edit rare case** (C6, Silver Labelling Plan section 4): `scripts/late_requirement_edits.py` reads the
+     requirement_changed pool rows (not already a case, a dev case or in their case groups; no reverts) and lists
+     those whose Jira summary or description was edited after the PR's **last** commit and before the merge, the
+     only real way to see C6 VIOLATED. The last commit comes from the cached `eval/pool/raw/<repo>/<pr>/commits.json`
+     and the issue from the cached REST copy or the mail archive; a row without them, or with an unknown edit
+     history (created_text_only), is listed as unknown, never guessed. Late-edit rows are put in a seeded order
+     (seed 20261114) and `--add` appends the first as set `rare` with the next rare ID of its repo. The report is
+     `eval/results/late_requirement_edits.md`; if there is none, C6 VIOLATED is covered only by the sandbox.
 
      ```
      python scripts/sample_cases.py --extend
@@ -154,4 +162,5 @@ written to `eval/cases.csv`) is in `eval/results/dataset_integrity_fixes.md`.
 | 21 Nov 2026 | Case groups (one PR per group), shared-key report, content status in the preference order; three dev cases outside the 24 | Audit of 21 Nov | (to agree) |
 | 23 Nov 2026 | 9 cases (3/2/2/1/1, 3 per repo); reverts excluded from the draw and the dev case; seeded rare case added as set `rare`; one Airflow dev case | Dataset Plan (Final) and Sandbox and Rare-Case Plan, 21 Nov 2026, tasks 3 and 4 | (to sign off at task 1) |
 | 28 Nov 2026 | airflow #6241 and #6783 (AIRFLOW-3014, original and revert) recorded as case group G-01 | Open decision of 21 Nov, settled before the extension | Yusra, Saleha |
+| 28 Nov 2026 | Late-edit check for a C6 rare case (`late_requirement_edits.py`), result in `eval/results/late_requirement_edits.md` | Silver Labelling Plan (FYP-1), section 4 | (to agree) |
 | 28 Nov 2026 | Draw extended from 9 to 24 cases (`--extend`, same seed, pools and rules; the 9 kept); rare cases from 1 to 3 (AF-R01, AF-R02 from the same seeded order). Pool sha256 in `eval/results/sampling_report_extend.md` | Silver Labelling Plan (FYP-1), 28 Nov 2026; silver labelling approved orally by the supervisor, Dr. Ali Zeeshan Ijaz, on 26 Nov 2026 | (to agree) |
