@@ -1,0 +1,229 @@
+case_id: AF-03
+labeller: S
+labelled_on: '2026-11-29'
+labelling_guide_version: silver-v1
+minutes_spent: 0
+silver:
+  model: claude-opus-5-5
+  skill_version: codeatlas-silver-label 1.2
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: '2026-11-28T20:52:02Z'
+  draft_minutes: 2
+  reviewer: ''
+  reviewed_on: ''
+  changed_fields: []
+  overrides: []
+jira_links:
+- key: AIRFLOW-5744
+  relevance: relevant
+  reason: Commit 14b3e52ce0 and title at merge '[AIRFLOW-5744] Environment variables not correctly set in SparkSubmitHook' add self._env = self._env_vars in the YARN branch, the fix the issue text asks for.
+rules:
+  C1:
+    result: SATISFIED
+    reason: 'AIRFLOW-5744 (reconstructed): only requirement edit is description at 2019-12-11T19:53:00Z, before the first commit 2019-12-12T09:27:43Z.'
+    source_record: sources/jira_AIRFLOW-5744.json changelog.histories 2019-12-11T19:53; sources/commits.json 14b3e52ce0
+  C2:
+    result: SATISFIED
+    reason: Changed files airflow/contrib/hooks/spark_submit_hook.py and tests/contrib/hooks/test_spark_submit_hook.py match no governance_paths entry.
+    source_record: sources/files.json; sources/effective_policy.yaml governance_paths
+  C3:
+    result: ''
+    reason: ''
+    source_record: ''
+  C4:
+    result: ''
+    reason: ''
+    source_record: ''
+  C5:
+    result: NOT_APPLICABLE
+    reason: no CODEOWNERS file at the base commit
+    source_record: sources/CODEOWNERS_at_base.txt
+  C6:
+    result: SATISFIED
+    reason: 'AIRFLOW-5744 (reconstructed): description edit 2019-12-11T19:53:00Z is before the last commit 2019-12-12T09:27:43Z; no later edit by the cutoff.'
+    source_record: sources/jira_AIRFLOW-5744.json changelog.histories; sources/commits.json 14b3e52ce0
+  C7:
+    result: NOT_APPLICABLE
+    reason: no requirement asks for test evidence
+    source_record: sources/jira_AIRFLOW-5744_at_cutoff.txt
+  C8:
+    result: ''
+    reason: ''
+    source_record: ''
+  C9:
+    result: SATISFIED
+    reason: Only changed entity SparkSubmitHook._build_spark_submit_command (comment fix + self._env = self._env_vars) was touched by commit 14b3e52ce0 [AIRFLOW-5744] and is relevant to AIRFLOW-5744:v1:ac6/ac7/ac13 and others.
+    source_record: sources/files.json spark_submit_hook.py; sources/commits.json 14b3e52ce0
+overall_verdict:
+  verdict: PASS
+  reason: 'PASS: C1, C2, C6, C9 SATISFIED and C5 NOT_APPLICABLE'
+semantic:
+  criteria:
+  - criterion_id: AIRFLOW-5744:v1:ac1
+    text: "Environment variables not correctly set in Spark submit operator\r\n\r\nAIRFLOW-2380 added support for setting environment variables at runtime for the SparkSubmitOperator."
+    relevant:
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit
+    related:
+    - airflow/contrib/operators/spark_submit_operator.py::SparkSubmitOperator.execute
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.__init__
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: 'Runtime env vars: _build_spark_submit_command sets self._env from self._env_vars; submit copies os.environ, updates it with self._env and passes it to subprocess.Popen. The operator''s execute only passes env_vars through to the hook.'
+  - criterion_id: AIRFLOW-5744:v1:ac2
+    text: The intention was to allow for dynamic configuration paths (such as HADOOP_CONF_DIR).
+    relevant:
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit
+    related:
+    - airflow/contrib/operators/spark_submit_operator.py::SparkSubmitOperator.execute
+    no_match: false
+    no_match_rationale: ''
+    confidence: unsure
+    note: Criterion states an intention (dynamic config paths such as HADOOP_CONF_DIR); no code names HADOOP_CONF_DIR (git grep at H). Labelled the code that sets runtime env vars for the spark-submit process.
+  - criterion_id: AIRFLOW-5744:v1:ac3
+    text: The pull request, however, only made it so that these env vars would only be set at runtime if a standalone cluster and a client deploy mode was chosen.
+    relevant:
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command
+    related: []
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: The elif branch (deploy_mode != 'cluster') at lines 247-248 is where env vars are set for Popen in standalone client mode.
+  - criterion_id: AIRFLOW-5744:v1:ac4
+    text: For kubernetes and yarn modes, the env vars would be sent to the driver via the spark arguments _spark.yarn.appMasterEnv_ (and equivalent for k8s).
+    relevant:
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command
+    related: []
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: Lines 236-246 add spark.yarn.appMasterEnv / spark.kubernetes.driverEnv --conf arguments for each env var.
+  - criterion_id: AIRFLOW-5744:v1:ac5
+    text: If one wishes to dynamically set the yarn master address (via a _yarn-site.xml_ file), then one or more environment variables __ need to be present at runtime, and this is not currently done.
+    relevant:
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit
+    related: []
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: 'Env vars present at runtime in YARN mode: _build_spark_submit_command now sets self._env in the YARN branch; submit passes it to Popen.'
+  - criterion_id: AIRFLOW-5744:v1:ac6
+    text: The SparkSubmitHook class var `_env` is assigned the `_env_vars` variable from the SparkSubmitOperator, in the `_build_spark_submit_command` method.
+    relevant:
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command
+    related:
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.__init__
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: Assignment self._env = self._env_vars is in _build_spark_submit_command; __init__ only stores env_vars.
+  - criterion_id: AIRFLOW-5744:v1:ac7
+    text: "If running in YARN mode however, this is not set as it should be, and therefore `_env` is not passed to the Popen process.\r\n\r\n  was:\r\nAIRFLOW-2380 added support for setting environment variables at runtime for the SparkSubmitOperator."
+    relevant:
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit
+    related: []
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: Criterion text also contains the start of the old description ('was:'); labelled as given.
+  - criterion_id: AIRFLOW-5744:v1:ac8
+    text: This allows one to dynamically set the Hadoop configuration paths (such as YARN_CONF_DIR), in cases where the previous step was creating a Spark cluster.
+    relevant:
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit
+    related:
+    - airflow/contrib/operators/spark_submit_operator.py::SparkSubmitOperator.execute
+    no_match: false
+    no_match_rationale: ''
+    confidence: unsure
+    note: From the superseded description ('was:'). Motivation statement (YARN_CONF_DIR); no code names it. Labelled the runtime env-var code.
+  - criterion_id: AIRFLOW-5744:v1:ac9
+    text: Normal behaviour should ensure that the SparkSubmitHook class var `_env` is assigned the `_env_vars` variable from the SparkSubmitOperator, in the `_build_spark_submit_command` method.
+    relevant:
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command
+    related:
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.__init__
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: From the superseded description; same as ac6.
+  - criterion_id: AIRFLOW-5744:v1:ac10
+    text: If running in YARN mode however, this is not set as it should be, and therefore `_env` is not passed to the Popen process.
+    relevant:
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit
+    related: []
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: From the superseded description; same as ac7.
+  - criterion_id: AIRFLOW-5744:v1:ac11
+    text: This currently only occurs when the deploy_mode is 'cluster' (yarn and cluster deploy modes are possible).
+    relevant:
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command
+    related: []
+    no_match: false
+    no_match_rationale: ''
+    confidence: unsure
+    note: From the superseded description; the deploy_mode branching is in _build_spark_submit_command, but the statement ('only occurs when deploy_mode is cluster') conflicts with the current description and the fix applies to YARN regardless of deploy mode.
+  - criterion_id: AIRFLOW-5744:v1:ac12
+    text: One can replicate this by setting a bash script which subsequently prints the environment variables as the spark-submit executable instead of the real one.
+    relevant: []
+    related: []
+    no_match: false
+    no_match_rationale: ''
+    confidence: unsure
+    note: 'INDETERMINATE: reproduction instructions for a user (use a bash script as the spark-submit executable), not behaviour code must carry out; _get_spark_binary_path resolves the binary but does not carry out the reproduction.'
+  - criterion_id: AIRFLOW-5744:v1:ac13
+    text: "I have confirmed that adding the line: {{self._env = self._env_vars }}after line 244 in spark_submit_hook.py correctly propagates these environment variables.\r\n\r\n\r\n> Environment variables not correctly set in Spark submit operator\r\n> ----------------------------------------------------------------\r\n>\r\n>                 Key: AIRFLOW-5744\r\n>                 URL: https://issues.apache.org/jira/browse/AIRFLOW-5744\r\n>             Project: Apache Airflow\r\n>          Issue Type: Bug\r\n>          Components: contrib, operators\r\n>    Affects Versions: 1.10.5\r\n>            Reporter: Joseph McCartin\r\n>            Priority: Trivial\r\n>\r\n> AIRFLOW-2380 added support for setting environment variables at runtime for the SparkSubmitOperator."
+    relevant:
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command
+    related: []
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: The PR adds exactly self._env = self._env_vars in the YARN branch (line 240). Criterion text also contains the quoted issue header from the mail archive; labelled as given.
+  - criterion_id: AIRFLOW-5744:v1:ac14
+    text: The intention was to allow for dynamic configuration paths (such as HADOOP_CONF_DIR).
+    relevant:
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit
+    related:
+    - airflow/contrib/operators/spark_submit_operator.py::SparkSubmitOperator.execute
+    no_match: false
+    no_match_rationale: ''
+    confidence: unsure
+    note: Duplicate of ac2 (quoted copy); same label and reason.
+  - criterion_id: AIRFLOW-5744:v1:ac15
+    text: The pull request, however, only made it so that these env vars would only be set at runtime if a standalone cluster and a client deploy mode was chosen.
+    relevant:
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command
+    related: []
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: Duplicate of ac3 (quoted copy).
+  - criterion_id: AIRFLOW-5744:v1:ac16
+    text: "For kubernetes and yarn modes, the env vars would be sent to the driver via the spark arguments _spark.yarn.appMasterEnv_ (and equivalent for k8s).\r\n> If one wishes to dynamically set the yarn master address (via a _yarn-site.xml_ file), then one or more environment variables __ need to be present at runtime, and this is not currently done.\r\n> The SparkSubmitHook class var `_env` is assigned the `_env_vars` variable from the SparkSubmitOperator, in the `_build_spark_submit_command` method."
+    relevant:
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit
+    related: []
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: Quoted copy of ac4+ac5+ac6 merged in one row; labelled as given.
+  - criterion_id: AIRFLOW-5744:v1:ac17
+    text: If running in YARN mode however, this is not set as it should be, and therefore `_env` is not passed to the Popen process.
+    relevant:
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command
+    - airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit
+    related: []
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: Duplicate of ac7 (quoted copy).
