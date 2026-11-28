@@ -1,0 +1,87 @@
+case_id: AF-08
+labeller: S
+labelled_on: '2026-11-29'
+labelling_guide_version: silver-v1
+minutes_spent: 0
+silver:
+  model: claude-opus-5-5
+  skill_version: codeatlas-silver-label 1.2
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: '2026-11-28T21:00:51Z'
+  draft_minutes: 1
+  reviewer: ''
+  reviewed_on: ''
+  changed_fields: []
+  overrides: []
+jira_links:
+- key: AIRFLOW-6316
+  relevance: relevant
+  reason: Commit 38194ee162 '[AIRFLOW-6316] Use sphinx render in tutorial.rst' replaces hard-coded code in docs/tutorial.rst with exampleinclude directives over tutorial.py, the issue's request.
+rules:
+  C1:
+    result: SATISFIED
+    reason: 'AIRFLOW-6316 (reconstructed): no summary/description edit by the cutoff, so none after the first commit 2019-12-21T18:04:32Z.'
+    source_record: sources/jira_AIRFLOW-6316.json changelog.histories; sources/commits.json 38194ee162
+  C2:
+    result: SATISFIED
+    reason: Changed files airflow/example_dags/tutorial.py, docs/conf.py, docs/tutorial.rst match no governance_paths entry.
+    source_record: sources/files.json; sources/effective_policy.yaml governance_paths
+  C3:
+    result: ''
+    reason: ''
+    source_record: ''
+  C4:
+    result: ''
+    reason: ''
+    source_record: ''
+  C5:
+    result: NOT_APPLICABLE
+    reason: no CODEOWNERS file at the base commit
+    source_record: sources/CODEOWNERS_at_base.txt
+  C6:
+    result: SATISFIED
+    reason: 'AIRFLOW-6316 (reconstructed): no summary/description edit by the cutoff, so none after the last commit 2019-12-21T18:04:32Z.'
+    source_record: sources/jira_AIRFLOW-6316.json changelog.histories; sources/commits.json 38194ee162
+  C7:
+    result: NOT_APPLICABLE
+    reason: no requirement asks for test evidence
+    source_record: sources/jira_AIRFLOW-6316_at_cutoff.txt
+  C8:
+    result: ''
+    reason: ''
+    source_record: ''
+  C9:
+    result: NOT_APPLICABLE
+    reason: Changes in airflow/example_dags/tutorial.py (marker comments, task order) and docs/conf.py (extensions list) are module-level only; docs/tutorial.rst is not Python; no function or method changed.
+    source_record: sources/files.json
+overall_verdict:
+  verdict: PASS
+  reason: 'PASS: C1, C2, C6 SATISFIED; C5 and C9 NOT_APPLICABLE'
+semantic:
+  criteria:
+  - criterion_id: AIRFLOW-6316:v1:ac1
+    text: "Use sphinx render in tutorial.rst\r\n\r\nRecently we hard code in tutorial.rst which\r\nis hard to maintain, such as `set_upstream`\r\nis change to shift in tutorial.py but still\r\nin tutorial.rst."
+    relevant:
+    - docs/exts/exampleinclude.py::ExampleInclude.run
+    - docs/exts/removemarktransform.py::TrimDocMarkerFlagsTransform.apply
+    - docs/exts/removemarktransform.py::TrimDocMarkerFlagsTransform.is_pycode
+    related:
+    - docs/exts/exampleinclude.py::setup
+    - docs/exts/removemarktransform.py::setup
+    no_match: false
+    no_match_rationale: ''
+    confidence: unsure
+    note: 'The PR''s own work is docs (tutorial.rst directives, conf.py enabling removemarktransform, marker comments in tutorial.py). The unchanged code that renders it: ExampleInclude.run reads the [START]/[END] slice of tutorial.py into a literal block; TrimDocMarkerFlagsTransform.apply strips the ''# [START ...]'' markers from python blocks. Unsure whether unchanged docs/exts code should count.'
+  - criterion_id: AIRFLOW-6316:v1:ac2
+    text: Use sphinx is a better way.
+    relevant:
+    - docs/exts/exampleinclude.py::ExampleInclude.run
+    - docs/exts/removemarktransform.py::TrimDocMarkerFlagsTransform.apply
+    - docs/exts/removemarktransform.py::TrimDocMarkerFlagsTransform.is_pycode
+    related:
+    - docs/exts/exampleinclude.py::setup
+    - docs/exts/removemarktransform.py::setup
+    no_match: false
+    no_match_rationale: ''
+    confidence: unsure
+    note: 'Same as ac1: ''use sphinx'' is carried out by the exampleinclude directive and the marker-trimming transform.'
