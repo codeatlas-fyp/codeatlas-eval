@@ -1,0 +1,119 @@
+# Silver label (Silver Labelling Plan and Guidelines, 28 Nov 2026; rules from Labelling Guidelines v1).
+# Drafted by Claude with the codeatlas-silver-label skill from the frozen sources/ and packet/ and the clone at
+# head_at_merge only; never the live PR or Jira pages, never CodeAtlas output, never the other labeller's files.
+# The draft is committed as silver/<L>.draft.yaml first; the reviewed file is silver/<L>.yaml. Never edit either
+# after its commit: report a mistake to Areej.
+case_id: "AF-02"
+labeller: "S"                       # S (Saleha) | Y (Yusra)
+labelled_on: "2026-11-29"
+labelling_guide_version: "silver-v1"
+minutes_spent: 35
+silver:
+  model: "claude-opus-5-5"
+  skill_version: "codeatlas-silver-label 1.2"
+  skill_sha256: "a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08"
+  drafted_at: "2026-11-28T20:42:11Z"
+  draft_minutes: 4
+  reviewer: "Saleha Muhammad"
+  reviewed_on: "2026-11-29"
+  changed_fields:
+    - "semantic.AIRFLOW-5683:v1:ac2"
+    - "semantic.AIRFLOW-5683:v1:ac4"
+    - "rules.C9"
+  overrides: []
+jira_links:
+  - key: "AIRFLOW-5683"
+    relevance: "relevant"
+    reason: "title at merge and commit 1d238c247e '[AIRFLOW-5683] Add propagate_skipped_state to SubDagOperator' do exactly what the issue text at cutoff asks (add a propagate_skipped_state option to SubDagOperator)"
+rules:
+  C1: {result: "SATISFIED", reason: "AIRFLOW-5683 summary and description edits at 2019-10-31T11:02:00Z are before the first commit 2019-11-05T12:36:02Z; history reconstructed", source_record: "sources/jira_AIRFLOW-5683.json changelog.histories 2019-10-31T11:02; sources/commits.json 1d238c247e"}
+  C2: {result: "SATISFIED", reason: "changed files airflow/operators/subdag_operator.py, scripts/ci/pylint_todo.txt, tests/operators/test_subdag_operator.py match no governance_paths entry", source_record: "sources/files.json; sources/effective_policy.yaml governance_paths"}
+  C3: {result: "", reason: "", source_record: ""}
+  C4: {result: "", reason: "", source_record: ""}
+  C5: {result: "NOT_APPLICABLE", reason: "no CODEOWNERS file at the base commit", source_record: "sources/CODEOWNERS_at_base.txt"}
+  C6: {result: "SATISFIED", reason: "AIRFLOW-5683 summary and description edits at 2019-10-31T11:02:00Z are before the last commit 2019-11-05T12:36:02Z; history reconstructed", source_record: "sources/jira_AIRFLOW-5683.json changelog.histories 2019-10-31T11:02; sources/commits.json 1d238c247e"}
+  C7: {result: "NOT_APPLICABLE", reason: "no requirement asks for test evidence", source_record: "sources/jira_AIRFLOW-5683_at_cutoff.txt"}
+  C8: {result: "", reason: "", source_record: ""}
+  C9: {result: "VIOLATED", reason: "SubDagOperator.pre_execute (blank-line changes), SubDagOperator._reset_dag_run_and_task_instances (query reformatted) and SubDagOperator._validate_dag (validation split out of __init__) were changed by 1d238c247e [AIRFLOW-5683] but are pylint clean-up, in no relevant list of AIRFLOW-5683 and not a mechanical follow-on of a relevant entity, and 1 more (_validate_pool); _validate_dag and _validate_pool are in no relevant list and are unexplained (same pylint clean-up, not the change __init__ needed for AIRFLOW-5683); the other 5 changed entities are relevant", source_record: "sources/files.json airflow/operators/subdag_operator.py hunks @@ -44,47, @@ -115,13 and @@ -131,14; sources/commits.json 1d238c247e"}
+overall_verdict: {verdict: "REVIEW", reason: "REVIEW: C9 VIOLATED"}
+semantic:
+  criteria:
+    - criterion_id: "AIRFLOW-5683:v1:ac1"
+      text: |-
+        Add propagate_skipped_state to SubDagOperator
+
+        Currently there is no way of telling the parent dag of a sub dag that an essential task has been skipped.
+      relevant:
+        - "airflow/operators/subdag_operator.py::SubDagOperator.__init__"
+        - "airflow/operators/subdag_operator.py::SubDagOperator.post_execute"
+        - "airflow/operators/subdag_operator.py::SubDagOperator._check_skipped_states"
+        - "airflow/operators/subdag_operator.py::SubDagOperator._get_leaves_tis"
+        - "airflow/operators/subdag_operator.py::SubDagOperator._skip_downstream_tasks"
+        - "airflow/models/skipmixin.py::SkipMixin.skip"
+      related:
+        - "airflow/api/common/experimental/get_task_instance.py::get_task_instance"
+      no_match: false
+      no_match_rationale: ""
+      confidence: "sure"
+      note: "__init__ takes and stores propagate_skipped_state; post_execute (L177-178) checks it and calls _check_skipped_states (leaf states via _get_leaves_tis) then _skip_downstream_tasks, which calls the unchanged SkipMixin.skip (sets parent-dag downstream TIs to SKIPPED). get_task_instance is only a generic TI lookup, so related."
+    - criterion_id: "AIRFLOW-5683:v1:ac2"
+      text: "This PR addresses this issue by adding a new propagate_skipped_state option to the SubDagOperator."
+      relevant:
+        - "airflow/operators/subdag_operator.py::SubDagOperator.__init__"
+        - "airflow/operators/subdag_operator.py::SubDagOperator.post_execute"
+        - "airflow/operators/subdag_operator.py::SubDagOperator._check_skipped_states"
+      related:
+        - "airflow/operators/subdag_operator.py::SubDagOperator._get_leaves_tis"
+        - "airflow/operators/subdag_operator.py::SubDagOperator._skip_downstream_tasks"
+        - "airflow/models/skipmixin.py::SkipMixin.skip"
+      no_match: false
+      no_match_rationale: ""
+      confidence: "unsure"
+      note: "Read as 'the option itself': __init__ adds the parameter (L71, L75), the enum class defines its values ALL_LEAVES/ANY_LEAF (L40-45; class listed because the criterion is about the option's type), post_execute and _check_skipped_states read and interpret it (L177, L183-188). Unsure whether the skip behaviour (_get_leaves_tis, _skip_downstream_tasks, SkipMixin.skip) also belongs here rather than only under ac1, and whether the class should be listed. SkippedStatePropagationOptions removed from relevant at review: v1 allows a class only when the criterion is about the class itself; this criterion is about the option's behaviour."
+    - criterion_id: "AIRFLOW-5683:v1:ac3"
+      text: |-
+        Background story: https://lists.apache.org/thread.html/0eefd459a502c5100d792416f8ba720302aa49a8906fe6ea4ec8fca4@%3Cdev.airflow.apache.org%3E
+
+        > Add propagate_skipped_state to SubDagOperator
+        > ---------------------------------------------
+        >
+        >                 Key: AIRFLOW-5683
+        >                 URL: https://issues.apache.org/jira/browse/AIRFLOW-5683
+        >             Project: Apache Airflow
+        >          Issue Type: New Feature
+        >          Components: operators
+        >    Affects Versions: 1.10.6
+        >            Reporter: Felix Uellendall
+        >            Assignee: Felix Uellendall
+        >            Priority: Major
+        >
+        > Currently there is no way of telling the parent dag of a sub dag that an essential task has been skipped.
+      relevant:
+        - "airflow/operators/subdag_operator.py::SubDagOperator.__init__"
+        - "airflow/operators/subdag_operator.py::SubDagOperator.post_execute"
+        - "airflow/operators/subdag_operator.py::SubDagOperator._check_skipped_states"
+        - "airflow/operators/subdag_operator.py::SubDagOperator._get_leaves_tis"
+        - "airflow/operators/subdag_operator.py::SubDagOperator._skip_downstream_tasks"
+        - "airflow/models/skipmixin.py::SkipMixin.skip"
+      related:
+        - "airflow/api/common/experimental/get_task_instance.py::get_task_instance"
+      no_match: false
+      no_match_rationale: ""
+      confidence: "sure"
+      note: "Split looks wrong: this row is the background link plus the quoted mail-archive header and a repeat of ac1's title and problem sentence; the only requirement content is ac1's, so labelled the same as ac1."
+    - criterion_id: "AIRFLOW-5683:v1:ac4"
+      text: |-
+        This PR addresses this issue by adding a new propagate_skipped_state option to the SubDagOperator.
+        > Background story: https://lists.apache.org/thread.html/0eefd459a502c5100d792416f8ba720302aa49a8906fe6ea4ec8fca4@%3Cdev.airflow.apache.org%3E.
+      relevant:
+        - "airflow/operators/subdag_operator.py::SubDagOperator.__init__"
+        - "airflow/operators/subdag_operator.py::SubDagOperator.post_execute"
+        - "airflow/operators/subdag_operator.py::SubDagOperator._check_skipped_states"
+      related:
+        - "airflow/operators/subdag_operator.py::SubDagOperator._get_leaves_tis"
+        - "airflow/operators/subdag_operator.py::SubDagOperator._skip_downstream_tasks"
+        - "airflow/models/skipmixin.py::SkipMixin.skip"
+      no_match: false
+      no_match_rationale: ""
+      confidence: "unsure"
+      note: "Split looks wrong: repeat of ac2 plus the quoted background link; labelled the same as ac2, with the same doubt about scope and the class. SkippedStatePropagationOptions removed from relevant at review: v1 allows a class only when the criterion is about the class itself; this criterion is about the option's behaviour."
