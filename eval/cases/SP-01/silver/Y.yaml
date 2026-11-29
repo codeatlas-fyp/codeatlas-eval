@@ -1,0 +1,52 @@
+case_id: SP-01
+labeller: Y
+labelled_on: "2026-11-29"
+labelling_guide_version: "silver-v1"
+minutes_spent: 3
+silver:
+  model: claude-sonnet-5-5
+  skill_version: "codeatlas-silver-label 1.2"
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: "2026-11-29T09:40:00Z"
+  draft_minutes: 17
+  reviewer: "Yusra Masood"
+  reviewed_on: "2026-11-29"
+  changed_fields: ["rules.C9", "overall_verdict"]
+  overrides: []
+jira_links:
+  - key: SPARK-39314
+    relevance: relevant
+    reason: "Issue title 'Respect ps.concat sort parameter to follow pandas behavior' is what commit 614da49 and the PR title at merge do; the diff changes the sort logic of ps.concat."
+rules:
+  C1: {result: VIOLATED, reason: "SPARK-39314 summary edited 2022-05-28T09:33:17Z, after the first commit 2022-05-28T09:26:39Z (history reconstructed).", source_record: "sources/jira_SPARK-39314.json changelog; sources/commits.json 614da49"}
+  C2: {result: SATISFIED, reason: "Changed files are python/pyspark/pandas/namespace.py and tests/test_namespace.py; none matches a governance path.", source_record: "sources/files.json; sources/effective_policy.yaml"}
+  C3: {result: "", reason: "", source_record: ""}
+  C4: {result: "", reason: "", source_record: ""}
+  C5: {result: NOT_APPLICABLE, reason: "no CODEOWNERS file at the base commit", source_record: "sources/CODEOWNERS_at_base.txt"}
+  C6: {result: SATISFIED, reason: "Only requirement edit (2022-05-28T09:33:17Z) is before the last commit 2022-05-30T02:41:33Z; history reconstructed.", source_record: "sources/jira_SPARK-39314.json changelog; sources/commits.json ef6d944"}
+  C7: {result: NOT_APPLICABLE, reason: "no requirement asks for test evidence", source_record: "sources/jira_SPARK-39314_at_cutoff.txt"}
+  C8: {result: "", reason: "", source_record: ""}
+  C9: {result: VIOLATED, reason: "Only changed non-test entity is python/pyspark/pandas/namespace.py::concat (sort handling, lines 2611-2628). Part (a) fails: no commit in merge_base..H (614da49, ef6d944) has a Jira key in its message; the squash merge commit c61da89 is outside the PR range and does not count.", source_record: "sources/commits.json; sources/files.json namespace.py; packet/entities.csv"}
+overall_verdict: {verdict: REVIEW, reason: "REVIEW: C1 and C9 VIOLATED"}
+semantic:
+  criteria:
+    - criterion_id: "SPARK-39314:v1:ac1"
+      text: |-
+        Respect ps.concat sort parameter to follow pandas behavior
+
+        [https://github.com/Yikun/spark/pull/101/checks?check_run_id=6621103945]
+
+
+
+         
+
+
+
+        [https://github.com/pandas-dev/pandas/issues/47127].
+      relevant:
+        - "python/pyspark/pandas/namespace.py::concat"
+      related: []
+      no_match: false
+      no_match_rationale: ""
+      confidence: sure
+      note: "concat body (2299-2699) applies `sort` to merged_columns for join inner and outer; searched concat/merged_columns/sort_columns in python/pyspark: other ps.concat uses (indexes/base.py, series.py) only call it. align_diff_frames path (axis=1) is unchanged and uses sort_index."
