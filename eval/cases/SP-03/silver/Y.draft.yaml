@@ -1,0 +1,30 @@
+# Silver label draft (codeatlas-silver-label 1.2). See eval/templates/silver.yaml for field meanings.
+case_id: SP-03
+labeller: Y
+labelled_on: "2026-11-29"
+labelling_guide_version: "silver-v1"
+minutes_spent: 0
+silver:
+  model: claude-sonnet-5-5
+  skill_version: codeatlas-silver-label 1.2
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: "2026-11-29T09:45:00Z"
+  draft_minutes: 3
+  reviewer: ""
+  reviewed_on: ""
+  changed_fields: []
+  overrides: []
+jira_links: []
+rules:
+  C1: {result: INSUFFICIENT_EVIDENCE, reason: "no scored key", source_record: "case.yaml jira_keys: [none]; sources/jira_links.json links: []"}
+  C2: {result: SATISFIED, reason: "the only changed file python/pyspark/pandas/namespace.py is not a governance path", source_record: "sources/files.json; sources/effective_policy.yaml governance_paths"}
+  C3: {result: "", reason: "", source_record: ""}
+  C4: {result: "", reason: "", source_record: ""}
+  C5: {result: NOT_APPLICABLE, reason: "no CODEOWNERS file at the base commit", source_record: "sources/CODEOWNERS_at_base.txt"}
+  C6: {result: INSUFFICIENT_EVIDENCE, reason: "no scored key", source_record: "case.yaml jira_keys: [none]; sources/jira_links.json links: []"}
+  C7: {result: NOT_APPLICABLE, reason: "no requirement asks for test evidence", source_record: "sources/jira_links.json (no key)"}
+  C8: {result: "", reason: "", source_record: ""}
+  C9: {result: VIOLATED, reason: "pyspark/pandas/namespace.py::read_csv changed (docstring line for escapechar, patch hunk @@ -272; function starts at line 211 at head) and no commit message carries a Jira key, so it fails (a)", source_record: "sources/files.json python/pyspark/pandas/namespace.py; sources/commits.json (4 commits, no key)"}
+overall_verdict: {verdict: REVIEW, reason: "REVIEW: C9 VIOLATED"}
+semantic:
+  criteria: []
