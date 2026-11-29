@@ -1,0 +1,152 @@
+# Silver label draft (codeatlas-silver-label 1.2): from frozen sources/ and packet/ and the clone at head_at_merge only.
+case_id: AR-02
+labeller: Y
+labelled_on: '2026-11-29'
+labelling_guide_version: silver-v1
+minutes_spent: 0
+silver:
+  model: claude-sonnet-5-5
+  skill_version: codeatlas-silver-label 1.2
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: '2026-11-29T09:07:29Z'
+  draft_minutes: 0
+  reviewer: ''
+  reviewed_on: ''
+  changed_fields: []
+  overrides: []
+jira_links:
+- key: ARROW-11259
+  relevance: relevant
+  reason: 'PR title at merge ''ARROW-11259: [Python] Allow to create field reference to nested field''; commits 92c5b8ac70 and b460a79af3 add nested pc.field(); matches the issue text at cutoff.'
+- key: ARROW-13798
+  relevance: not_relevant
+  reason: PR body (as fetched) says this PR 'will unblock' ARROW-13798; no change to parquet.py or the read_table/columns path in files.json, so the projection error is not fixed here (follow-up).
+- key: ARROW-14596
+  relevance: not_relevant
+  reason: PR body (as fetched) says this PR 'will unblock' ARROW-14596; files.json has no change to pq.read_table or its columns handling, so this is a follow-up.
+rules:
+  C1:
+    result: SATISFIED
+    reason: 'Only scored key ARROW-11259: no summary/description changelog item at or before the cutoff (first commit 2022-04-13T11:21:46Z); history reconstructed.'
+    source_record: sources/jira_ARROW-11259.json changelog.histories; sources/commits.json
+  C2:
+    result: SATISFIED
+    reason: No changed file matches a governance_paths entry (changes are under cpp/src/arrow and python/pyarrow only).
+    source_record: sources/files.json; sources/effective_policy.yaml
+  C3:
+    result: ''
+    reason: ''
+    source_record: ''
+  C4:
+    result: ''
+    reason: ''
+    source_record: ''
+  C5:
+    result: NOT_APPLICABLE
+    reason: no CODEOWNERS file at the base commit
+    source_record: sources/CODEOWNERS_at_base.txt
+  C6:
+    result: SATISFIED
+    reason: 'Only scored key ARROW-11259: no summary/description edit at or before the cutoff, so none after the last commit (2022-04-18T09:24:23Z); history reconstructed.'
+    source_record: sources/jira_ARROW-11259.json changelog.histories; sources/commits.json
+  C7:
+    result: NOT_APPLICABLE
+    reason: no requirement asks for test evidence
+    source_record: sources/jira_ARROW-11259_at_cutoff.txt
+  C8:
+    result: ''
+    reason: ''
+    source_record: ''
+  C9:
+    result: VIOLATED
+    reason: 'Changed entity python/pyarrow/compute.py::field (signature and body changed) fails (a): the commits that touched it (92c5b8ac70, b460a79af3, 318d3be144) have no Jira key in their messages; the key appears only in the PR title and merge commit, outside merge_base..H. It is relevant to ARROW-11259:v1:ac1 and ac3, so only (a) fails. Other changes are in _compute.pyx, libarrow.pxd and C++ (not .py) or in tests.'
+    source_record: sources/commits.json; sources/files.json python/pyarrow/compute.py
+overall_verdict:
+  verdict: REVIEW
+  reason: 'REVIEW: C9 VIOLATED'
+semantic:
+  criteria:
+  - criterion_id: ARROW-11259:v1:ac1
+    text: |-
+      [Python] Allow to create field reference to nested field
+
+      Currently in the Python layer we have {{ds.field(name)}} for referencing a field eg when creating a filter expression.
+    relevant:
+    - python/pyarrow/compute.py::field
+    related: []
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: field() now accepts a tuple or several names and calls Expression._nested_field (in _compute.pyx, not in entities). ds.field is the same function (dataset.py line 52 imports it).
+  - criterion_id: ARROW-11259:v1:ac2
+    text: On the C++ side, the {{FieldRef}} has the ability to reference nested fields (eg a child of a struct), for example constructed with {{FieldRef::FromDotPath}}.
+    relevant:
+    - python/pyarrow/compute.py::field
+    related: []
+    no_match: false
+    no_match_rationale: ''
+    confidence: unsure
+    note: Background sentence about C++ FieldRef. The only Python entity that builds a nested FieldRef is pc.field (through _nested_field and the new CFieldRef(vector[CFieldRef]) in libarrow.pxd); the C++ and Cython parts are not in entities.csv.
+  - criterion_id: ARROW-11259:v1:ac3
+    text: We should think about how to enable users to reference nested fields like this in the Python API.
+    relevant:
+    - python/pyarrow/compute.py::field
+    related: []
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: pc.field(('a','b')) and pc.field('a','b') are the new Python API for nested references.
+  - criterion_id: ARROW-13798:v1:ac1
+    text: |-
+      [Python] Selective projection of struct fields errors with use_legacy_dataset = False
+
+      Selectively projecting fields from within a struct when reading from parquet files triggers an {{ArrowInvalid}} error when using the new dataset api ({{use_legacy_dataset=False}}).
+    relevant: []
+    related:
+    - python/pyarrow/parquet.py::_ParquetDatasetV2.read
+    no_match: true
+    no_match_rationale: Searched parquet.py, dataset.py and compute.py at H for nested, FieldRef, field_ref, '.' splitting and use_legacy_dataset. _ParquetDatasetV2.read only passes columns to Dataset.to_table (related, not relevant). _populate_builder in _dataset.pyx passes the list to C++ ProjectColumns (not Python, not an entity). The PR adds nested pc.field() but does not change how a dotted column name is handled in read_table; no file under parquet.py changed in files.json.
+    confidence: sure
+    note: Key labelled not_relevant.
+  - criterion_id: ARROW-13798:v1:ac2
+    text: 'Passing {{use_legacy_dataset=True}} yields the expected behavior: loading only the columns enumerated in the {{columns}} argument, recursing into structs if there is a {{.}} delimeter in the field name.'
+    relevant:
+    - python/pyarrow/parquet.py::ParquetFile._build_nested_paths
+    - python/pyarrow/parquet.py::ParquetFile._get_column_indices
+    related:
+    - python/pyarrow/parquet.py::ParquetFile.read
+    no_match: false
+    no_match_rationale: ''
+    confidence: unsure
+    note: Describes existing legacy behaviour, not new work. _build_nested_paths builds dot-joined prefixes and _get_column_indices uses them to select columns, which is the described behaviour. Neither is changed by the PR. Key labelled not_relevant.
+  - criterion_id: ARROW-13798:v1:ac3
+    text: "Using the following test table:\n\n{code:python}\n\ndf = pd.DataFrame({\n\n    'user_id': ['abc123', 'qrs456'],\n\n    'interaction': [{'type': 'click', 'element': 'button'}, {'type':'scroll', 'element': 'window'}]\n\n})\n\n\n\ntable = pa.Table.from_pandas(df)\n\n\n\npq.write_table(table, 'example.parquet')\n\n{code}\n\nUsing the current default datasets API:\n\n{code:python}\n\ntable_latest = pq.read_table('example.parquet', columns = ['user_id', 'interaction.type'])\n\n{code}\n\nyields:\n\n{noformat}\n\n---------------------------------------------------------------------------\n\nArrowInvalid                              Traceback (most recent call last)\n\n<ipython-input-25-982ca2d96075> in <module>\n\n----> 1 table_latest = pq.read_table('/'.join([out_path, 'example.parquet']), columns = ['user_id', 'interaction.type'], filesystem = fs)\n\n      2 table_latest\n\n\n\n/usr/local/share/sciencebox/venv/lib/python3.6/site-packages/pyarrow/parquet.py in read_table(source, columns, use_threads, metadata, use_pandas_metadata, memory_map, read_dictionary, filesystem, filters, buffer_size, partitioning, use_legacy_dataset, ignore_prefixes, pre_buffer, coerce_int96_timestamp_unit)\n\n   1894 \n\n   1895         return dataset.read(columns=columns, use_threads=use_threads,\n\n-> 1896                             use_pandas_metadata=use_pandas_metadata)\n\n   1897 \n\n   1898     if ignore_prefixes is not None:\n\n\n\n/usr/local/share/sciencebox/venv/lib/python3.6/site-packages/pyarrow/parquet.py in read(self, columns, use_threads, use_pandas_metadata)\n\n   1744         table = self._dataset.to_table(\n\n   1745             columns=columns, filter=self._filter_expression,\n\n-> 1746             use_threads=use_threads\n\n   1747         )\n\n   1748 \n\n\n\n/usr/local/share/sciencebox/venv/lib/python3.6/site-packages/pyarrow/_dataset.pyx in pyarrow._dataset.Dataset.to_table()\n\n\n\n/usr/local/share/sciencebox/venv/lib/python3.6/site-packages/pyarrow/_dataset.pyx in pyarrow._dataset.Dataset.scanner()\n\n\n\n/usr/local/share/sciencebox/venv/lib/python3.6/site-packages/pyarrow/_dataset.pyx in pyarrow._dataset.Scanner.from_dataset()\n\n\n\n/usr/local/share/sciencebox/venv/lib/python3.6/site-packages/pyarrow/_dataset.pyx in pyarrow._dataset._populate_builder()\n\n\n\n/usr/local/share/sciencebox/venv/lib/python3.6/site-packages/pyarrow/error.pxi in pyarrow.lib.check_status()\n\n\n\nArrowInvalid: No match for FieldRef.Name(interaction.type) in user_id: string\n\ninteraction: struct<element: string, type: string>{noformat}\n\nWhereas: \n\n{code:python}\n\ntable_legacy = pq.read_table('example.parquet', columns = ['user_id', 'interaction.type'], use_legacy_dataset = True)\n\n{code}\n\nYields:\n\n{noformat}\n\npyarrow.Table\n\nuser_id: string\n\ninteraction: struct<type: string>\n\n  child 0, type: string{noformat}."
+    relevant: []
+    related:
+    - python/pyarrow/parquet.py::_ParquetDatasetV2.read
+    no_match: true
+    no_match_rationale: 'Reproduction of the new-dataset failure (read_table with columns=[''user_id'',''interaction.type''], new API) plus the legacy comparison. Same search as ARROW-13798:v1:ac1: no Python code at H makes a dotted column name work on the new path; _ParquetDatasetV2.read only forwards columns to C++. The legacy part is covered under ac2.'
+    confidence: unsure
+    note: Mixes the failing case with the working legacy one. Key labelled not_relevant.
+  - criterion_id: ARROW-14596:v1:ac1
+    text: |-
+      [Python] parquet.read_table nested fields in columns does not work for use_legacy_dataset=False
+
+      Reading nested field does not work with use_legacy_dataset=False.
+    relevant: []
+    related:
+    - python/pyarrow/parquet.py::_ParquetDatasetV2.read
+    - python/pyarrow/parquet.py::read_table
+    no_match: true
+    no_match_rationale: Searched parquet.py and dataset.py at H for nested, FieldRef, '.' splitting. read_table builds _ParquetDatasetV2 and forwards columns; _ParquetDatasetV2.read forwards them to Dataset.to_table (C++ ProjectColumns). Nothing in Python handles nested dotted columns on the new path, and the PR does not change parquet.py.
+    confidence: sure
+    note: Key labelled not_relevant.
+  - criterion_id: ARROW-14596:v1:ac2
+    text: "This works:\n\n\n\n \n\n{code:java}\n\nimport pyarrow.parquet as pq\n\nt = pq.read_table(\n\n source=*filename*,\n\n columns=['store_key', 'properties.country'], \n\n use_legacy_dataset=True,\n\n).to_pandas()\n\n{code}\n\nThis does not work (for the same parquet file):\n\n\n\n \n\n{code:java}\n\nimport pyarrow.parquet as pq\n\n\n\nt = pq.read_table(\n\n source=*filename*,\n\n columns=['store_key', 'properties.country'], \n\n use_legacy_dataset=False,\n\n).to_pandas(){code}."
+    relevant: []
+    related:
+    - python/pyarrow/parquet.py::_ParquetDatasetV2.read
+    no_match: true
+    no_match_rationale: 'Same as ARROW-14596:v1:ac1: the failing use_legacy_dataset=False call goes through read_table and _ParquetDatasetV2.read, which only forward columns to C++. No Python code at H makes it work, and the PR does not touch it. The legacy half only describes existing behaviour (see ARROW-13798:v1:ac2).'
+    confidence: unsure
+    note: Mixes a working legacy example and a failing new-API example. Key labelled not_relevant.
