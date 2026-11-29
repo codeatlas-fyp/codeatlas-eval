@@ -1,0 +1,148 @@
+case_id: AR-01
+labeller: Y
+labelled_on: "2026-11-29"
+labelling_guide_version: "silver-v1"
+minutes_spent: 3
+silver:
+  model: claude-sonnet-5-5
+  skill_version: "codeatlas-silver-label 1.2"
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: "2026-11-29T08:51:00Z"
+  draft_minutes: 8
+  reviewer: "Yusra Masood"
+  reviewed_on: "2026-11-29"
+  changed_fields: []
+  overrides: []
+jira_links:
+  - key: ARROW-13922
+    relevance: relevant
+    reason: "Commit b983146176 '[ARROW-13922] Fix ParquetDataset throw error when len(path_or_paths) == 1' fixes the issue (title_at_merge, issue text)."
+rules:
+  C1: {result: SATISFIED, reason: "ARROW-13922 history reconstructed; only summary edit 2022-04-04T07:42:09Z and description edit 2021-09-07, both before first commit 2022-04-05T10:32:18Z.", source_record: "sources/jira_ARROW-13922.json changelog.histories; sources/commits.json b983146176"}
+  C2: {result: SATISFIED, reason: "Changed files python/pyarrow/parquet.py and python/pyarrow/tests/parquet/test_dataset.py match no governance_paths entry.", source_record: "sources/files.json; sources/effective_policy.yaml"}
+  C3: {result: "", reason: "", source_record: ""}
+  C4: {result: "", reason: "", source_record: ""}
+  C5: {result: NOT_APPLICABLE, reason: "no CODEOWNERS file at the base commit", source_record: "sources/CODEOWNERS_at_base.txt"}
+  C6: {result: SATISFIED, reason: "No summary/description edit after last commit 2022-04-05T12:33:04Z (b0bca6261e); last edit 2022-04-04T07:42:09Z; history reconstructed.", source_record: "sources/jira_ARROW-13922.json changelog.histories; sources/commits.json b0bca6261e"}
+  C7: {result: NOT_APPLICABLE, reason: "no requirement asks for test evidence", source_record: "sources/jira_ARROW-13922_at_cutoff.txt"}
+  C8: {result: "", reason: "", source_record: ""}
+  C9: {result: SATISFIED, reason: "Only changed non-test entity is python/pyarrow/parquet.py::_ParquetDatasetV2.__init__ (hunk at line 1791); commits b983146176 and b0bca6261e carry ARROW-13922 and it is relevant to ac1 and ac2.", source_record: "sources/files.json; sources/commits.json; packet/entities.csv"}
+overall_verdict: {verdict: PASS, reason: "PASS: C1, C2, C6, C9 SATISFIED, C5 NOT_APPLICABLE"}
+semantic:
+  criteria:
+    - criterion_id: ARROW-13922:v1:ac1
+      text: |-
+        [Python] ParquetDataset throws error when len(path_or_paths) = 1
+
+
+
+
+
+        After updating pyarrow to version 5.0.0, ParquetDataset doesn't take a list of length 1 for path_or_paths.
+      relevant: ["python/pyarrow/parquet.py::_ParquetDatasetV2.__init__"]
+      related: ["python/pyarrow/dataset.py::dataset"]
+      no_match: false
+      no_match_rationale: ""
+      confidence: sure
+      note: "Searched path_or_paths, single_file, make_fragment, ParquetDataset. The fix removes the len==1 list branch in _ParquetDatasetV2.__init__ so a one-element list goes to ds.dataset (dataset.py::dataset, unchanged, related only)."
+    - criterion_id: ARROW-13922:v1:ac2
+      text: |-
+        Is this by design or a bug?
+
+
+
+
+
+        {code:java}
+
+        In [1]: import pyarrow.parquet as pq
+
+        In [2]: import pandas as pd
+
+        In [3]: df = pd.DataFrame({'A': [1, 2, 3], 'B': ['a', 'b', 'c']})
+
+        In [4]: df.to_parquet('test.parquet', index=False)
+
+        In [5]: pq.ParquetDataset('test.parquet', use_legacy_dataset=False).read(use_threads=False).to_pandas()
+
+        Out[5]:
+
+           A  B
+
+        0  1  a
+
+        1  2  b
+
+        2  3  c
+
+        In [6]: pq.ParquetDataset(['test.parquet'], use_legacy_dataset=False).read(use_threads=False).to_pandas()
+
+        ---------------------------------------------------------------------------
+
+        ValueError                                Traceback (most recent call last)
+
+        ValueError: cannot construct a FileSource from a path without a FileSystem
+
+        Exception ignored in: 'pyarrow._dataset._make_file_source'
+
+        Traceback (most recent call last):
+
+          File "/data/install/anaconda3/lib/python3.8/site-packages/pyarrow/parquet.py", line 1676, in __init__
+
+            fragment = parquet_format.make_fragment(single_file, filesystem)
+
+        ValueError: cannot construct a FileSource from a path without a FileSystem
+
+        ---------------------------------------------------------------------------
+
+        ArrowInvalid                              Traceback (most recent call last)
+
+        <ipython-input-6-ed8ec622cb5b> in <module>
+
+        ----> 1 pq.ParquetDataset(['test.parquet'], use_legacy_dataset=False).read(use_threads=False).to_pandas()/data/install/anaconda3/lib/python3.8/site-packages/pyarrow/parquet.py in __new__(cls, path_or_paths, filesystem, schema, metadata, split_row_groups, validate_schema, filters, metadata_nthreads, read_dictionary, memory_map, buffer_size, partitioning, use_legacy_dataset, pre_buffer, coerce_int96_timestamp_unit)
+
+           1284
+
+           1285         if not use_legacy_dataset:
+
+        -> 1286             return _ParquetDatasetV2(
+
+           1287                 path_or_paths, filesystem=filesystem,
+
+           1288                 filters=filters,/data/install/anaconda3/lib/python3.8/site-packages/pyarrow/parquet.py in __init__(self, path_or_paths, filesystem, filters, partitioning, read_dictionary, buffer_size, memory_map, ignore_prefixes, pre_buffer, coerce_int96_timestamp_unit, **kwargs)
+
+           1677
+
+           1678             self._dataset = ds.FileSystemDataset(
+
+        -> 1679                 [fragment], schema=fragment.physical_schema,
+
+           1680                 format=parquet_format,
+
+           1681                 filesystem=fragment.filesystem/data/install/anaconda3/lib/python3.8/site-packages/pyarrow/_dataset.pyx in pyarrow._dataset.Fragment.physical_schema.__get__()/data/install/anaconda3/lib/python3.8/site-packages/pyarrow/error.pxi in pyarrow.lib.pyarrow_internal_check_status()/data/install/anaconda3/lib/python3.8/site-packages/pyarrow/error.pxi in pyarrow.lib.check_status()ArrowInvalid: Called Open() on an uninitialized FileSource
+
+        In [7]: pq.ParquetDataset(['test.parquet', 'test.parquet'], use_legacy_dataset=False).read(use_threads=False).to_pandas()
+
+        Out[7]:
+
+           A  B
+
+        0  1  a
+
+        1  2  b
+
+        2  3  c
+
+        3  1  a
+
+        4  2  b
+
+        5  3  c
+
+        {code}.
+      relevant: ["python/pyarrow/parquet.py::_ParquetDatasetV2.__init__"]
+      related: ["python/pyarrow/dataset.py::dataset"]
+      no_match: false
+      no_match_rationale: ""
+      confidence: sure
+      note: "Searched path_or_paths, single_file, make_fragment, ParquetDataset. The fix removes the len==1 list branch in _ParquetDatasetV2.__init__ so a one-element list goes to ds.dataset (dataset.py::dataset, unchanged, related only)."
