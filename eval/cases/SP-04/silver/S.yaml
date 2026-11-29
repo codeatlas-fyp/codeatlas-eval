@@ -1,0 +1,59 @@
+case_id: SP-04
+labeller: S
+labelled_on: '2026-11-29'
+labelling_guide_version: silver-v1
+minutes_spent: 2
+silver:
+  model: claude-opus-5-5
+  skill_version: codeatlas-silver-label 1.2
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: '2026-11-28T21:05:34Z'
+  draft_minutes: 1
+  reviewer: Saleha Muhammad
+  reviewed_on: '2026-11-29'
+  changed_fields:
+  - rules.C9
+  overrides: []
+jira_links: []
+rules:
+  C1:
+    result: INSUFFICIENT_EVIDENCE
+    reason: no scored key
+    source_record: 'case.yaml jira_links: []; sources/jira_links.json links: []'
+  C2:
+    result: SATISFIED
+    reason: Changed files python/docs/source/user_guide/sql/arrow_pandas.rst and four python/pyspark/ modules match no governance_paths entry.
+    source_record: sources/files.json; sources/effective_policy.yaml governance_paths
+  C3:
+    result: ''
+    reason: ''
+    source_record: ''
+  C4:
+    result: ''
+    reason: ''
+    source_record: ''
+  C5:
+    result: NOT_APPLICABLE
+    reason: no CODEOWNERS file at the base commit
+    source_record: sources/CODEOWNERS_at_base.txt
+  C6:
+    result: INSUFFICIENT_EVIDENCE
+    reason: no scored key
+    source_record: 'case.yaml jira_links: []; sources/jira_links.json links: []'
+  C7:
+    result: NOT_APPLICABLE
+    reason: no requirement asks for test evidence
+    source_record: 'case.yaml jira_links: [] (no issue text)'
+  C8:
+    result: ''
+    reason: ''
+    source_record: ''
+  C9:
+    result: VIOLATED
+    reason: Docstring lines changed inside pandas/generic.py::Frame.to_json, Frame.bool, indexes/base.py::Index.get_level_values and 2 more (series.py::Series.duplicated, sql/streaming/readwriter.py::DataStreamReader.table), all by commit 5e0cccb152 'Remove PySpark doc build warnings'; the PR has no Jira key anywhere, so they fail (a). All five are formatting-only docstring edits (section underline length, 'Examples:' colon, line re-wrap), counted per P8.
+    source_record: sources/files.json patches; sources/commits.json 5e0cccb152; files read at H
+overall_verdict:
+  verdict: REVIEW
+  reason: 'REVIEW: C9 VIOLATED'
+semantic:
+  criteria: []
