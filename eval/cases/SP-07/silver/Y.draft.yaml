@@ -1,0 +1,43 @@
+case_id: SP-07
+labeller: Y
+labelled_on: "2026-11-29"
+labelling_guide_version: "silver-v1"
+minutes_spent: 0
+silver:
+  model: claude-sonnet-5-5
+  skill_version: "codeatlas-silver-label 1.2"
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: "2026-11-29T15:40:25Z"
+  draft_minutes: 5
+  reviewer: ""
+  reviewed_on: ""
+  changed_fields: []
+  overrides: []
+jira_links:
+  - key: SPARK-39029
+    relevance: relevant
+    reason: "Title at merge '[SPARK-39029][PYTHON][TESTS] Improve the test coverage for pyspark/broadcast.py'; commits b97cc8c8c7 and 86a8d931ec add broadcast tests with SPARK-39029 comments, matching the issue text."
+rules:
+  C1: {result: SATISFIED, reason: "No summary/description edit in the SPARK-39029 changelog at or before the cutoff (only Link, RemoteIssueLink, assignee, status entries); history reconstructed.", source_record: "sources/jira_SPARK-39029.json changelog.histories; case.yaml reconstruction_status"}
+  C2: {result: SATISFIED, reason: "Only python/pyspark/tests/test_broadcast.py changed; it matches no governance_paths entry.", source_record: "sources/files.json; sources/effective_policy.yaml"}
+  C3: {result: "", reason: "", source_record: ""}
+  C4: {result: "", reason: "", source_record: ""}
+  C5: {result: NOT_APPLICABLE, reason: "no CODEOWNERS file at the base commit", source_record: "sources/CODEOWNERS_at_base.txt"}
+  C6: {result: SATISFIED, reason: "No summary/description edit at or before the cutoff, so none after the last commit (2022-05-03T07:22:01Z); history reconstructed.", source_record: "sources/jira_SPARK-39029.json changelog.histories; sources/commits.json"}
+  C7: {result: NOT_APPLICABLE, reason: "no requirement asks for test evidence", source_record: "sources/jira_SPARK-39029_at_cutoff.txt"}
+  C8: {result: "", reason: "", source_record: ""}
+  C9: {result: NOT_APPLICABLE, reason: "The PR changes only a test file (python/pyspark/tests/test_broadcast.py); no non-test function or method under python/pyspark/ changed.", source_record: "sources/files.json"}
+overall_verdict: {verdict: PASS, reason: "PASS: C1, C2, C6 SATISFIED; C5, C7, C9 NOT_APPLICABLE; none VIOLATED or INSUFFICIENT_EVIDENCE."}
+semantic:
+  criteria:
+    - criterion_id: "SPARK-39029:v1:ac1"
+      text: |-
+        Improve the test coverage for pyspark/broadcast.py
+
+        Improve the test coverage of rddsampler.py.
+      relevant: []
+      related: []
+      no_match: true
+      no_match_rationale: "Searched 'broadcast', 'rddsampler', 'coverage' across python/pyspark/ at head. The PR changes only the test file python/pyspark/tests/test_broadcast.py (adds test_broadcast_when_sc_none and test_broadcast_for_error_condition); the requirement is met by adding tests, which are never relevant. broadcast.py and rddsampler.py themselves are unchanged (the PR does not touch rddsampler.py)."
+      confidence: sure
+      note: ""
