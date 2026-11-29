@@ -1,0 +1,67 @@
+case_id: AF-05
+labeller: Y
+labelled_on: "2026-11-29"
+labelling_guide_version: "silver-v1"
+minutes_spent: 5
+silver:
+  model: "claude-sonnet-5-5"
+  skill_version: "codeatlas-silver-label 1.2"
+  skill_sha256: "a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08"
+  drafted_at: "2026-11-29T10:03:31Z"
+  draft_minutes: 10
+  reviewer: "Yusra Masood"
+  reviewed_on: "2026-11-29"
+  changed_fields: ["semantic.AIRFLOW-3632:v1:ac2"]
+  overrides: []
+jira_links:
+  - key: AIRFLOW-3632
+    relevance: relevant
+    reason: "All 5 commits (d068ee66..1d6766ed) carry the key and add replace_microseconds to the trigger_dag endpoint, which is what the issue text asks for."
+rules:
+  C1: {result: SATISFIED, reason: "AIRFLOW-3632 history is reconstructed with 0 changelog entries up to the cutoff, so no summary/description edit after the first commit (2019-11-18T14:53:57Z).", source_record: "sources/jira_AIRFLOW-3632.json changelog.histories (empty); case.yaml reconstruction_status: reconstructed"}
+  C2: {result: SATISFIED, reason: "Changed files (UPDATING.md, airflow/utils/strings.py, airflow/www/api/experimental/endpoints.py, tests/www/api/experimental/test_endpoints.py) match no governance_paths entry.", source_record: "sources/files.json; sources/effective_policy.yaml governance_paths"}
+  C3: {result: "", reason: "", source_record: ""}
+  C4: {result: "", reason: "", source_record: ""}
+  C5: {result: NOT_APPLICABLE, reason: "no CODEOWNERS file at the base commit", source_record: "sources/CODEOWNERS_at_base.txt"}
+  C6: {result: SATISFIED, reason: "AIRFLOW-3632 history is reconstructed with 0 changelog entries up to the cutoff, so no summary/description edit after the last commit (2019-11-19T08:32:29Z).", source_record: "sources/jira_AIRFLOW-3632.json changelog.histories (empty); sources/commits.json"}
+  C7: {result: NOT_APPLICABLE, reason: "no requirement asks for test evidence", source_record: "sources/jira_AIRFLOW-3632_at_cutoff.txt"}
+  C8: {result: "", reason: "", source_record: ""}
+  C9: {result: SATISFIED, reason: "Changed entities: airflow/www/api/experimental/endpoints.py::trigger_dag (modified) and airflow/utils/strings.py::to_boolean (added). Both were touched by commits carrying AIRFLOW-3632 (d068ee66 added to_boolean and the endpoint change) and both are in the relevant list of AIRFLOW-3632:v1:ac1.", source_record: "sources/files.json patches; sources/commits.json; git log -L to_boolean; semantic ac1"}
+overall_verdict: {verdict: PASS, reason: "No rule VIOLATED or INSUFFICIENT_EVIDENCE among C1, C2, C5, C6, C9."}
+semantic:
+  criteria:
+    - criterion_id: "AIRFLOW-3632:v1:ac1"
+      text: |-
+        dag_runs endpoint does not allow quick subsequent requests to same DAG
+
+        The experimental API endpoint to start dag runs (/dags/<string:dag_id>/dag_runs) does not allow quick subsequent requests to run same dag as trigger_dag controller method does not pass replace_microseconds argument to trigger_dag method of common/experimental/trigger_dag.py.
+      relevant:
+        - "airflow/www/api/experimental/endpoints.py::trigger_dag"
+        - "airflow/utils/strings.py::to_boolean"
+      related:
+        - "airflow/api/common/experimental/trigger_dag.py::trigger_dag"
+        - "airflow/api/common/experimental/trigger_dag.py::_trigger_dag"
+      no_match: false
+      no_match_rationale: ""
+      confidence: sure
+      note: "endpoints.trigger_dag now reads replace_microseconds from the request (default execution_date is None) and passes it on; to_boolean parses it. The common trigger_dag/_trigger_dag already accepted the argument and are unchanged, so they are related (they consume it) rather than relevant."
+    - criterion_id: "AIRFLOW-3632:v1:ac2"
+      text: "The attached shell script runs example_bash_operator in quick successions."
+      relevant: []
+      related: []
+      no_match: true
+      no_match_rationale: "Searched the whole analysis root (/) at head_at_merge, excluding tests, airflow/_vendor, airflow/www/static and docs, for: example_bash_operator (1 file: airflow/example_dags/example_bash_operator.py, the DAG definition only), quick (10 files, unrelated uses e.g. UPDATING.md logging recap, www/views.py DFS comment), 'subsequent request' (0 hits), curl (7 files, build/CI scripts e.g. run_ci_tests.sh codecov upload, deploy_app.sh health check) and dag_runs (14 files). Callers checked: endpoints.py::dag_runs (GET handler listing runs via get_dag_runs, triggers nothing), api/client/json_client.py::Client.trigger_dag (one POST, does not send replace_microseconds), scheduler/backfill/mark_tasks code (internal dag run handling, not the REST endpoint). The criterion describes an attached reproduction script that is not in the repository; only test code (never relevant) exercises the endpoint."
+      confidence: unsure
+      note: "The criterion is a reproduction step, not a behaviour in code; a no_match is the closest fit but the reviewer may prefer INDETERMINATE."
+    - criterion_id: "AIRFLOW-3632:v1:ac3"
+      text: |-
+        Only first request is accepted and subsequent requests are rejected with message "Run id manual__xxxxxx already exists for dag id example_bash_operator".
+      relevant:
+        - "airflow/www/api/experimental/endpoints.py::trigger_dag"
+        - "airflow/utils/strings.py::to_boolean"
+      related:
+        - "airflow/api/common/experimental/trigger_dag.py::_trigger_dag"
+      no_match: false
+      no_match_rationale: ""
+      confidence: unsure
+      note: "This criterion states the symptom. The code that raises the message is _trigger_dag (DagRunAlreadyExists), listed as related. The fix that avoids it is the endpoint passing replace_microseconds=False, so the same entities as ac1 are relevant."
