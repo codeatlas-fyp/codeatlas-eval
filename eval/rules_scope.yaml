@@ -92,7 +92,7 @@ rules:
       Cases whose scored keys are all title_only are reported separately (B3).
     tested_instead: CH-10, CH-15 (in addition)
 # Semantic matching (criterion -> code) is tested on the sandbox too. CodeAtlas's criteria splitter merges each
-# sandbox issue into one criterion (eval/challenge/FINDINGS.md), so the no-match criteria of CH-11 and CH-14 cannot
-# be scored on their own.
+# sandbox issue into one criterion (eval/challenge/FINDINGS.md), so CH-11's SMS item and CH-14's item 3 are merged
+# into one criterion, not separately scorable.
 semantic:
   tested_instead: CH-11, CH-14
