@@ -1,0 +1,14 @@
+case_id,set,repo,pr_number,jira_keys,merge_commit_sha,category_provisional
+CH-01,challenge,sandbox,7,SBX-64,e5f49ac65405b9f95a9e09b9a2894b0d113c2ce4,supported_approval
+CH-02,challenge,sandbox,8,SBX-65,ad6b31401a9bb5ca4151c5df84111d2a723d87e6,stale_approval
+CH-03,challenge,sandbox,9,SBX-66,3292777c8ee363bcbc30b42278174d3ebf8a6699,non_owner_approval
+CH-06,challenge,sandbox,17,SBX-73,6676da3a0a5ecdd9efe63c8619a86db9bbffd657,edit_after_cutoff
+CH-08,challenge,sandbox,10,SBX-67,32d987d1d2e21d7b960b56a52cc5ed07ec399550,governance_change
+CH-10,challenge,sandbox,16,,4c51fe3937939d4ffb50b2f09e2a1d9ed534d26a,no_key
+CH-11,challenge,sandbox,18,SBX-74,43da318f13f01938bce85e9722967cfd7e0c2ae1,semantic_no_match
+CH-13,challenge,sandbox,11,SBX-68,4ce4c7b9bf02d066dd2cc3f2849cc169384af808,requirement_changed
+CH-14,challenge,sandbox,12,SBX-69,31f2f93486968804b5ca82b8f5e256108ba810ae,requirement_changed
+CH-15,challenge,sandbox,13,SBX-70,2f6a8f1cfae0d1bc2f6d307eb0a59b2e607651cb,unexplained_change
+CH-16,challenge,sandbox,14,SBX-71,7512acb669b8de9b50c8696c701f7c81bebc410b,test_evidence
+CH-17,challenge,sandbox,15,SBX-72,5444b534a880832262d53fa88308dfb97eb94ac0,assignee_mismatch
+CH-18-R,challenge,sandbox,19,SBX-75,2a0df15e2f1c7d744561c581fd58b444df483341,demo_rehearsal
