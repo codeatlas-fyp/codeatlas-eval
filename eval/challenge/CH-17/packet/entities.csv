@@ -1,0 +1,30 @@
+entity_id,label_ref,kind,file,start_line,end_line,is_test,signature
+books.Book,books.py::Book,class,books.py,11,17,0,
+books.Catalog,books.py::Catalog,class,books.py,21,51,0,
+books.Catalog.add,books.py::Catalog.add,method,books.py,26,29,0,"def add(self, book: Book) -> None"
+books.Catalog.remove,books.py::Catalog.remove,method,books.py,31,34,0,"def remove(self, isbn: str) -> None"
+books.Catalog.find,books.py::Catalog.find,method,books.py,36,37,0,"def find(self, isbn: str) -> Book | None"
+books.Catalog.find_or_raise,books.py::Catalog.find_or_raise,method,books.py,39,44,0,"def find_or_raise(self, isbn: str) -> Book"
+books.Catalog.search_by_author,books.py::Catalog.search_by_author,method,books.py,46,48,0,"def search_by_author(self, author: str) -> list[Book]"
+books.Catalog.count,books.py::Catalog.count,method,books.py,50,51,0,def count(self) -> int
+books.Member,books.py::Member,class,books.py,55,60,0,
+books.renew_membership,books.py::renew_membership,function,books.py,63,72,0,"def renew_membership(member: Member, additional_days: int) -> Member"
+loans.Loan,loans.py::Loan,class,loans.py,15,39,0,
+loans.Loan.due_date,loans.py::Loan.due_date,method,loans.py,23,27,0,def due_date(self) -> date
+loans.Loan.is_overdue,loans.py::Loan.is_overdue,method,loans.py,29,34,0,"def is_overdue(self, today: date, grace_days: int = 0) -> bool"
+loans.Loan.days_overdue,loans.py::Loan.days_overdue,method,loans.py,36,39,0,"def days_overdue(self, today: date) -> int"
+loans.LoanLedger,loans.py::LoanLedger,class,loans.py,42,82,0,
+loans.LoanLedger.__init__,loans.py::LoanLedger.__init__,method,loans.py,45,46,0,"def __init__(self, loans: list[Loan] | None = None) -> None"
+loans.LoanLedger.borrow,loans.py::LoanLedger.borrow,method,loans.py,48,58,0,"def borrow(self, isbn: str, borrower_id: str, when: date) -> Loan"
+loans.LoanLedger.return_book,loans.py::LoanLedger.return_book,method,loans.py,60,67,0,"def return_book(self, isbn: str, when: date) -> Loan"
+loans.LoanLedger.open_loans,loans.py::LoanLedger.open_loans,method,loans.py,69,75,0,"def open_loans(self, borrower_id: str | None = None) -> list[Loan]"
+loans.LoanLedger._open_for,loans.py::LoanLedger._open_for,method,loans.py,77,82,0,"def _open_for(self, isbn: str) -> Loan | None"
+payments.fees.calculate_late_fee,payments/fees.py::calculate_late_fee,function,payments/fees.py,14,23,0,def calculate_late_fee(days_overdue: int) -> Decimal
+payments.fees.is_fee_waivable,payments/fees.py::is_fee_waivable,function,payments/fees.py,26,28,0,"def is_fee_waivable(days_overdue: int, is_first_offence: bool) -> bool"
+payments.fees.format_receipt,payments/fees.py::format_receipt,function,payments/fees.py,31,45,0,"def format_receipt(member_name: str, book_title: str, loan_days: int) -> str"
+tests.test_smoke.test_catalog_add_and_find,tests/test_smoke.py::test_catalog_add_and_find,function,tests/test_smoke.py,11,16,1,def test_catalog_add_and_find() -> None
+tests.test_smoke.test_loan_lifecycle_marks_returned,tests/test_smoke.py::test_loan_lifecycle_marks_returned,function,tests/test_smoke.py,19,24,1,def test_loan_lifecycle_marks_returned() -> None
+tests.test_smoke.test_late_fee_zero_when_not_overdue,tests/test_smoke.py::test_late_fee_zero_when_not_overdue,function,tests/test_smoke.py,27,28,1,def test_late_fee_zero_when_not_overdue() -> None
+tests.test_smoke.test_late_fee_scales_with_days,tests/test_smoke.py::test_late_fee_scales_with_days,function,tests/test_smoke.py,31,32,1,def test_late_fee_scales_with_days() -> None
+tests.test_smoke.test_late_fee_capped,tests/test_smoke.py::test_late_fee_capped,function,tests/test_smoke.py,35,36,1,def test_late_fee_capped() -> None
+tests.test_smoke.test_first_offence_short_delay_is_waivable,tests/test_smoke.py::test_first_offence_short_delay_is_waivable,function,tests/test_smoke.py,39,42,1,def test_first_offence_short_delay_is_waivable() -> None
