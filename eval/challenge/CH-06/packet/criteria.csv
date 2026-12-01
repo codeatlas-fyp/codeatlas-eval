@@ -1,0 +1,9 @@
+criterion_id,key,version_no,criterion_text
+SBX-73:v1:ac1,SBX-73,1,"Reject an overdue check dated before the loan
+
+As a librarian, I want an overdue check with a date before the loan started to be reported as an error, not silently answered.
+
+*Acceptance criteria*
+
+# Given a loan borrowed on a date D, when Loan.is_overdue (loans.py) is called with a today earlier than D, then it raises ValueError.
+# Given a today on or after the loan date, when Loan.is_overdue is called, then it returns the same result as before."
