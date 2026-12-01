@@ -1,0 +1,113 @@
+case_id: AF-R03
+labeller: Y
+labelled_on: "2026-11-29"
+labelling_guide_version: "silver-v1"
+minutes_spent: 3
+silver:
+  model: claude-sonnet-5-5
+  skill_version: "codeatlas-silver-label 1.2"
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: "2026-11-29T16:30:00Z"
+  draft_minutes: 12
+  reviewer: "Yusra Masood"
+  reviewed_on: "2026-11-29"
+  changed_fields: []
+  overrides: []
+jira_links:
+  - key: AIRFLOW-6101
+    relevance: relevant
+    reason: "PR title at merge '[AIRFLOW-6101] [AIP-21] Rename DataFlow operators and hook'; commit 054d185 renames the Dataflow classes and adds deprecation shims, as the issue text asks."
+rules:
+  C1:
+    result: VIOLATED
+    reason: "AIRFLOW-6101 summary edited 2019-12-19T13:49:00Z, after the first commit (2019-12-19T09:40:17Z); history reconstructed."
+    source_record: "sources/jira_AIRFLOW-6101.json changelog.histories[1]; sources/commits.json"
+  C2:
+    result: SATISFIED
+    reason: "None of the 11 changed files matches a governance_paths entry."
+    source_record: "sources/files.json; sources/effective_policy.yaml"
+  C3: {result: "", reason: "", source_record: ""}
+  C4: {result: "", reason: "", source_record: ""}
+  C5:
+    result: NOT_APPLICABLE
+    reason: "no CODEOWNERS file at the base commit"
+    source_record: "sources/CODEOWNERS_at_base.txt"
+  C6:
+    result: VIOLATED
+    reason: "AIRFLOW-6101 summary edited 2019-12-19T13:49:00Z, after the last commit (2019-12-19T09:40:17Z, single commit); history reconstructed."
+    source_record: "sources/jira_AIRFLOW-6101.json changelog.histories[1]; sources/commits.json"
+  C7:
+    result: NOT_APPLICABLE
+    reason: "no requirement asks for test evidence"
+    source_record: "sources/jira_AIRFLOW-6101_at_cutoff.txt"
+  C8: {result: "", reason: "", source_record: ""}
+  C9:
+    result: SATISFIED
+    reason: "Nine changed non-test functions/methods, all in commit 054d185 (key AIRFLOW-6101). Four contrib __init__ shims are in the criterion's relevant list. Follow-ons of the renames: _fallback_to_project_id_from_variables (annotation DataFlowHook->DataflowHook, follows from DataflowHook), DataflowCreateJavaJobOperator.execute, DataflowTemplatedJobStartOperator.execute and DataflowCreatePythonJobOperator.execute (call DataflowHook instead of DataFlowHook, follows from DataflowHook), create_evaluate_ops (uses DataflowCreatePythonJobOperator, follows from DataflowCreatePythonJobOperator)."
+    source_record: "sources/files.json; sources/commits.json; semantic AIRFLOW-6101:v1:ac1"
+overall_verdict: {verdict: REVIEW, reason: "REVIEW: C1 VIOLATED, C6 VIOLATED"}
+semantic:
+  criteria:
+    - criterion_id: AIRFLOW-6101:v1:ac1
+      text: |-
+        Rename DataFlow operators and hook
+
+        Added deprecation warning to these classes:
+         * airflow.gcp.operators.dataflow.DataflowCreateJavaJobOperator
+        airflow.gcp.operators.dataflow.DataflowCreatePythonJobOperator
+        airflow.gcp.operators.dataflow.DataflowTemplatedJobStartOperator
+        airflow.gcp.hooks.dataflow.DataflowHook
+
+          was:
+        Added deprecation warning to these classes:
+         * airflow.gcp.operators.bigquery.BigQueryDeleteTableOperator
+         * airflow.gcp.operators.bigquery.BigQueryToBigQueryOperator
+         * airflow.gcp.operators.bigquery.BigQueryGetDataOperator
+         * airflow.gcp.operators.bigquery.BigQueryCheckOperator
+         * airflow.gcp.operators.bigquery.BigQueryIntervalCheckOperator
+         * airflow.gcp.operators.bigquery.BigQueryValueCheckOperator
+         * airflow.gcp.hooks.bigquery.BigQueryHook
+         * airflow.gcp.operators.bigquery.BigQueryCreateEmptyDatasetOperator
+         * airflow.gcp.operators.bigquery.BigQueryCreateEmptyTableOperator
+         * airflow.gcp.operators.bigquery.BigQueryCreateExternalTableOperator
+         * airflow.gcp.operators.bigquery.BigQueryDeleteDatasetOperator
+         * airflow.gcp.operators.bigquery.BigQueryExecuteQueryOperator
+         * airflow.gcp.sensors.bigquery.BigQueryTableExistenceSensor
+         
+
+
+        > Rename dataflow service
+        > -----------------------
+        >
+        >                 Key: AIRFLOW-6101
+        >                 URL: https://issues.apache.org/jira/browse/AIRFLOW-6101
+        >             Project: Apache Airflow
+        >          Issue Type: Sub-task
+        >          Components: gcp
+        >    Affects Versions: 1.10.6
+        >            Reporter: Michał Słowikowski
+        >            Priority: Minor
+        >
+        > Added deprecation warning to these classes:
+        >  * airflow.gcp.operators.dataflow.DataflowCreateJavaJobOperator
+        > airflow.gcp.operators.dataflow.DataflowCreatePythonJobOperator
+        > airflow.gcp.operators.dataflow.DataflowTemplatedJobStartOperator
+        > airflow.gcp.hooks.dataflow.DataflowHook.
+      relevant:
+        - airflow/gcp/operators/dataflow.py::DataflowCreateJavaJobOperator
+        - airflow/gcp/operators/dataflow.py::DataflowCreatePythonJobOperator
+        - airflow/gcp/operators/dataflow.py::DataflowTemplatedJobStartOperator
+        - airflow/gcp/hooks/dataflow.py::DataflowHook
+        - airflow/contrib/hooks/gcp_dataflow_hook.py::DataFlowHook.__init__
+        - airflow/contrib/operators/dataflow_operator.py::DataFlowJavaOperator.__init__
+        - airflow/contrib/operators/dataflow_operator.py::DataFlowPythonOperator.__init__
+        - airflow/contrib/operators/dataflow_operator.py::DataflowTemplateOperator.__init__
+      related:
+        - airflow/contrib/hooks/gcp_dataflow_hook.py::DataFlowHook
+        - airflow/contrib/operators/dataflow_operator.py::DataFlowJavaOperator
+        - airflow/contrib/operators/dataflow_operator.py::DataFlowPythonOperator
+        - airflow/contrib/operators/dataflow_operator.py::DataflowTemplateOperator
+      no_match: false
+      no_match_rationale: ""
+      confidence: unsure
+      note: "Criterion text is the issue title plus a stale 'was:' BigQuery list as frozen; labelled as given (the current list names the four Dataflow classes). Renamed classes are relevant because the criterion is about the classes themselves; the contrib __init__ methods are where the deprecation warning is emitted. The contrib shim classes are marked related, not relevant (unsure). create_evaluate_ops, the three execute methods and the type annotation in _fallback_to_project_id_from_variables only use the new names, so they are not listed."

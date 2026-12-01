@@ -1,0 +1,67 @@
+# Silver label (Silver Labelling Plan and Guidelines, 28 Nov 2026; rules from Labelling Guidelines v1).
+# Drafted by Claude with the codeatlas-silver-label skill from the frozen sources/ and packet/ and the clone at
+# head_at_merge only; never the live PR or Jira pages, never CodeAtlas output, never the other labeller's files.
+case_id: SP-05
+labeller: Y
+labelled_on: "2026-11-29"
+labelling_guide_version: "silver-v1"
+minutes_spent: 0
+silver:
+  model: claude-sonnet-5-5
+  skill_version: "codeatlas-silver-label 1.2"
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: "2026-11-29T15:24:00Z"
+  draft_minutes: 5
+  reviewer: ""
+  reviewed_on: ""
+  changed_fields: []
+  overrides: []
+jira_links:
+  - key: SPARK-38854
+    relevance: relevant
+    reason: "PR title at merge '[SPARK-38854][PYTHON][TEST] Improve the test coverage for pyspark/statcounter.py' matches the issue text at cutoff; the PR adds tests to python/pyspark/tests/test_statcounter.py (files.json)."
+rules:
+  C1:
+    result: SATISFIED
+    reason: "History reconstructed. The only summary/description edit (description, 2022-04-11T07:39:44Z) is before the first commit (e1dd3e0582, 2022-04-11T14:42:02Z); no later edit up to the cutoff."
+    source_record: "sources/jira_SPARK-38854.json changelog.histories; sources/commits.json"
+  C2:
+    result: SATISFIED
+    reason: "The only changed file is python/pyspark/tests/test_statcounter.py, which matches no governance_paths entry."
+    source_record: "sources/files.json; sources/effective_policy.yaml"
+  C3: {result: "", reason: "", source_record: ""}
+  C4: {result: "", reason: "", source_record: ""}
+  C5:
+    result: NOT_APPLICABLE
+    reason: "no CODEOWNERS file at the base commit"
+    source_record: "sources/CODEOWNERS_at_base.txt"
+  C6:
+    result: SATISFIED
+    reason: "History reconstructed. The only summary/description edit (2022-04-11T07:39:44Z) is before the last commit (4d9a79a906, 2022-04-12T09:02:23Z), none after it up to the cutoff."
+    source_record: "sources/jira_SPARK-38854.json changelog.histories; sources/commits.json"
+  C7:
+    result: NOT_APPLICABLE
+    reason: "no requirement asks for test evidence"
+    source_record: "sources/jira_SPARK-38854_at_cutoff.txt"
+  C8: {result: "", reason: "", source_record: ""}
+  C9:
+    result: NOT_APPLICABLE
+    reason: "The PR changes only python/pyspark/tests/test_statcounter.py; no non-test function or method under python/pyspark/ changed."
+    source_record: "sources/files.json"
+overall_verdict: {verdict: PASS, reason: "PASS: C1, C2, C6 SATISFIED; C5, C9 NOT_APPLICABLE; none VIOLATED or INSUFFICIENT_EVIDENCE"}
+semantic:
+  criteria:
+    - criterion_id: "SPARK-38854:v1:ac1"
+      text: |-
+        Improve the test coverage for pyspark/statcounter.py
+
+        Improve the test coverage of statcounter.py.
+      relevant: []
+      related:
+        - python/pyspark/statcounter.py::StatCounter.mergeStats
+        - python/pyspark/statcounter.py::StatCounter.variance
+        - python/pyspark/statcounter.py::StatCounter.sampleVariance
+      no_match: true
+      no_match_rationale: "Searched 'statcounter' and 'coverage' in python/pyspark/ at head_at_merge. The criterion is met by the tests added in python/pyspark/tests/test_statcounter.py (test_merge_stats, test_variance_when_size_zero), which are test code (is_test=1) and so never relevant. statcounter.py itself is unchanged and only the code under test (mergeStats, variance, sampleVariance), not code that carries out the criterion; callers (RDD.stats in rdd.py) do not do it either."
+      confidence: sure
+      note: "Single criterion (issue text is title plus a one-line description)."

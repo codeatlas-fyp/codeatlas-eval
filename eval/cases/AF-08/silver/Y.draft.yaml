@@ -1,0 +1,66 @@
+# Silver label (Silver Labelling Plan and Guidelines, 28 Nov 2026; rules from Labelling Guidelines v1).
+# Drafted by Claude with the codeatlas-silver-label skill from the frozen sources/ and packet/ and the clone at
+# head_at_merge only; never the live PR or Jira pages, never CodeAtlas output, never the other labeller's files.
+# The draft is committed as silver/<L>.draft.yaml first; the reviewed file is silver/<L>.yaml. Never edit either
+# after its commit: report a mistake to Areej.
+case_id: AF-08
+labeller: Y                        # S (Saleha) | Y (Yusra)
+labelled_on: "2026-11-29"          # YYYY-MM-DD
+labelling_guide_version: "silver-v1"
+minutes_spent: 0                   # human review minutes (the draft's own time goes in silver.draft_minutes)
+silver:
+  model: "claude-sonnet-5-5"
+  skill_version: "codeatlas-silver-label 1.2"
+  skill_sha256: "a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08"
+  drafted_at: "2026-11-29T10:25:00Z"
+  draft_minutes: 0
+  reviewer: ""
+  reviewed_on: ""
+  changed_fields: []
+  overrides: []
+jira_links:
+  - key: AIRFLOW-6316
+    relevance: relevant
+    reason: "title_at_merge '[AIRFLOW-6316] Use sphinx render in tutorial.rst' and commit 38194ee162 replace the hard-coded code blocks in docs/tutorial.rst with exampleinclude directives, which is the work the issue asks for"
+rules:
+  C1: {result: SATISFIED, reason: "Scored key AIRFLOW-6316 has reconstruction_status reconstructed with 0 archived edits up to the cutoff, so there is no summary/description edit after the first commit (2019-12-21T18:04:32Z)", source_record: "sources/jira_AIRFLOW-6316.json changelog.histories (empty); sources/jira_AIRFLOW-6316_at_cutoff.txt header; sources/commits.json"}
+  C2: {result: SATISFIED, reason: "The 3 changed files (airflow/example_dags/tutorial.py, docs/conf.py, docs/tutorial.rst) match no governance_paths entry in the effective policy", source_record: "sources/files.json; sources/effective_policy.yaml governance_paths"}
+  C3: {result: "", reason: "", source_record: ""}
+  C4: {result: "", reason: "", source_record: ""}
+  C5: {result: NOT_APPLICABLE, reason: "no CODEOWNERS file at the base commit", source_record: "sources/CODEOWNERS_at_base.txt"}
+  C6: {result: SATISFIED, reason: "Scored key AIRFLOW-6316 has reconstruction_status reconstructed with 0 archived edits up to the cutoff, so there is no summary/description edit after the last commit; the PR has one commit (2019-12-21T18:04:32Z), so first and last commit are the same", source_record: "sources/jira_AIRFLOW-6316.json changelog.histories (empty); sources/commits.json"}
+  C7: {result: NOT_APPLICABLE, reason: "no requirement asks for test evidence", source_record: "sources/jira_AIRFLOW-6316_at_cutoff.txt"}
+  C8: {result: "", reason: "", source_record: ""}
+  C9: {result: NOT_APPLICABLE, reason: "no non-test function or method under the analysis root changed: the changes in airflow/example_dags/tutorial.py (marker comments, task reordering) and docs/conf.py (extension list entry) are module-level code, and docs/tutorial.rst is not Python", source_record: "sources/files.json patches for airflow/example_dags/tutorial.py and docs/conf.py"}
+overall_verdict: {verdict: PASS, reason: "PASS: C1, C2, C6 SATISFIED; C5, C7, C9 NOT_APPLICABLE; no rule VIOLATED or INSUFFICIENT_EVIDENCE"}
+semantic:
+  criteria:
+    - criterion_id: "AIRFLOW-6316:v1:ac1"
+      text: |-
+        Use sphinx render in tutorial.rst
+
+        Recently we hard code in tutorial.rst which
+        is hard to maintain, such as `set_upstream`
+        is change to shift in tutorial.py but still
+        in tutorial.rst.
+      relevant:
+        - "docs/exts/exampleinclude.py::ExampleInclude.run"
+        - "docs/exts/removemarktransform.py::TrimDocMarkerFlagsTransform.apply"
+      related:
+        - "docs/exts/removemarktransform.py::TrimDocMarkerFlagsTransform.is_pycode"
+        - "docs/exts/exampleinclude.py::ExampleInclude"
+      no_match: false
+      no_match_rationale: ""
+      confidence: unsure
+      note: "The PR itself does this in docs/tutorial.rst (exampleinclude directives) and airflow/example_dags/tutorial.py (START/END markers), which are not Python entities, and it changes no function. The only Python code that carries out the sphinx rendering is the unchanged docs extension, so these two are labelled relevant: ExampleInclude.run (body reads the file via LiteralIncludeReader using :start-after:/:end-before: and builds the literal block) and TrimDocMarkerFlagsTransform.apply (strips the [START]/[END] markers from the rendered block; registered in docs/conf.py by the PR). is_pycode is only a helper of apply, so related. A reviewer could instead choose no_match (docs/rst work outside Python)."
+    - criterion_id: "AIRFLOW-6316:v1:ac2"
+      text: Use sphinx is a better way.
+      relevant:
+        - "docs/exts/exampleinclude.py::ExampleInclude.run"
+        - "docs/exts/removemarktransform.py::TrimDocMarkerFlagsTransform.apply"
+      related:
+        - "docs/exts/removemarktransform.py::TrimDocMarkerFlagsTransform.is_pycode"
+      no_match: false
+      no_match_rationale: ""
+      confidence: unsure
+      note: "Criterion is a restatement of the title (a rationale, not a separate behaviour); labelled with the same entities as ac1 for the same reasons. Same no_match alternative applies."

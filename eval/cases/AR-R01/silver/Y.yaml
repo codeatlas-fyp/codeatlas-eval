@@ -1,0 +1,61 @@
+case_id: AR-R01
+labeller: Y
+labelled_on: "2026-11-29"
+labelling_guide_version: "silver-v1"
+minutes_spent: 4
+silver:
+  model: claude-sonnet-5-5
+  skill_version: "codeatlas-silver-label 1.2"
+  skill_sha256: "a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08"
+  drafted_at: "2026-11-29T09:50:33Z"
+  draft_minutes: 8
+  reviewer: "Yusra Masood"
+  reviewed_on: "2026-11-29"
+  changed_fields: []
+  overrides: []
+jira_links:
+  - key: ARROW-15779
+    relevance: relevant
+    reason: "PR title at merge 'ARROW-15779: [Python] Create python bindings for Substrait consumer' matches the issue title; PR adds python/pyarrow/_substrait.pyx and substrait.py (files.json)."
+rules:
+  C1: {result: SATISFIED, reason: "ARROW-15779 history is reconstructed; changelog up to cutoff has no summary/description item (only assignee, worklog, labels, status), so no requirement edit after the first commit (2022-05-20T19:13:05Z).", source_record: "sources/jira_ARROW-15779.json changelog.histories; sources/commits.json"}
+  C2: {result: VIOLATED, reason: "PR changes .github/workflows/python.yml, which matches governance path .github/workflows/**.", source_record: "sources/files.json (.github/workflows/python.yml); sources/effective_policy.yaml governance_paths"}
+  C3: {result: "", reason: "", source_record: ""}
+  C4: {result: "", reason: "", source_record: ""}
+  C5: {result: NOT_APPLICABLE, reason: "no CODEOWNERS file at the base commit", source_record: "sources/CODEOWNERS_at_base.txt"}
+  C6: {result: SATISFIED, reason: "ARROW-15779 history is reconstructed; no summary/description edit up to cutoff, so none after the last commit (2022-05-20T19:35:24Z).", source_record: "sources/jira_ARROW-15779.json changelog.histories; sources/commits.json (af47f038c4)"}
+  C7: {result: NOT_APPLICABLE, reason: "no requirement asks for test evidence", source_record: "sources/jira_ARROW-15779_at_cutoff.txt"}
+  C8: {result: "", reason: "", source_record: ""}
+  C9: {result: VIOLATED, reason: "Changed non-test .py functions in python/setup.py: build_ext.initialize_options, build_ext._run_cmake, build_ext._bundle_arrow_cpp, build_ext._failure_permitted. No commit in merge_base..H has a Jira key in its message (fails a), and none of these is in a relevant list of any ARROW-15779 criterion (fails b); the build-flag edits are not the Python binding itself.", source_record: "sources/files.json (python/setup.py patch); git log cc2265a..af47f03; packet/entities.csv"}
+overall_verdict: {verdict: REVIEW, reason: "REVIEW: C2 VIOLATED, C9 VIOLATED"}
+semantic:
+  criteria:
+    - criterion_id: "ARROW-15779:v1:ac1"
+      text: |-
+        [Python] Create python bindings for Substrait consumer
+
+        We will want to figure out how to expose the Substrait consumer to python.
+      relevant: []
+      related: []
+      no_match: true
+      no_match_rationale: "Searched python/ at H for substrait, run_query, consume. The binding is python/pyarrow/_substrait.pyx::run_query (+ _parse_json_plan) with python/pyarrow/includes/libarrow_substrait.pxd and pyarrow/substrait.py (re-export only); these are Cython/.pxd or module-level re-export code with no function entity in entities.csv. python/setup.py and conftest.py changes are build flags and test config, not the binding. Tests are never relevant."
+      confidence: sure
+      note: ""
+    - criterion_id: "ARROW-15779:v1:ac2"
+      text: |-
+        This could be a single method that accepts a buffer of bytes and returns an iterator of record batches but we might also want a helper method that returns a table.
+      relevant: []
+      related: []
+      no_match: true
+      no_match_rationale: "Searched python/ at H for run_query, RecordBatchReader, substrait. run_query(plan) in python/pyarrow/_substrait.pyx takes a Buffer and returns a RecordBatchReader, but it is a Cython def in a .pyx file with no entity in entities.csv (no entity for pyarrow/_substrait or pyarrow/substrait.py). No table-returning helper was added. Nothing in the Python entities carries this out."
+      confidence: unsure
+      note: "Entity coverage gap: the implementing function exists but is not in entities.csv (Cython)."
+    - criterion_id: "ARROW-15779:v1:ac3"
+      text: |-
+        I'm thinking this would go in the compute namespace.
+      relevant: []
+      related: []
+      no_match: true
+      no_match_rationale: "Searched python/ at H for substrait and compute. The PR adds a new module pyarrow/substrait.py (module-level re-export of run_query) rather than code in a compute namespace; no function entity implements this. Related build work is in CMakeLists.txt/setup.py, which does not carry out the criterion."
+      confidence: unsure
+      note: "The criterion is a suggestion about placement; the PR placed the API in pyarrow.substrait, not in compute."

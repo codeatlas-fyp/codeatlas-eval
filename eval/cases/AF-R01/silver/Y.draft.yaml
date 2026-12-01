@@ -1,0 +1,41 @@
+case_id: AF-R01
+labeller: Y
+labelled_on: "2026-11-29"
+labelling_guide_version: "silver-v1"
+minutes_spent: 0
+silver:
+  model: claude-sonnet-5-5
+  skill_version: "codeatlas-silver-label 1.2"
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: "2026-11-29T15:56:01Z"
+  draft_minutes: 5
+  reviewer: ""
+  reviewed_on: ""
+  changed_fields: []
+  overrides: []
+jira_links:
+  - key: AIRFLOW-6391
+    relevance: relevant
+    reason: "PR title at merge and commit 7dff8f3266 are '[AIRFLOW-6391] Move content of utils.tests to tests.test_utils'; the PR does exactly that (airflow/utils/tests.py removed, tests/test_utils/asserts.py and mock_operators.py added/extended)."
+rules:
+  C1: {result: SATISFIED, reason: "AIRFLOW-6391: history reconstructed, 0 requirement edits by the cutoff, so none after the first commit (2019-12-29T13:00:50Z).", source_record: "case.yaml jira_links; sources/jira_AIRFLOW-6391_at_cutoff.txt (0 archived edits); sources/jira_AIRFLOW-6391.json changelog.histories empty"}
+  C2: {result: VIOLATED, reason: "Changed file .pre-commit-config.yaml is a governance path in the policy.", source_record: "sources/files.json (.pre-commit-config.yaml); sources/effective_policy.yaml governance_paths"}
+  C3: {result: "", reason: "", source_record: ""}
+  C4: {result: "", reason: "", source_record: ""}
+  C5: {result: NOT_APPLICABLE, reason: "no CODEOWNERS file at the base commit", source_record: "sources/CODEOWNERS_at_base.txt"}
+  C6: {result: SATISFIED, reason: "AIRFLOW-6391: history reconstructed, 0 requirement edits by the cutoff, so none after the last commit (2019-12-29T13:47:07Z).", source_record: "sources/commits.json; sources/jira_AIRFLOW-6391_at_cutoff.txt"}
+  C7: {result: NOT_APPLICABLE, reason: "no requirement asks for test evidence", source_record: "sources/jira_AIRFLOW-6391_at_cutoff.txt"}
+  C8: {result: "", reason: "", source_record: ""}
+  C9: {result: NOT_APPLICABLE, reason: "No non-test function or method under the analysis root changed: the only non-test .py change is the deletion of airflow/utils/tests.py; every added or modified function is under tests/.", source_record: "sources/files.json; packet/entities.csv (is_test=1)"}
+overall_verdict: {verdict: REVIEW, reason: "REVIEW: C2 VIOLATED"}
+semantic:
+  criteria:
+    - criterion_id: AIRFLOW-6391:v1:ac1
+      text: |-
+        Move content of utils.tests to tests.test_utils.
+      relevant: []
+      related: []
+      no_match: true
+      no_match_rationale: "met by deletion of airflow/utils/tests.py (functions skipUnlessImported, assertEqualIgnoreMultipleSpaces, mock operator and link classes at base). Their new homes (tests/test_utils/asserts.py::assert_equal_ignore_multiple_spaces, tests/test_utils/mock_operators.py classes) are test files (is_test=1) and so never relevant. Searched 'utils.tests', 'utils import tests' at head: only a pylint_todo.txt entry, not a Python entity."
+      confidence: sure
+      note: ""

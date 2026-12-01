@@ -1,0 +1,112 @@
+case_id: AR-08
+labeller: Y
+labelled_on: "2026-11-29"
+labelling_guide_version: "silver-v1"
+minutes_spent: 0
+silver:
+  model: claude-sonnet-5-5
+  skill_version: codeatlas-silver-label 1.2
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: "2026-11-29T11:05:00Z"
+  draft_minutes: 11
+  reviewer: ""
+  reviewed_on: ""
+  changed_fields: []
+  overrides: []
+jira_links:
+  - key: ARROW-16302
+    relevance: relevant
+    reason: "Issue is FilenamePartitioning read returning null partition values; merge commit and title at merge carry the key, and the PR fixes FilenamePartitioning::ParseKeys/path handling (partition.cc) and adds a write/read roundtrip test for it."
+rules:
+  C1: {result: SATISFIED, reason: "Only description/summary edits are on 2022-04-24, before the first commit (2022-05-21T14:03:40Z); history is reconstructed with 0 later edits.", source_record: "sources/jira_ARROW-16302.json changelog.histories; sources/commits.json; jira_ARROW-16302_at_cutoff.txt"}
+  C2: {result: SATISFIED, reason: "None of the 9 changed files matches a governance path (CODEOWNERS, docs/adr/**, .github/workflows/**, etc.).", source_record: "sources/files.json; sources/effective_policy.yaml"}
+  C3: {result: "", reason: "", source_record: ""}
+  C4: {result: "", reason: "", source_record: ""}
+  C5: {result: NOT_APPLICABLE, reason: "no CODEOWNERS file at the base commit", source_record: "sources/CODEOWNERS_at_base.txt"}
+  C6: {result: SATISFIED, reason: "Last commit is 2022-05-26T08:06:35Z; the only description/summary edits of ARROW-16302 are 2022-04-24, so none after it; history reconstructed.", source_record: "sources/commits.json (718c924f1d); sources/jira_ARROW-16302.json changelog.histories"}
+  C7: {result: NOT_APPLICABLE, reason: "no requirement asks for test evidence", source_record: "sources/jira_ARROW-16302_at_cutoff.txt"}
+  C8: {result: "", reason: "", source_record: ""}
+  C9: {result: VIOLATED, reason: "One non-test Python entity changed: python/pyarrow/dataset.py::partitioning (a comment line '# default flavor' was removed inside its body). The only PR commit touching it, 2c3cfb0b3e 'fix: use StripPrefix() for FilenamePartitioning', has no Jira key in its message (fails (a)); the key appears only in the squash merge commit. It is also not in any relevant list (fails (b)): its body only dispatches to the Cython/C++ partitioning classes.", source_record: "sources/files.json (python/pyarrow/dataset.py); sources/commits.json; git log merge_base..H -- python/pyarrow/dataset.py"}
+overall_verdict: {verdict: REVIEW, reason: "REVIEW: C9 VIOLATED"}
+semantic:
+  criteria:
+    - criterion_id: ARROW-16302:v1:ac1
+      text: |-
+        [C++] Null values in partitioning field for FilenamePartitioning
+
+        While using FilenamePartitioning, currently when we read a dataset, say from PyArrow, the partitioning field only has Null values.
+      relevant: []
+      related: ["python/pyarrow/dataset.py::partitioning"]
+      no_match: true
+      no_match_rationale: "Searched filename, FilenamePartitioning, ParseKeys, null, partition in python/ at head. The code that carries out the fix is C++ (cpp/src/arrow/dataset/partition.cc FilenamePartitioning::ParseKeys, StripPrefix in discovery.cc/file_parquet.cc, path_util.cc SplitAbstractPath), outside the Python-only entity list. The Python partitioning() only selects and constructs FilenamePartitioning(.discover); the read path runs through Cython _dataset.pyx (not .py) into C++. No Python entity carries it out."
+      confidence: sure
+      note: "Title/description of the null-partition-values symptom. partitioning() is only listed as related (it is what the repro calls)."
+    - criterion_id: ARROW-16302:v1:ac2
+      text: |-
+        The issue can be reproduced with the following code
+
+
+
+
+
+        {code:python}
+
+        table = pa.table([
+
+                    pa.array(range(20)), pa.array(np.random.randn(20)),
+
+                    pa.array(np.repeat(['a', 'b'], 10))],
+
+                    names=["f1", "f2", "part"]
+
+                ) 
+
+
+
+        part = ds.partitioning(pa.schema([("part", pa.string())]), flavor="filename")
+
+
+
+        # test is the directory where partitions are written
+
+        ds.write_dataset(
+
+                    table, "test",
+
+                    format="parquet",  partitioning=part
+
+                )
+
+
+
+        result = ds.dataset(
+
+                     "test",  format="parquet", partitioning=part,
+
+                 ).to_table(){code}
+
+        This results in something this:
+
+        {code:python}
+
+        pyarrow.Table
+
+        f1: int64
+
+        f2: double
+
+        part: string
+
+        ----
+
+        f1: [[0,1,2,3,4,5,6,7,8,9],[10,11,12,13,14,15,16,17,18,19]]
+
+        f2: [[-1.1753280347394899,-0.9640239222827617,0.7907247451009602,1.3667778347936321,0.005079832420686733,0.9024313772071855,-1.01618656608383,-1.1459911861999188,-0.7407261867306765,-0.012823499364722428],[0.29893685698088185,1.3907720928021299,-0.48826416913435605,-1.3436821154932153,-0.5492388164165941,-0.07093280675027104,0.009918818541272493,-1.05561750529359,-2.0209000426858927,-0.28081085330210676]]
+
+        part: [[null,null,null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null,null,null]] {code}.
+      relevant: []
+      related: ["python/pyarrow/dataset.py::partitioning"]
+      no_match: true
+      no_match_rationale: "Searched filename, FilenamePartitioning, ParseKeys, null, partition in python/ at head. The code that carries out the fix is C++ (cpp/src/arrow/dataset/partition.cc FilenamePartitioning::ParseKeys, StripPrefix in discovery.cc/file_parquet.cc, path_util.cc SplitAbstractPath), outside the Python-only entity list. The Python partitioning() only selects and constructs FilenamePartitioning(.discover); the read path runs through Cython _dataset.pyx (not .py) into C++. No Python entity carries it out."
+      confidence: sure
+      note: "Reproduction snippet of the same symptom; the same C++ code fixes it. partitioning() is only listed as related (it is what the repro calls)."

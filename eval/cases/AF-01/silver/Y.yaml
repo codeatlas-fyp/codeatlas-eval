@@ -1,0 +1,63 @@
+# Silver label: AF-01 by Y, drafted with codeatlas-silver-label 1.2, reviewed by Y
+# Review note (Yusra Masood): second opinion from Claude Opus 5.5 in a separate chat; it saw only this session's batch summaries, not S's files; labelling model unchanged (claude-sonnet-5-5); all decisions by the reviewer.
+case_id: AF-01
+labeller: Y
+labelled_on: "2026-11-29"
+labelling_guide_version: "silver-v1"
+minutes_spent: 7
+silver:
+  model: claude-sonnet-5-5
+  skill_version: "codeatlas-silver-label 1.2"
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: "2026-11-28T19:56:09Z"
+  draft_minutes: 8
+  reviewer: "Yusra Masood"
+  reviewed_on: "2026-11-29"
+  changed_fields: []
+  overrides: []
+jira_links:
+  - key: AIRFLOW-5653
+    relevance: relevant
+    reason: "Title at merge and commits b373f4fd1 and 30ff89bed implement 'Log caught AirflowSkipException in task instance log', which is the issue's request."
+rules:
+  C1: {result: SATISFIED, reason: "Only requirement edit of AIRFLOW-5653 is a summary entry at 2019-10-14T10:17:00Z, before the first commit (2019-10-14T11:22:53Z); history is reconstructed.", source_record: "sources/jira_AIRFLOW-5653.json changelog.histories[0]; sources/commits.json b373f4fd1"}
+  C2: {result: SATISFIED, reason: "The only changed file is airflow/models/taskinstance.py, not in governance_paths.", source_record: "sources/files.json; sources/effective_policy.yaml"}
+  C3: {result: "", reason: "", source_record: ""}
+  C4: {result: "", reason: "", source_record: ""}
+  C5: {result: NOT_APPLICABLE, reason: "no CODEOWNERS file at the base commit", source_record: "sources/CODEOWNERS_at_base.txt"}
+  C6: {result: SATISFIED, reason: "Only requirement edit (summary, 2019-10-14T10:17:00Z) is before the last commit (2019-10-14T13:17:16Z); history is reconstructed.", source_record: "sources/jira_AIRFLOW-5653.json changelog.histories[0]; sources/commits.json 30ff89bed"}
+  C7: {result: NOT_APPLICABLE, reason: "no requirement asks for test evidence", source_record: "sources/jira_AIRFLOW-5653_at_cutoff.txt"}
+  C8: {result: "", reason: "", source_record: ""}
+  C9: {result: SATISFIED, reason: "One changed entity, TaskInstance._run_raw_task (airflow/models/taskinstance.py, lines 869-990). Both commits carry AIRFLOW-5653, and it is relevant to all three of that key's criteria.", source_record: "sources/files.json; sources/commits.json; semantic labels below"}
+overall_verdict: {verdict: PASS, reason: "PASS: C1, C2, C5, C6 and C9 are SATISFIED or NOT_APPLICABLE, with none VIOLATED or INSUFFICIENT_EVIDENCE."}
+semantic:
+  criteria:
+    - criterion_id: AIRFLOW-5653:v1:ac1
+      text: |-
+        Log caught AirflowSkipException in task instance log
+
+        It seems like when an operator throws AirflowSkipException, airflow captures it and marks following tasks as skipped too, but it leaves no trace in the task instances log and does not show exception message.
+      relevant: ["airflow/models/taskinstance.py::TaskInstance._run_raw_task"]
+      related: []
+      no_match: false
+      no_match_rationale: ""
+      confidence: sure
+      note: "Sure. The PR's only code change is in _run_raw_task: `except AirflowSkipException as e:` now calls self.log.info(e) when e.args is non-empty (lines 953-958 at H)."
+    - criterion_id: AIRFLOW-5653:v1:ac2
+      text: |-
+        This can confuse the users as they can't figure out in log why operators were marked as skipped.
+      relevant: ["airflow/models/taskinstance.py::TaskInstance._run_raw_task"]
+      related: []
+      no_match: false
+      no_match_rationale: ""
+      confidence: sure
+      note: "Sure. The same handler writes the skip message to the task instance log (self.log), so the reason for the skip becomes visible."
+    - criterion_id: AIRFLOW-5653:v1:ac3
+      text: |-
+        We should explicitly log the exception and its message in task instance logs, and consider other airflow-caught exceptions too.
+      relevant: ["airflow/models/taskinstance.py::TaskInstance._run_raw_task"]
+      related: []
+      no_match: false
+      no_match_rationale: ""
+      confidence: sure
+      note: "Sure for the explicit logging of AirflowSkipException and its message. The clause 'consider other airflow-caught exceptions too' is not acted on by the PR: the sibling handlers for AirflowRescheduleException and AirflowException are unchanged, and the part that is implemented lives in the same entity."
