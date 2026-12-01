@@ -1,0 +1,9 @@
+criterion_id,key,version_no,criterion_text
+SBX-67:v1:ac1,SBX-67,1,"Reject a return dated before the loan
+
+As a librarian, I want impossible return dates refused.
+
+*Acceptance criteria*
+
+# Given a return date earlier than the loan's borrowed_on, when LoanLedger.return_book (loans.py) is called, then it raises ValueError.
+# Given a valid return date, when LoanLedger.return_book is called, then it records the return as before."
