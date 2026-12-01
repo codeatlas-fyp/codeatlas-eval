@@ -82,7 +82,7 @@ As a librarian, I want to see the open loans of a single borrower.
 
 Relevant = the function the issue names (LoanLedger.open_loans), per the team's rule for the combined criterion.
 
-The no-match criterion ("Given an unknown borrower_id ... it raises KeyError": open_loans at the head returns an empty list and raises nothing) is merged into the combined criterion and cannot be scored separately: a limitation caused by the splitter, not a label decision.
+Item 3 of the issue ("Given an unknown borrower_id ... it raises KeyError") is merged into one criterion, not separately scorable: a limitation caused by the splitter, not a label decision.
 
 Written 2 Dec 2026, before any CodeAtlas run. (The packet was built with CodeAtlas's prepare_case.py, which only splits criteria and lists entities: no rules, ranking or model.)
 
