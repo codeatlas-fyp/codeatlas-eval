@@ -1,0 +1,86 @@
+case_id: AF-R03
+labeller: S
+labelled_on: '2026-11-29'
+labelling_guide_version: silver-v1
+minutes_spent: 0
+silver:
+  model: claude-opus-5-5
+  skill_version: codeatlas-silver-label 1.2
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: '2026-11-28T21:11:04Z'
+  draft_minutes: 1
+  reviewer: ''
+  reviewed_on: ''
+  changed_fields: []
+  overrides: []
+jira_links:
+- key: AIRFLOW-6101
+  relevance: relevant
+  reason: Commit 054d185fdf '[AIRFLOW-6101] [AIP-21] Rename dataflow service' renames DataFlowHook/DataFlow*Operator to DataflowHook, DataflowCreateJavaJobOperator, DataflowCreatePythonJobOperator, DataflowTemplatedJobStartOperator with deprecated aliases, the classes named in the issue text.
+rules:
+  C1:
+    result: VIOLATED
+    reason: AIRFLOW-6101 summary edited 2019-12-19T13:49:00Z (None -> 'Rename DataFlow operators and hook'), after the first commit 2019-12-19T09:40:17Z.
+    source_record: sources/jira_AIRFLOW-6101.json changelog.histories 2019-12-19T13:49 summary; sources/commits.json 054d185fdf
+  C2:
+    result: SATISFIED
+    reason: Changed files (UPDATING.md, airflow/contrib/..., airflow/gcp/..., tests) match no governance_paths entry.
+    source_record: sources/files.json; sources/effective_policy.yaml governance_paths
+  C3:
+    result: ''
+    reason: ''
+    source_record: ''
+  C4:
+    result: ''
+    reason: ''
+    source_record: ''
+  C5:
+    result: NOT_APPLICABLE
+    reason: no CODEOWNERS file at the base commit
+    source_record: sources/CODEOWNERS_at_base.txt
+  C6:
+    result: VIOLATED
+    reason: AIRFLOW-6101 summary edited 2019-12-19T13:49:00Z, after the last (only) commit 2019-12-19T09:40:17Z.
+    source_record: sources/jira_AIRFLOW-6101.json changelog.histories 2019-12-19T13:49 summary; sources/commits.json 054d185fdf
+  C7:
+    result: NOT_APPLICABLE
+    reason: no requirement asks for test evidence
+    source_record: sources/jira_AIRFLOW-6101_at_cutoff.txt
+  C8:
+    result: ''
+    reason: ''
+    source_record: ''
+  C9:
+    result: SATISFIED
+    reason: 'All 9 changed entities come from commit 054d185fdf [AIRFLOW-6101]. The deprecated-alias methods airflow/contrib/hooks/gcp_dataflow_hook.py::DataFlowHook.__init__, airflow/contrib/operators/dataflow_operator.py::DataFlowJavaOperator.__init__, DataFlowPythonOperator.__init__ and DataflowTemplateOperator.__init__ are relevant to AIRFLOW-6101:v1:ac1. airflow/gcp/operators/dataflow.py::DataflowCreateJavaJobOperator.execute, airflow/gcp/operators/dataflow.py::DataflowCreatePythonJobOperator.execute, airflow/gcp/operators/dataflow.py::DataflowTemplatedJobStartOperator.execute and airflow/gcp/hooks/dataflow.py::_fallback_to_project_id_from_variables follows from airflow/gcp/hooks/dataflow.py::DataflowHook (rename: now construct/annotate DataflowHook); airflow/gcp/utils/mlengine_operator_utils.py::create_evaluate_ops follows from airflow/gcp/operators/dataflow.py::DataflowCreatePythonJobOperator (rename).'
+    source_record: sources/files.json; sources/commits.json 054d185fdf
+overall_verdict:
+  verdict: REVIEW
+  reason: 'REVIEW: C1 VIOLATED, C6 VIOLATED'
+semantic:
+  criteria:
+  - criterion_id: AIRFLOW-6101:v1:ac1
+    text: "Rename DataFlow operators and hook\r\n\r\nAdded deprecation warning to these classes:\r\n * airflow.gcp.operators.dataflow.DataflowCreateJavaJobOperator\r\nairflow.gcp.operators.dataflow.DataflowCreatePythonJobOperator\r\nairflow.gcp.operators.dataflow.DataflowTemplatedJobStartOperator\r\nairflow.gcp.hooks.dataflow.DataflowHook\r\n\r\n  was:\r\nAdded deprecation warning to these classes:\r\n * airflow.gcp.operators.bigquery.BigQueryDeleteTableOperator\r\n * airflow.gcp.operators.bigquery.BigQueryToBigQueryOperator\r\n * airflow.gcp.operators.bigquery.BigQueryGetDataOperator\r\n * airflow.gcp.operators.bigquery.BigQueryCheckOperator\r\n * airflow.gcp.operators.bigquery.BigQueryIntervalCheckOperator\r\n * airflow.gcp.operators.bigquery.BigQueryValueCheckOperator\r\n * airflow.gcp.hooks.bigquery.BigQueryHook\r\n * airflow.gcp.operators.bigquery.BigQueryCreateEmptyDatasetOperator\r\n * airflow.gcp.operators.bigquery.BigQueryCreateEmptyTableOperator\r\n * airflow.gcp.operators.bigquery.BigQueryCreateExternalTableOperator\r\n * airflow.gcp.operators.bigquery.BigQueryDeleteDatasetOperator\r\n * airflow.gcp.operators.bigquery.BigQueryExecuteQueryOperator\r\n * airflow.gcp.sensors.bigquery.BigQueryTableExistenceSensor\r\n \r\n\r\n\r\n> Rename dataflow service\r\n> -----------------------\r\n>\r\n>                 Key: AIRFLOW-6101\r\n>                 URL: https://issues.apache.org/jira/browse/AIRFLOW-6101\r\n>             Project: Apache Airflow\r\n>          Issue Type: Sub-task\r\n>          Components: gcp\r\n>    Affects Versions: 1.10.6\r\n>            Reporter: Michał Słowikowski\r\n>            Priority: Minor\r\n>\r\n> Added deprecation warning to these classes:\r\n>  * airflow.gcp.operators.dataflow.DataflowCreateJavaJobOperator\r\n> airflow.gcp.operators.dataflow.DataflowCreatePythonJobOperator\r\n> airflow.gcp.operators.dataflow.DataflowTemplatedJobStartOperator\r\n> airflow.gcp.hooks.dataflow.DataflowHook."
+    relevant:
+    - airflow/gcp/operators/dataflow.py::DataflowCreateJavaJobOperator
+    - airflow/gcp/operators/dataflow.py::DataflowCreatePythonJobOperator
+    - airflow/gcp/operators/dataflow.py::DataflowTemplatedJobStartOperator
+    - airflow/gcp/hooks/dataflow.py::DataflowHook
+    - airflow/contrib/hooks/gcp_dataflow_hook.py::DataFlowHook
+    - airflow/contrib/hooks/gcp_dataflow_hook.py::DataFlowHook.__init__
+    - airflow/contrib/operators/dataflow_operator.py::DataFlowJavaOperator
+    - airflow/contrib/operators/dataflow_operator.py::DataFlowJavaOperator.__init__
+    - airflow/contrib/operators/dataflow_operator.py::DataFlowPythonOperator
+    - airflow/contrib/operators/dataflow_operator.py::DataFlowPythonOperator.__init__
+    - airflow/contrib/operators/dataflow_operator.py::DataflowTemplateOperator
+    - airflow/contrib/operators/dataflow_operator.py::DataflowTemplateOperator.__init__
+    related:
+    - airflow/gcp/operators/dataflow.py::DataflowCreateJavaJobOperator.execute
+    - airflow/gcp/operators/dataflow.py::DataflowCreatePythonJobOperator.execute
+    - airflow/gcp/operators/dataflow.py::DataflowTemplatedJobStartOperator.execute
+    - airflow/gcp/hooks/dataflow.py::_fallback_to_project_id_from_variables
+    - airflow/gcp/utils/mlengine_operator_utils.py::create_evaluate_ops
+    no_match: false
+    no_match_rationale: ''
+    confidence: unsure
+    note: Criterion is about the classes themselves (rename + deprecation), so the renamed classes and the deprecated alias classes with their warning __init__ are listed; callers updated to new names are related. The row also contains the old description ('was:') listing BigQuery classes, which this PR does not touch; and the text says deprecation warnings were added to the new names, while the code warns on the old names. Labelled as given.

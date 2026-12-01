@@ -1,0 +1,70 @@
+case_id: AR-05
+labeller: S
+labelled_on: '2026-11-29'
+labelling_guide_version: silver-v1
+minutes_spent: 0
+silver:
+  model: claude-opus-5-5
+  skill_version: codeatlas-silver-label 1.2
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: '2026-11-28T21:02:09Z'
+  draft_minutes: 0
+  reviewer: ''
+  reviewed_on: ''
+  changed_fields: []
+  overrides: []
+jira_links:
+- key: ARROW-16122
+  relevance: relevant
+  reason: 'Title at merge ''ARROW-16122: [Python] Change use_legacy_dataset default and deprecate no-longer supported keywords in parquet.write_to_dataset''; commit 23c62fddf4 deprecates use_legacy_dataset=True and switches the default in write_to_dataset, the issue''s two points.'
+rules:
+  C1:
+    result: VIOLATED
+    reason: ARROW-16122 summary edited 2022-04-21T07:48:40Z ('[Python] Deprecate no-longer supported keywords...' -> '[Python] Change use_legacy_dataset default and deprecate...'), after the first commit 2022-04-19T18:08:35Z.
+    source_record: sources/jira_ARROW-16122.json changelog.histories 2022-04-21T07:48:40 summary; sources/commits.json 23c62fddf4
+  C2:
+    result: SATISFIED
+    reason: Changed files python/pyarrow/parquet/__init__.py and two test files match no governance_paths entry.
+    source_record: sources/files.json; sources/effective_policy.yaml governance_paths
+  C3:
+    result: ''
+    reason: ''
+    source_record: ''
+  C4:
+    result: ''
+    reason: ''
+    source_record: ''
+  C5:
+    result: NOT_APPLICABLE
+    reason: no CODEOWNERS file at the base commit
+    source_record: sources/CODEOWNERS_at_base.txt
+  C6:
+    result: VIOLATED
+    reason: ARROW-16122 summary edited 2022-04-21T07:48:40Z, after the last commit 2022-04-19T18:08:35Z (and before the cutoff 07:49:24Z).
+    source_record: sources/jira_ARROW-16122.json changelog.histories 2022-04-21T07:48:40 summary; sources/commits.json 6c88c332e1
+  C7:
+    result: NOT_APPLICABLE
+    reason: no requirement asks for test evidence
+    source_record: sources/jira_ARROW-16122_at_cutoff.txt
+  C8:
+    result: ''
+    reason: ''
+    source_record: ''
+  C9:
+    result: VIOLATED
+    reason: Changed entity python/pyarrow/parquet/__init__.py::write_to_dataset was changed only by commits with no Jira key in the message (e.g. 23c62fddf4 'Deprecate use_legacy_dataset=True...', 55069f0afb, c2cf529184), so it fails (a), although it is relevant to ARROW-16122:v1:ac1.
+    source_record: sources/commits.json (no key in any of the 19 messages); sources/files.json
+overall_verdict:
+  verdict: REVIEW
+  reason: 'REVIEW: C1 VIOLATED, C6 VIOLATED, C9 VIOLATED'
+semantic:
+  criteria:
+  - criterion_id: ARROW-16122:v1:ac1
+    text: "[Python] Change use_legacy_dataset default and deprecate no-longer supported keywords in parquet.write_to_dataset\r\n\r\nCurrently, the {{pq.write_to_dataset}} function also had a {{use_legacy_dataset}} keyword, but we should:\r\n\r\n\r\n\r\n1) in case of {{use_legacy_dataset=True}}, ensure we raise deprecation warnings for all keywords that won't be supported in the new implementation (eg {{partition_filename_cb}})\r\n\r\n2) raise a deprecation warning for {{use_legacy_dataset=True}}, and/or already switch the default?."
+    relevant:
+    - python/pyarrow/parquet/__init__.py::write_to_dataset
+    related: []
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: write_to_dataset now defaults use_legacy_dataset to False (True only if partition_filename_cb is given), raises FutureWarning for use_legacy_dataset=True and for partition_filename_cb, and forwards the new keywords to ds.write_dataset. Unchanged ds.write_dataset only performs the write, not the default or deprecations.

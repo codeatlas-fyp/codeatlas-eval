@@ -1,0 +1,106 @@
+case_id: SP-08
+labeller: S
+labelled_on: '2026-11-29'
+labelling_guide_version: silver-v1
+minutes_spent: 0
+silver:
+  model: claude-opus-5-5
+  skill_version: codeatlas-silver-label 1.2
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: '2026-11-28T21:08:55Z'
+  draft_minutes: 1
+  reviewer: ''
+  reviewed_on: ''
+  changed_fields: []
+  overrides: []
+jira_links:
+- key: SPARK-39456
+  relevance: relevant
+  reason: Commit 0a7222901f '[SPARK-39456][DOCS][PYTHON] Fix broken function links in the auto-generated pandas API support list documentation' filters inherited members in _create_supported_by_module, the cause named in the issue text.
+rules:
+  C1:
+    result: SATISFIED
+    reason: 'SPARK-39456 (reconstructed): requirement edits are summary at 2022-06-13T15:19:47Z and 15:57:28Z, both before the first commit 2022-06-16T23:47:59Z.'
+    source_record: sources/jira_SPARK-39456.json changelog.histories; sources/commits.json 0a7222901f
+  C2:
+    result: SATISFIED
+    reason: Only changed file python/pyspark/pandas/supported_api_gen.py matches no governance_paths entry.
+    source_record: sources/files.json; sources/effective_policy.yaml governance_paths
+  C3:
+    result: ''
+    reason: ''
+    source_record: ''
+  C4:
+    result: ''
+    reason: ''
+    source_record: ''
+  C5:
+    result: NOT_APPLICABLE
+    reason: no CODEOWNERS file at the base commit
+    source_record: sources/CODEOWNERS_at_base.txt
+  C6:
+    result: SATISFIED
+    reason: 'SPARK-39456 (reconstructed): last requirement edit 2022-06-13T15:57:28Z (summary) is before the last commit 2022-06-16T23:47:59Z.'
+    source_record: sources/jira_SPARK-39456.json changelog.histories; sources/commits.json 0a7222901f
+  C7:
+    result: NOT_APPLICABLE
+    reason: no requirement asks for test evidence
+    source_record: sources/jira_SPARK-39456_at_cutoff.txt
+  C8:
+    result: ''
+    reason: ''
+    source_record: ''
+  C9:
+    result: SATISFIED
+    reason: Only changed entity _create_supported_by_module was changed by commit 0a7222901f [SPARK-39456] and is relevant to SPARK-39456:v1:ac1/ac2/ac3/ac4.
+    source_record: sources/files.json supported_api_gen.py; sources/commits.json 0a7222901f
+overall_verdict:
+  verdict: PASS
+  reason: 'PASS: C1, C2, C6, C9 SATISFIED and C5 NOT_APPLICABLE'
+semantic:
+  criteria:
+  - criterion_id: SPARK-39456:v1:ac1
+    text: Fix broken function links in the auto-generated pandas API support list documentation.
+    relevant:
+    - python/pyspark/pandas/supported_api_gen.py::_create_supported_by_module
+    - python/pyspark/pandas/supported_api_gen.py::_write_table
+    related:
+    - python/pyspark/pandas/supported_api_gen.py::_escape_func_str
+    - python/pyspark/pandas/supported_api_gen.py::generate_supported_api
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: _create_supported_by_module now keeps only members defined in the module's own __dict__ (no inherited ones), so _write_table's ':func:' links match existing API pages.
+  - criterion_id: SPARK-39456:v1:ac2
+    text: In the auto-generated documentation on pandas API support list, there are cases where the link of the function property provided in the document is not connected, so it needs to be corrected.
+    relevant:
+    - python/pyspark/pandas/supported_api_gen.py::_create_supported_by_module
+    - python/pyspark/pandas/supported_api_gen.py::_write_table
+    related:
+    - python/pyspark/pandas/supported_api_gen.py::_escape_func_str
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: 'Same as ac1: the link is written by _write_table; the wrong entries came from _create_supported_by_module.'
+  - criterion_id: SPARK-39456:v1:ac3
+    text: The current 'supported API generation' function dynamically compares the modules of `{{{}PySpark.pandas`{}}} and `{{{}pandas`{}}} to find the difference.
+    relevant:
+    - python/pyspark/pandas/supported_api_gen.py::_create_supported_by_module
+    - python/pyspark/pandas/supported_api_gen.py::_organize_by_implementation_status
+    - python/pyspark/pandas/supported_api_gen.py::_update_all_supported_status
+    related:
+    - python/pyspark/pandas/supported_api_gen.py::_get_pd_modules
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: _update_all_supported_status iterates the pandas/pyspark.pandas modules, _create_supported_by_module collects their functions and _organize_by_implementation_status compares them.
+  - criterion_id: SPARK-39456:v1:ac4
+    text: At this time, the inherited class is also aggregated, and the link is not generated correctly (such as {{`CategoricalIndex.all()`}} is used internally by inheriting `{{{}Index.all()`{}}}.) because it does not match the pattern of each API document.
+    relevant:
+    - python/pyspark/pandas/supported_api_gen.py::_create_supported_by_module
+    related:
+    - python/pyspark/pandas/supported_api_gen.py::_write_table
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: Inherited members were aggregated by getmembers(); the fix adds 'm[0] in module.__dict__'.
