@@ -1,6 +1,6 @@
-# CH-11: Criterion with no matching code (SMS reminder)
+# CH-11: Issue with an SMS-reminder item beside a real one
 
-**Purpose:** A criterion no code implements (semantic no-match) next to a real one; the rules are as for a clean control.
+**Purpose:** Semantic case built around an SMS-reminder item; CodeAtlas's splitter merges both items into one criterion, so that item is not separately scorable. The rules are as for a clean control.
 
 - Sandbox PR: codeatlas-fyp/codeatlas-sandbox#18 "SBX-74: move a Saturday due date to Monday" by salehamuhammad
 - Jira key: SBX-74 (verified)
@@ -78,7 +78,7 @@ As a borrower, I want my due date to fall on a day the library is open, and to b
 
 Relevant = the function the issue names (Loan.due_date), per the team's rule for the combined criterion.
 
-The no-match criterion ("on its due date the borrower receives an SMS reminder": no code sends messages) is merged into the combined criterion and cannot be scored separately: a limitation caused by the splitter, not a label decision.
+Item 2 of the issue ("on its due date the borrower receives an SMS reminder") is merged into one criterion, not separately scorable: a limitation caused by the splitter, not a label decision.
 
 Written 2 Dec 2026, before any CodeAtlas run. (The packet was built with CodeAtlas's prepare_case.py, which only splits criteria and lists entities: no rules, ranking or model.)
 
