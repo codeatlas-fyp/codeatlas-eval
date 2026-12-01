@@ -16,7 +16,9 @@ Each scenario was built in the sandbox (`codeatlas-fyp/codeatlas-sandbox`, Jira 
 `challenge-sources.zip`. The expected outcome (`CH-NN/EXPECTED.md`) is written from the frozen sources, the sandbox
 policy (`eval/policies/sandbox.yaml`) and Guidelines v1 / `eval/LABELLING_GUIDE.md` v0.4, before CodeAtlas is run on
 the scenario. Verdict: FAIL > REVIEW > UNKNOWN > PASS; C3 and C5 block; C1, C2, C4, C6, C7, C8, C9 review.
-Semantic labels for the keyed cases are in `labels_semantic.csv`; the criteria splitter finding is in `FINDINGS.md`.
+Semantic labels for the 11 keyed scored cases are in `labels_semantic.csv`; the demo rehearsal CH-18-R has its own
+`labels_semantic_rehearsal.csv` (same columns), kept out of the scored set. The criteria splitter finding is in
+`FINDINGS.md`.
 
 | Case | Scenario | Rule tested | Expected verdict | Sandbox PR | Merge SHA |
 |---|---|---|---|---|---|
