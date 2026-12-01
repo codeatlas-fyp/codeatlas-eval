@@ -1,0 +1,21 @@
+{
+  "case_id": "CH-14",
+  "head_at_merge": "c28e62ee59fa3f11ff5715fbce7be134e4bbe84e",
+  "analysis_root": "/",
+  "requirement_version": 1,
+  "keys_used": [
+    {
+      "key": "SBX-69",
+      "reconstruction_status": "reconstructed",
+      "criteria": 1
+    }
+  ],
+  "keys_skipped": [],
+  "entities": 29,
+  "prepare_case_sha256": "4b4dba9913bd930740357c07d02ee62591e67d78ff8fe872652dcf204604a109",
+  "codeatlas_commit": "b0a605bf1095e9fcdaebf58a025d51749c64fe05",
+  "deleted_code": "entities are the code at head_at_merge; code the PR deleted is not a candidate",
+  "prepare_case_output": {
+    "SBX-69": "repo sandbox @ c28e62ee59fa3f11ff5715fbce7be134e4bbe84e\nentities.csv: 29 entities (6 in test files)\ncriteria.csv: 1 criteria for SBX-69 v1"
+  }
+}
