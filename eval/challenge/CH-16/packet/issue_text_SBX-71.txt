@@ -1,0 +1,8 @@
+Accept a date-time as the return date
+
+As a librarian, I want the scanner's date-time accepted when a book is returned.
+
+*Acceptance criteria*
+
+# Given a datetime as the return date, when LoanLedger.return_book (loans.py) is called, then it stores only its date part.
+# Given a date as the return date, when LoanLedger.return_book is called, then it behaves as before.
