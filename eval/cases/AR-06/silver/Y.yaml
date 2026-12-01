@@ -1,0 +1,145 @@
+case_id: AR-06
+labeller: Y
+labelled_on: '2026-11-29'
+labelling_guide_version: silver-v1
+minutes_spent: 4
+silver:
+  model: claude-sonnet-5-5
+  skill_version: codeatlas-silver-label 1.2
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: '2026-11-29T10:52:00Z'
+  draft_minutes: 8
+  reviewer: Yusra Masood
+  reviewed_on: '2026-11-29'
+  changed_fields: []
+  overrides: []
+jira_links:
+- key: ARROW-16294
+  relevance: relevant
+  reason: 'All 4 commits (731841e0c3, 9783e3129a, 46d2094515, d3b8e2ff2c) implement the issue: readahead
+    by batch_size * batch_readahead rows; title at merge ''Improve performance of parquet readahead''.'
+rules:
+  C1:
+    result: SATISFIED
+    reason: 'ARROW-16294: reconstructed history has no summary/description edit at or before the cutoff
+      (first commit 2022-04-27T02:45:36Z).'
+    source_record: sources/jira_ARROW-16294.json changelog.histories; sources/commits.json
+  C2:
+    result: SATISFIED
+    reason: 'No changed file matches a governance_paths entry (files: file_parquet.cc, reader.cc, reader.h,
+      _dataset.pyx, test_dataset.py).'
+    source_record: sources/files.json; sources/effective_policy.yaml
+  C3:
+    result: ''
+    reason: ''
+    source_record: ''
+  C4:
+    result: ''
+    reason: ''
+    source_record: ''
+  C5:
+    result: NOT_APPLICABLE
+    reason: no CODEOWNERS file at the base commit
+    source_record: sources/CODEOWNERS_at_base.txt
+  C6:
+    result: SATISFIED
+    reason: 'ARROW-16294: no summary/description edit in changelog up to the cutoff, so none after the
+      last commit (2022-04-27T19:02:09Z).'
+    source_record: sources/jira_ARROW-16294.json changelog.histories; sources/commits.json
+  C7:
+    result: NOT_APPLICABLE
+    reason: no requirement asks for test evidence
+    source_record: sources/jira_ARROW-16294_at_cutoff.txt
+  C8:
+    result: ''
+    reason: ''
+    source_record: ''
+  C9:
+    result: NOT_APPLICABLE
+    reason: 'No non-test Python function or method changed: changes are C++ (file_parquet.cc, reader.cc,
+      reader.h), _dataset.pyx (a constant and docstrings, not a .py file) and a test file (test_dataset.py::test_read_partition_keys_only).'
+    source_record: sources/files.json
+overall_verdict:
+  verdict: PASS
+  reason: 'PASS: C1, C2, C6 SATISFIED; C5 and C9 NOT_APPLICABLE; no rule VIOLATED or INSUFFICIENT_EVIDENCE.'
+semantic:
+  criteria:
+  - criterion_id: ARROW-16294:v1:ac1
+    text: |-
+      [C++] Improve performance of parquet readahead
+
+      The 7.0.0 readahead for parquet would read up to 256 row groups at once which meant that, if the consumer were too slow, we would almost certainly run out of memory.
+    relevant: []
+    related: []
+    no_match: true
+    no_match_rationale: 'Words searched at head d3b8e2ff (git grep -i, whole python/ root): readahead,
+      row_group_readahead, rows_to_readahead, batch_readahead; entities.csv has only .py files (3259 entities)
+      and none implements parquet readahead. Only hits under python/ are two docstring mentions of fsspec/S3FS
+      readahead in pyarrow/parquet/__init__.py (lines 1636, 2621), which do not carry out anything. The
+      work is in C++ outside the analysis root: cpp/src/parquet/arrow/reader.cc (RowGroupGenerator, GetRecordBatchGenerator)
+      and cpp/src/arrow/dataset/file_parquet.cc (ParquetFileFormat::ScanBatchesAsync, SlicingGenerator).
+      The Cython layer (_dataset.pyx) only changes the default batch size and docstrings and is not a
+      .py entity.'
+    confidence: sure
+    note: Background statement of the old 7.0.0 behaviour plus the issue title; the PR's fix is C++ only.
+  - criterion_id: ARROW-16294:v1:ac2
+    text: ARROW-15410 improved readahead as a whole and, in the process, changed parquet so it's always  reading
+      1 row group in advance.
+    relevant: []
+    related: []
+    no_match: true
+    no_match_rationale: 'Words searched at head d3b8e2ff (git grep -i over python/): readahead, rows_to_readahead,
+      batch_readahead, batch_size, row_group; also scanned entities.csv by name (read_row_group(s), num_row_groups,
+      iter_batches paths in pyarrow/parquet/__init__.py) and read their bodies: they call into the C++
+      reader and never choose how many row groups are fetched ahead. entities.csv contains only .py files;
+      the implementing code is C++ outside the analysis root: RowGroupGenerator::FillReadahead/FetchNext
+      and FileReaderImpl::GetRecordBatchGenerator in cpp/src/parquet/arrow/reader.cc, ParquetFileFormat::ScanBatchesAsync
+      and SlicingGenerator in cpp/src/arrow/dataset/file_parquet.cc.'
+    confidence: sure
+    note: Background statement (what ARROW-15410 changed); the PR replaces the fixed 1-row-group readahead
+      in C++ (reader.cc GetRecordBatchGenerator), outside python/.
+  - criterion_id: ARROW-16294:v1:ac3
+    text: This is not always ideal in S3 scenarios.
+    relevant: []
+    related: []
+    no_match: true
+    no_match_rationale: 'Words searched at head d3b8e2ff (git grep -i over python/): readahead, rows_to_readahead,
+      batch_readahead, batch_size, row_group; also scanned entities.csv by name (read_row_group(s), num_row_groups,
+      iter_batches paths in pyarrow/parquet/__init__.py) and read their bodies: they call into the C++
+      reader and never choose how many row groups are fetched ahead. entities.csv contains only .py files;
+      the implementing code is C++ outside the analysis root: RowGroupGenerator::FillReadahead/FetchNext
+      and FileReaderImpl::GetRecordBatchGenerator in cpp/src/parquet/arrow/reader.cc, ParquetFileFormat::ScanBatchesAsync
+      and SlicingGenerator in cpp/src/arrow/dataset/file_parquet.cc.'
+    confidence: sure
+    note: Background statement (S3 motivation); no code of its own, the fix is C++ only.
+  - criterion_id: ARROW-16294:v1:ac4
+    text: We may want to read many row groups in advance if the row groups are small.
+    relevant: []
+    related: []
+    no_match: true
+    no_match_rationale: 'Words searched at head d3b8e2ff (git grep -i over python/): readahead, rows_to_readahead,
+      batch_readahead, batch_size, row_group; also scanned entities.csv by name (read_row_group(s), num_row_groups,
+      iter_batches paths in pyarrow/parquet/__init__.py) and read their bodies: they call into the C++
+      reader and never choose how many row groups are fetched ahead. entities.csv contains only .py files;
+      the implementing code is C++ outside the analysis root: RowGroupGenerator::FillReadahead/FetchNext
+      and FileReaderImpl::GetRecordBatchGenerator in cpp/src/parquet/arrow/reader.cc, ParquetFileFormat::ScanBatchesAsync
+      and SlicingGenerator in cpp/src/arrow/dataset/file_parquet.cc.'
+    confidence: sure
+    note: The PR reads many small row groups ahead in C++ (RowGroupGenerator::FillReadahead), outside
+      python/.
+  - criterion_id: ARROW-16294:v1:ac5
+    text: To fix this we should continue reading in parallel until there are at least batch_size * batch_readahead
+      rows being fetched.
+    relevant: []
+    related: []
+    no_match: true
+    no_match_rationale: 'Words searched at head d3b8e2ff (git grep -i over python/): readahead, rows_to_readahead,
+      batch_readahead, batch_size, row_group; also scanned entities.csv by name (read_row_group(s), num_row_groups,
+      iter_batches paths in pyarrow/parquet/__init__.py) and read their bodies: they call into the C++
+      reader and never choose how many row groups are fetched ahead. entities.csv contains only .py files;
+      the implementing code is C++ outside the analysis root: RowGroupGenerator::FillReadahead/FetchNext
+      and FileReaderImpl::GetRecordBatchGenerator in cpp/src/parquet/arrow/reader.cc, ParquetFileFormat::ScanBatchesAsync
+      and SlicingGenerator in cpp/src/arrow/dataset/file_parquet.cc.'
+    confidence: sure
+    note: The PR implements this in C++ (min_rows_in_flight_ = batch_readahead * batch_size in file_parquet.cc/reader.cc),
+      outside python/.

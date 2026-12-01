@@ -1,6 +1,14 @@
 # Labelling guide
 
-Version: v0.3 (outline 11 Nov 2026; Yusra's sections drafted 17 Nov, aligned with Guidelines v1 on 24 Nov 2026).
+Version: v0.4 (outline 11 Nov 2026; Yusra's sections drafted 17 Nov, aligned with Guidelines v1 on 24 Nov 2026; silver labelling 28 Nov 2026).
+
+**From 28 Nov 2026 the FYP-1 real-case labels are silver labels** (approved by the supervisor, Dr. Ali Zeeshan Ijaz, in
+the 26 Nov 2026 meeting): drafted by Claude with
+`.claude/skills/codeatlas-silver-label/SKILL.md`, reviewed by Saleha (S) and Yusra (Y) into `eval/cases/<ID>/silver/`,
+checked with `scripts/check_silver.py`, and adjudicated by Areej. Models: S drafts with `claude-opus-5-5`, Y with
+`claude-sonnet-5-5`. There are no hand (gold) labels; `label_A.yaml`
+and `label_B.yaml` stay blank. Process: "CodeAtlas Silver Labelling Plan and Guidelines (FYP-1)", 28 Nov 2026.
+The rule definitions below and in v1 are unchanged.
 
 **For the FYP-1 sprint, the rule book is "CodeAtlas Labelling Guidelines v1 (Real Cases)" (Saleha, 21 Nov 2026).**
 Where this file and v1 differ, v1 wins. C2, C5, C9 and Section 4 below follow v1; the other sections are the
@@ -296,3 +304,4 @@ that implements the criterion) and that no-match is only used after a whole-repo
 | v0.1 | 17 Nov 2026 | Drafts of C2, C5, C9 and Section 4 (semantic matching) | (to agree) |
 | v0.2 | 21 Nov 2026 | Packets from prepare_packets.py, deleted code, stale labels, dev cases | (to agree) |
 | v0.3 | 24 Nov 2026 | Sources limited to frozen files (no live pages); C2, C5, C9 and Section 4 aligned with Guidelines v1; one dev case; label template header fixed | (to agree) |
+| v0.4 | 28 Nov 2026 | Silver labelling: Claude drafts with the shared skill, S and Y review, Areej adjudicates (no hand labels); files in `silver/`; `check_silver.py` | (to agree) |

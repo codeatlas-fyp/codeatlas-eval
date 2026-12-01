@@ -1,0 +1,51 @@
+{
+  "files": {
+    "case.yaml": "553344139e0701d4aee57142bed18bb50b2083a80fa8688456238c57b72ad1a0",
+    "sources/CODEOWNERS_at_base.txt": "d6a725979c2407c7af5af45f486520d2c411cc6484305e9b5609a4a51b19aae2",
+    "sources/commits.json": "3d1d39041487e18c89ff61980c6e1e5dc6fc8b2d5da4ebd589bcffe1654986fe",
+    "sources/effective_policy.yaml": "b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55",
+    "sources/fetched_at.txt": "54b204079cb95b0a89f40ae13f2f9e143c3dcc0f1b938fcbf6fec85142d00c9d",
+    "sources/files.json": "8b651587d2064411af80bce4be185c4b2ee3446d9545a7c8c4a1857ee7d06c1a",
+    "sources/history.json": "547ac8f033f682e2e65ea57dc209b553d4183cdd398eda3315c7da4ede63e50d",
+    "sources/jira_AIRFLOW-6122.json": "641035512094fbbdbf585b650c88e7808e562cbedbe6260abca008a857eee84e",
+    "sources/jira_AIRFLOW-6122_at_cutoff.txt": "ff28e24d01679336621b86c248d1beb6f4e176d395b44c04ef78b6a1ee1d739f",
+    "sources/jira_AIRFLOW-6122_state_at_cutoff.json": "018f794ab836a4c240ce75b3c90674d6e3da36d97d7542163a30a5fb68501873",
+    "sources/jira_links.json": "c7a8786b976118ff476abb9edbbede586ceb9bd757cc6e7093afbe7f077d1402",
+    "sources/pr.json": "b8aac44857fc9cf6934663df6332247583a677b8ac663e8461796d2b2e91420b",
+    "sources/reviews.json": "b80014930b7f7317a6a4c846c18ac3177a5df56fbad9a9c9b7f045817ac6b962",
+    "sources/reviews_post_cutoff.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "sources/timeline.json": "58a612d98570328e8b8b409c48ac53ddc6627d2dfe144b847c81272b5059654d"
+  },
+  "freeze_status": "complete",
+  "freeze_tool_version": "freeze_case.py 4",
+  "frozen_at": "2026-11-28T15:05:48+00:00",
+  "mandatory_files": [
+    "case.yaml",
+    "sources/CODEOWNERS_at_base.txt",
+    "sources/commits.json",
+    "sources/effective_policy.yaml",
+    "sources/fetched_at.txt",
+    "sources/files.json",
+    "sources/history.json",
+    "sources/jira_AIRFLOW-6122.json",
+    "sources/jira_AIRFLOW-6122_at_cutoff.txt",
+    "sources/jira_AIRFLOW-6122_state_at_cutoff.json",
+    "sources/jira_links.json",
+    "sources/pr.json",
+    "sources/reviews.json",
+    "sources/reviews_post_cutoff.json",
+    "sources/timeline.json"
+  ],
+  "refs": {
+    "api_base_sha": "479ee639219b1f3454b98c14811dfcdf7c4b4693",
+    "api_head_sha": "16a9ae22920b566cc4780c6ab963ef8777635ec4",
+    "base_at_merge": "bdcd7cd9d4e7896112462c3e1be906c50fe21940",
+    "head_at_merge": "16a9ae22920b566cc4780c6ab963ef8777635ec4",
+    "historical_content_status": "identical",
+    "historical_diff_status": "verified",
+    "merge_base_sha": "1a58880626e0eba5dd19167e159634797f792711",
+    "merge_commit_sha": "add3b5cec080df195705e92baba094255f726c2f",
+    "merge_strategy": "single_parent",
+    "policy_sha256": "b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55"
+  }
+}

@@ -1,0 +1,3 @@
+Inline type hints for python/pyspark/ml/feature.py
+
+Inline type hints from python/pyspark/ml/feature.pyi to python/pyspark/ml/feature.py

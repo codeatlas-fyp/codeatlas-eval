@@ -1,0 +1,98 @@
+case_id: AR-03
+labeller: Y
+labelled_on: '2026-11-29'
+labelling_guide_version: silver-v1
+minutes_spent: 0
+silver:
+  model: claude-sonnet-5-5
+  skill_version: codeatlas-silver-label 1.2
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: '2026-11-29T09:30:00Z'
+  draft_minutes: 13
+  reviewer: ''
+  reviewed_on: ''
+  changed_fields: []
+  overrides: []
+jira_links:
+- key: ARROW-16018
+  relevance: relevant
+  reason: 'Title at merge "ARROW-16018: [Doc][Python] Run doctests on Python docstring examples (--doctest-cython)"; commits (e.g. c0e147d75) add --doctest-cython and conftest changes asked for by the issue text.'
+rules:
+  C1:
+    result: SATISFIED
+    reason: 'ARROW-16018: only requirement edit (description, 2022-03-24T10:48:19Z) is before first commit 2022-05-26T09:32:14Z; history reconstructed.'
+    source_record: sources/jira_ARROW-16018.json changelog; sources/commits.json
+  C2:
+    result: SATISFIED
+    reason: 'No changed file matches a governance_paths entry (changed: docker-compose.yml, python/pyarrow/*.pyx/.pxi/conftest.py).'
+    source_record: sources/files.json; sources/effective_policy.yaml
+  C3: &id001
+    result: ''
+    reason: ''
+    source_record: ''
+  C4: *id001
+  C5:
+    result: NOT_APPLICABLE
+    reason: no CODEOWNERS file at the base commit
+    source_record: sources/CODEOWNERS_at_base.txt
+  C6:
+    result: SATISFIED
+    reason: 'ARROW-16018: no requirement edit after last commit 2022-05-26T09:37:43Z (last edit 2022-03-24T10:48:19Z); history reconstructed.'
+    source_record: sources/jira_ARROW-16018.json changelog; sources/commits.json
+  C7:
+    result: NOT_APPLICABLE
+    reason: no requirement asks for test evidence
+    source_record: sources/jira_ARROW-16018_at_cutoff.txt
+  C8: *id001
+  C9:
+    result: NOT_APPLICABLE
+    reason: 'No non-test function or method under python/ changed: only python/pyarrow/conftest.py (test file) has changed Python functions; .pyx/.pxi changes are not .py.'
+    source_record: sources/files.json
+overall_verdict:
+  verdict: PASS
+  reason: 'PASS: C1, C2, C6 SATISFIED; C5, C9 NOT_APPLICABLE'
+semantic:
+  criteria:
+  - criterion_id: ARROW-16018:v1:ac1
+    text: |-
+      [Doc][Python] Run doctests on Python docstring examples
+
+      We start to add more and more examples to the docstrings of Python methods (ARROW-15367), and so we could use the doctest functionality to ensure that those examples are actually correct (and keep being correct).
+    relevant: []
+    related: []
+    no_match: true
+    no_match_rationale: 'Searched (git grep -i at head_at_merge, python/): doctest, doctest_cython, doctest-modules, pytest_collection_modifyitems, pytest_runtest_setup, pytest_ignore_collect, cuda, conftest. The work is done in docker-compose.yml (PYTEST_ARGS gains --doctest-cython), python/pyarrow/conftest.py (pytest_ignore_collect, _docdir; is_test=1 because conftest.py is a test file, so never relevant), and doctest-example edits inside .pyx/.pxi docstrings; entities.csv holds only .py entities. Callers/related code checked: python/pyarrow/tests/conftest.py::pytest_runtest_setup (test file). No non-test Python entity carries the criterion out.'
+    confidence: sure
+    note: Criterion = issue motivation; carried out by docker-compose.yml, conftest.py (test) and .pyx/.pxi docstring edits, none a non-test .py entity.
+  - criterion_id: ARROW-16018:v1:ac2
+    text: |-
+      Pytest has integration for doctests (https://docs.pytest.org/en/6.2.x/doctest.html), and so you can do:
+
+
+
+      {code}
+
+      pytest python/pyarrow --doctest-modules
+
+      {code}
+
+
+
+      This currently fails for me because not having pyarrow.cuda, so we will need to find some ways to automatically skips those parts if not available.
+    relevant: []
+    related:
+    - python/pyarrow/conftest.py::pytest_ignore_collect
+    no_match: true
+    no_match_rationale: 'Searched (git grep -i at head_at_merge, python/): doctest, doctest_cython, doctest-modules, pytest_collection_modifyitems, pytest_runtest_setup, pytest_ignore_collect, cuda, conftest. The work is done in docker-compose.yml (PYTEST_ARGS gains --doctest-cython), python/pyarrow/conftest.py (pytest_ignore_collect, _docdir; is_test=1 because conftest.py is a test file, so never relevant), and doctest-example edits inside .pyx/.pxi docstrings; entities.csv holds only .py entities. Callers/related code checked: python/pyarrow/tests/conftest.py::pytest_runtest_setup (test file). No non-test Python entity carries the criterion out.'
+    confidence: sure
+    note: The skip-if-not-available logic is python/pyarrow/conftest.py::pytest_ignore_collect (checked body, cuda/fs/groups branches), a test file so not eligible; kept as related.
+  - criterion_id: ARROW-16018:v1:ac3
+    text: Normally, that should be possible with adding a {{conftest.py}} file in the main {{pyarrow}} directory, and then we can influence which files are found by defining {{pytest_runtest_setup}} or {{pytest_collection_modifyitems}}.
+    relevant: []
+    related:
+    - python/pyarrow/conftest.py::pytest_ignore_collect
+    - python/pyarrow/conftest.py::_docdir
+    no_match: true
+    no_match_rationale: 'Searched (git grep -i at head_at_merge, python/): doctest, doctest_cython, doctest-modules, pytest_collection_modifyitems, pytest_runtest_setup, pytest_ignore_collect, cuda, conftest. The work is done in docker-compose.yml (PYTEST_ARGS gains --doctest-cython), python/pyarrow/conftest.py (pytest_ignore_collect, _docdir; is_test=1 because conftest.py is a test file, so never relevant), and doctest-example edits inside .pyx/.pxi docstrings; entities.csv holds only .py entities. Callers/related code checked: python/pyarrow/tests/conftest.py::pytest_runtest_setup (test file). No non-test Python entity carries the criterion out.'
+    confidence: sure
+    note: Criterion names conftest.py in the pyarrow directory (python/pyarrow/conftest.py); its hooks are is_test=1 so not eligible; kept as related. pytest_runtest_setup is only in tests/conftest.py.

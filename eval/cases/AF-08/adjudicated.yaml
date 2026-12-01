@@ -1,0 +1,38 @@
+case_id: "AF-08"
+adjudicator: "Areej"
+adjudicated_on: "2026-12-01"
+minutes_spent: 15
+initial_agreement:
+  jira_links: {AIRFLOW-6316: true}
+  rules: {C1: true, C2: true, C3: true, C4: true, C5: true, C6: true, C7: true, C8: true, C9: true}
+  overall: true
+final:
+  jira_links:
+    - key: "AIRFLOW-6316"
+      relevance: relevant
+      reason: "The verified frozen title at merge and the actual keyed commit subject identify AIRFLOW-6316. Its pinned change implements the cutoff issue."
+  rules:
+    C1: {result: "SATISFIED", reason: "No qualifying edit after the first committer timestamp 2019-12-21T18:04:32+00:00 appears through cutoff 2019-12-22T11:48:29+00:00 in the reconstructed frozen history. The archive lists one Updated notification but supplies no reconstructed qualifying edit. Under the frozen reconstructed status this does not establish an edit after the commit. The missing notification detail is an evidence limitation."}
+    C2: {result: "SATISFIED", reason: "No changed path matches the frozen governance paths. Changed paths: airflow/example_dags/tutorial.py, docs/conf.py, docs/tutorial.rst."}
+    C3: {result: "", reason: ""}
+    C4: {result: "", reason: ""}
+    C5: {result: "NOT_APPLICABLE", reason: "The frozen CODEOWNERS_at_base.txt records no CODEOWNERS file at the base."}
+    C6: {result: "SATISFIED", reason: "No qualifying edit after the last committer timestamp 2019-12-21T18:04:32+00:00 appears through cutoff 2019-12-22T11:48:29+00:00 in the reconstructed frozen history."}
+    C7: {result: "NOT_APPLICABLE", reason: "The frozen cutoff issue does not ask for test evidence."}
+    C8: {result: "", reason: ""}
+    C9: {result: "NOT_APPLICABLE", reason: "38194ee1622f83f4d879b9669e7b601055bcd507 is the sole keyed commit. Its diff changes docs/tutorial.rst, module-level comments and statements in airflow/example_dags/tutorial.py, and the module-level Sphinx extension list in docs/conf.py. Both changed Python files have zero function/method definitions at base and head. No changed non-test function exists to attribute. C9 is NOT_APPLICABLE, although R and T are semantically relevant unchanged entities."}
+  overall_verdict: {verdict: PASS, reason: "C1, C2 and C6 are satisfied. C5 is not applicable. C9 is not applicable because the PR changes no non-test function or method."}
+  semantic:
+    criteria:
+      - criterion_id: "AIRFLOW-6316:v1:ac1"
+        relevant: ["docs/exts/exampleinclude.py::ExampleInclude.run"]
+        no_match: false
+        reason: "Confidence: unsure. ExampleInclude.run reads the marker-bounded live source and renders a literal block. The frozen motivation is synchronization. Marker removal in TrimDocMarkerFlagsTransform.apply and Python-block detection in is_pycode are related. Broader rendering could include marker-free presentation, which the frozen wording does not expressly require. Both extension bodies are unchanged. Saleha scored marker cleanup and its guard, while Yusra kept both related in the reviewed label. The final set follows the narrower frozen source-synchronization reading.\n\nFrozen criterion text:\nUse sphinx render in tutorial.rst\r\n\r\nRecently we hard code in tutorial.rst which\r\nis hard to maintain, such as `set_upstream`\r\nis change to shift in tutorial.py but still\r\nin tutorial.rst."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-6316:v1:ac2"
+        relevant: ["docs/exts/exampleinclude.py::ExampleInclude.run"]
+        no_match: false
+        reason: "Confidence: unsure. In context the brief Sphinx rationale refers to the same live inclusion. Marker cleanup and Python detection support presentation. A broader rendering interpretation is defensible. Both extension bodies are unchanged. Saleha scored marker cleanup and its guard, while Yusra kept both related in the reviewed label. The final set follows the narrower frozen source-synchronization reading.\n\nFrozen criterion text:\nUse sphinx is a better way."
+        indeterminate: false
+indeterminate: false
+indeterminate_reason: ""

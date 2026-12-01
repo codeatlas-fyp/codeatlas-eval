@@ -1,0 +1,87 @@
+case_id: AF-R02
+labeller: Y
+labelled_on: "2026-11-29"
+labelling_guide_version: "silver-v1"
+minutes_spent: 3
+silver:
+  model: claude-sonnet-5-5
+  skill_version: "codeatlas-silver-label 1.2"
+  skill_sha256: "a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08"
+  drafted_at: "2026-11-29T16:00:22Z"
+  draft_minutes: 0
+  reviewer: "Yusra Masood"
+  reviewed_on: "2026-11-29"
+  changed_fields: []
+  overrides: []
+jira_links:
+  - key: AIRFLOW-6140
+    relevance: relevant
+    reason: "Title at merge '[AIRFLOW-6140] Add missing types for some core classes' and commit 366965241 do the work the issue title asks for (type annotations and pylint cleanups in core classes)."
+rules:
+  C1: {result: SATISFIED, reason: "AIRFLOW-6140: history reconstructed, 0 requirement edits up to the cutoff, so none after the first commit (2019-12-04T14:53:49Z).", source_record: "sources/jira_AIRFLOW-6140_at_cutoff.txt; sources/jira_AIRFLOW-6140.json changelog.histories (empty); sources/commits.json"}
+  C2: {result: VIOLATED, reason: "The PR changes .pre-commit-config.yaml, a governance path in the policy (pylint hook exclude pattern).", source_record: "sources/files.json (.pre-commit-config.yaml); sources/effective_policy.yaml governance_paths"}
+  C3: {result: "", reason: "", source_record: ""}
+  C4: {result: "", reason: "", source_record: ""}
+  C5: {result: NOT_APPLICABLE, reason: "no CODEOWNERS file at the base commit", source_record: "sources/CODEOWNERS_at_base.txt"}
+  C6: {result: SATISFIED, reason: "AIRFLOW-6140: history reconstructed, 0 requirement edits up to the cutoff, so none after the last commit (2019-12-04T14:53:49Z, single commit).", source_record: "sources/jira_AIRFLOW-6140_at_cutoff.txt; sources/jira_AIRFLOW-6140.json changelog.histories (empty); sources/commits.json"}
+  C7: {result: NOT_APPLICABLE, reason: "no requirement asks for test evidence", source_record: "sources/jira_AIRFLOW-6140_at_cutoff.txt"}
+  C8: {result: "", reason: "", source_record: ""}
+  C9: {result: SATISFIED, reason: "47 functions/methods changed in baseoperator.py and serialized_objects.py, all by the single commit 366965241 carrying AIRFLOW-6140; each gets type annotations (some also a docstring wording fix or a small None-guard that the typing needed), so each is in the relevant list of AIRFLOW-6140:v1:ac1. Other changed files hold only module-level code or tests.", source_record: "sources/files.json; sources/commits.json; semantic.criteria AIRFLOW-6140:v1:ac1"}
+overall_verdict: {verdict: REVIEW, reason: "REVIEW: C2 VIOLATED"}
+semantic:
+  criteria:
+    - criterion_id: "AIRFLOW-6140:v1:ac1"
+      text: "Add missing types and pylint compliance for core classes."
+      relevant:
+        - "airflow/models/baseoperator.py::BaseOperator._set_relatives"
+        - "airflow/models/baseoperator.py::BaseOperator.add_only_new"
+        - "airflow/models/baseoperator.py::BaseOperator.clear"
+        - "airflow/models/baseoperator.py::BaseOperator.dag"
+        - "airflow/models/baseoperator.py::BaseOperator.dag_id"
+        - "airflow/models/baseoperator.py::BaseOperator.deps"
+        - "airflow/models/baseoperator.py::BaseOperator.downstream_list"
+        - "airflow/models/baseoperator.py::BaseOperator.downstream_task_ids"
+        - "airflow/models/baseoperator.py::BaseOperator.dry_run"
+        - "airflow/models/baseoperator.py::BaseOperator.execute"
+        - "airflow/models/baseoperator.py::BaseOperator.extra_links"
+        - "airflow/models/baseoperator.py::BaseOperator.get_direct_relative_ids"
+        - "airflow/models/baseoperator.py::BaseOperator.get_direct_relatives"
+        - "airflow/models/baseoperator.py::BaseOperator.get_extra_links"
+        - "airflow/models/baseoperator.py::BaseOperator.get_flat_relative_ids"
+        - "airflow/models/baseoperator.py::BaseOperator.get_flat_relatives"
+        - "airflow/models/baseoperator.py::BaseOperator.get_task_instances"
+        - "airflow/models/baseoperator.py::BaseOperator.global_operator_extra_link_dict"
+        - "airflow/models/baseoperator.py::BaseOperator.on_kill"
+        - "airflow/models/baseoperator.py::BaseOperator.operator_extra_link_dict"
+        - "airflow/models/baseoperator.py::BaseOperator.post_execute"
+        - "airflow/models/baseoperator.py::BaseOperator.pre_execute"
+        - "airflow/models/baseoperator.py::BaseOperator.prepare_template"
+        - "airflow/models/baseoperator.py::BaseOperator.priority_weight_total"
+        - "airflow/models/baseoperator.py::BaseOperator.resolve_template_files"
+        - "airflow/models/baseoperator.py::BaseOperator.run"
+        - "airflow/models/baseoperator.py::BaseOperator.set_downstream"
+        - "airflow/models/baseoperator.py::BaseOperator.set_upstream"
+        - "airflow/models/baseoperator.py::BaseOperator.task_type"
+        - "airflow/models/baseoperator.py::BaseOperator.upstream_list"
+        - "airflow/models/baseoperator.py::BaseOperator.upstream_task_ids"
+        - "airflow/models/baseoperator.py::BaseOperator.xcom_pull"
+        - "airflow/models/baseoperator.py::BaseOperator.xcom_push"
+        - "airflow/serialization/serialized_objects.py::BaseSerialization._deserialize"
+        - "airflow/serialization/serialized_objects.py::BaseSerialization._deserialize_timedelta"
+        - "airflow/serialization/serialized_objects.py::BaseSerialization._encode"
+        - "airflow/serialization/serialized_objects.py::BaseSerialization._is_excluded"
+        - "airflow/serialization/serialized_objects.py::BaseSerialization._is_primitive"
+        - "airflow/serialization/serialized_objects.py::BaseSerialization._serialize"
+        - "airflow/serialization/serialized_objects.py::BaseSerialization._value_is_hardcoded_default"
+        - "airflow/serialization/serialized_objects.py::BaseSerialization.from_dict"
+        - "airflow/serialization/serialized_objects.py::BaseSerialization.serialize_to_json"
+        - "airflow/serialization/serialized_objects.py::BaseSerialization.validate_schema"
+        - "airflow/serialization/serialized_objects.py::SerializedBaseOperator._is_excluded"
+        - "airflow/serialization/serialized_objects.py::SerializedBaseOperator.deserialize_operator"
+        - "airflow/serialization/serialized_objects.py::SerializedDAG.deserialize_dag"
+        - "airflow/serialization/serialized_objects.py::SerializedDAG.to_dict"
+      related: []
+      no_match: false
+      no_match_rationale: ""
+      confidence: unsure
+      note: "Title-only criterion. I listed every function the PR annotates in BaseOperator and BaseSerialization/SerializedBaseOperator/SerializedDAG. 'Core classes' is broad; unchanged core-class methods that still lack types are not listed. A few bodies also got small logic edits (priority_weight_total, get_flat_relative_ids, get_flat_relatives: not-dag guards and local DAG-typed variable) made for typing; kept as relevant."

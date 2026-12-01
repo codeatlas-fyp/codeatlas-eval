@@ -1,0 +1,21 @@
+{
+  "case_id": "AF-06",
+  "head_at_merge": "16a9ae22920b566cc4780c6ab963ef8777635ec4",
+  "analysis_root": "/",
+  "requirement_version": 1,
+  "keys_used": [
+    {
+      "key": "AIRFLOW-6122",
+      "reconstruction_status": "reconstructed",
+      "criteria": 1
+    }
+  ],
+  "keys_skipped": [],
+  "entities": 9789,
+  "prepare_case_sha256": "4b4dba9913bd930740357c07d02ee62591e67d78ff8fe872652dcf204604a109",
+  "codeatlas_commit": "f168306b5e2666065feff50c799131caf3689f48",
+  "deleted_code": "entities are the code at head_at_merge; code the PR deleted is not a candidate",
+  "prepare_case_output": {
+    "AIRFLOW-6122": "repo airflow @ 16a9ae22920b566cc4780c6ab963ef8777635ec4\nentities.csv: 9789 entities (5224 in test files)\ncriteria.csv: 1 criteria for AIRFLOW-6122 v1"
+  }
+}

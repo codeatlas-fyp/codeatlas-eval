@@ -1,35 +1,43 @@
-# Adjudication (build plan C8 rule 5). Initial labels are never edited.
-case_id: ""
-adjudicator: ""
-adjudicated_on: ""
-minutes_spent: 0
-initial_agreement:                 # filled before resolving: true/false per rule and overall
-  jira_links: {}                   # key: true/false, did the two labels give the same relevance
-  rules: {C1: null, C2: null, C3: null, C4: null, C5: null, C6: null, C7: null, C8: null, C9: null}
-  overall: null
+case_id: "AF-01"
+adjudicator: "Areej"
+adjudicated_on: "2026-12-01"
+minutes_spent: 25
+initial_agreement:
+  jira_links: {AIRFLOW-5653: true}
+  rules: {C1: true, C2: true, C3: true, C4: true, C5: true, C6: true, C7: true, C8: true, C9: true}
+  overall: true
 final:
-  jira_links:                      # one entry per key, resolved before rules and criteria; scored keys are
-                                   # status verified AND relevance relevant (eval/scoring_rules.md)
-    - key: ""
-      relevance: ""        # relevant | not_relevant | unclear
-      reason: ""           # one line citing the source
-  rules:                           # same values as the label files
-    C1: {result: "", reason: ""}
-    C2: {result: "", reason: ""}
+  jira_links:
+    - key: "AIRFLOW-5653"
+      relevance: relevant
+      reason: "The frozen Jira title and commits b373f4f and 30ff89b name AIRFLOW-5653. The pinned skip handler implements the issue description."
+  rules:
+    C1: {result: "SATISFIED", reason: "The only cutoff-valid requirement edit was the 2019-10-14 10:17:00 UTC summary update, before the first PR commit at 11:22:53 UTC."}
+    C2: {result: "SATISFIED", reason: "The only changed path, airflow/models/taskinstance.py, matches no governance path in the frozen effective policy."}
     C3: {result: "", reason: ""}
     C4: {result: "", reason: ""}
-    C5: {result: "", reason: ""}
-    C6: {result: "", reason: ""}
-    C7: {result: "", reason: ""}
+    C5: {result: "NOT_APPLICABLE", reason: "CODEOWNERS_at_base.txt records no CODEOWNERS file at the base commit."}
+    C6: {result: "SATISFIED", reason: "No requirement edit followed the last PR commit at 2019-10-14 13:17:16 UTC through the cutoff at 18:35:29 UTC."}
+    C7: {result: "NOT_APPLICABLE", reason: "No requirement asks for test evidence in the frozen AIRFLOW-5653 cutoff text."}
     C8: {result: "", reason: ""}
-    C9: {result: "", reason: ""}
-  overall_verdict: {verdict: "", reason: ""}
+    C9: {result: "SATISFIED", reason: "The only changed entity, TaskInstance._run_raw_task, implements AIRFLOW-5653:v1:ac1. Both commits touching it, b373f4f and 30ff89b, name the verified relevant key AIRFLOW-5653."}
+  overall_verdict: {verdict: PASS, reason: "C1, C2, C6 and C9 are satisfied. C5 is not applicable."}
   semantic:
-    criteria:                      # one entry per criterion_id, same fields as the label files
-      - criterion_id: ""
-        relevant: []               # final label_ref list
+    criteria:
+      - criterion_id: "AIRFLOW-5653:v1:ac1"
+        relevant: ["airflow/models/taskinstance.py::TaskInstance._run_raw_task"]
         no_match: false
-        reason: ""                 # why, when the two labels differed
-        indeterminate: false       # true when guide Section 4 cannot settle it (excluded, counted)
-indeterminate: false               # true when the written guide cannot settle it; stays that way
+        reason: "Confidence: sure. Both reviewed labels identify the direct implementation. Pinned taskinstance.py:953-958 catches AirflowSkipException and logs it when arguments are present. Related entities: none.\n\nFrozen criterion text:\nLog caught AirflowSkipException in task instance log\r\n\r\nIt seems like when an operator throws AirflowSkipException, airflow captures it and marks following tasks as skipped too, but it leaves no trace in the task instances log and does not show exception message."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5653:v1:ac2"
+        relevant: ["airflow/models/taskinstance.py::TaskInstance._run_raw_task"]
+        no_match: false
+        reason: "Confidence: sure (Y). The motivation describes why an unexplained skip confuses users. Pinned taskinstance.py:953-958 provides the reason when the exception has arguments. The motivational wording leaves the implementing entity clear. Related entities: none.\n\nFrozen criterion text:\nThis can confuse the users as they can't figure out in log why operators were marked as skipped."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5653:v1:ac3"
+        relevant: ["airflow/models/taskinstance.py::TaskInstance._run_raw_task"]
+        no_match: false
+        reason: "Confidence: unsure. The explicit skip-logging clause is implemented at pinned taskinstance.py:953-958. Related entities: airflow/models/taskinstance.py::TaskInstance.handle_failure (1059-1060, logs other failures and their exceptions) and airflow/models/taskinstance.py::TaskInstance._handle_reschedule (1033-1056, logs a fixed reschedule message without rendering the exception). The frozen clause about other Airflow-caught exceptions does not specify a sufficiently definite obligation to place either entity in the scored relevant list. The bodies of eight archived comment notifications are unavailable.\n\nFrozen criterion text:\nWe should explicitly log the exception and its message in task instance logs, and consider other airflow-caught exceptions too."
+        indeterminate: false
+indeterminate: false
 indeterminate_reason: ""

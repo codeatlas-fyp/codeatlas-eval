@@ -1,0 +1,45 @@
+{
+  "files": {
+    "case.yaml": "9ac618c64cfdac7397313aac46a1dd56fec383a7248e5c280121695c245de178",
+    "sources/CODEOWNERS_at_base.txt": "d6a725979c2407c7af5af45f486520d2c411cc6484305e9b5609a4a51b19aae2",
+    "sources/commits.json": "2ac395c833fa8448da03000de83f41fbfc06a38d37d8ba9d16bb037bf8565971",
+    "sources/effective_policy.yaml": "b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55",
+    "sources/fetched_at.txt": "817a047691b95baae640bbd373388255267a18f3c92d2fcd3a4153a47ce688b7",
+    "sources/files.json": "110dae861ab08a08ec7e4bb9979b8077949b389cdfa429b8fa3d6cde0c98a2d5",
+    "sources/history.json": "b57e5292ab02ea889fa3248d63efafd7f5fd9c80dd6593b87546a9eb71317984",
+    "sources/jira_links.json": "e43fda520afd48476a449814c6ed86a4752cdb5bf91161650304efe6c2cbdb76",
+    "sources/pr.json": "4817b6354d064da027b99d2378b128cca9f751104694867b7fb981dae84ebffb",
+    "sources/reviews.json": "d956d65ff94b8e9a21d12888a987bab026e1275c20cbfb56eaa81468ee8d8ac8",
+    "sources/reviews_post_cutoff.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "sources/timeline.json": "db56f21301ec51d14063c09f15427fc0deb20045d3f9f01fa18788ab13f8d26d"
+  },
+  "freeze_status": "complete",
+  "freeze_tool_version": "freeze_case.py 4",
+  "frozen_at": "2026-11-28T15:07:35+00:00",
+  "mandatory_files": [
+    "case.yaml",
+    "sources/CODEOWNERS_at_base.txt",
+    "sources/commits.json",
+    "sources/effective_policy.yaml",
+    "sources/fetched_at.txt",
+    "sources/files.json",
+    "sources/history.json",
+    "sources/jira_links.json",
+    "sources/pr.json",
+    "sources/reviews.json",
+    "sources/reviews_post_cutoff.json",
+    "sources/timeline.json"
+  ],
+  "refs": {
+    "api_base_sha": "c98725a2b9574ba3c9a10567af740db7467df59d",
+    "api_head_sha": "5e0cccb152d8713f47962633ee826855060ee3eb",
+    "base_at_merge": "c98725a2b9574ba3c9a10567af740db7467df59d",
+    "head_at_merge": "5e0cccb152d8713f47962633ee826855060ee3eb",
+    "historical_content_status": "identical",
+    "historical_diff_status": "verified",
+    "merge_base_sha": "fbcab01ffb672dda98f6f472da44aed26b59b2a5",
+    "merge_commit_sha": "a252c109b32bd3bbb269d6790f0c35e0a4ae705f",
+    "merge_strategy": "single_parent",
+    "policy_sha256": "b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55"
+  }
+}

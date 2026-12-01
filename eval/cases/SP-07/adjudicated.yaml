@@ -1,0 +1,76 @@
+# Adjudication. Original silver labels are preserved.
+case_id: SP-07
+adjudicator: Areej
+adjudicated_on: '2026-12-01'
+minutes_spent: 15
+initial_agreement:
+  jira_links:
+    SPARK-39029: true
+  rules:
+    C1: true
+    C2: true
+    C3: true
+    C4: true
+    C5: true
+    C6: true
+    C7: true
+    C8: true
+    C9: true
+  overall: true
+final:
+  jira_links:
+  - key: SPARK-39029
+    relevance: relevant
+    reason: Verified Jira SPARK-39029 names broadcast.py in its title, matching the test_broadcast.py diff. Its
+      frozen description names rddsampler.py; both statements are retained.
+  rules:
+    C1:
+      result: SATISFIED
+      reason: 'Reconstructed frozen Jira history through 2022-05-04T00:14:43+00:00 records no edit after first committer
+        time 2022-05-03T06:57:18+00:00. Earlier recorded edits: none.'
+    C2:
+      result: SATISFIED
+      reason: Frozen files.json paths (M python/pyspark/tests/test_broadcast.py) match none of the effective_policy.yaml
+        governance paths.
+    C3:
+      result: ''
+      reason: ''
+    C4:
+      result: ''
+      reason: ''
+    C5:
+      result: NOT_APPLICABLE
+      reason: Frozen CODEOWNERS_at_base.txt records NO CODEOWNERS FILE AT BASE.
+    C6:
+      result: SATISFIED
+      reason: Reconstructed frozen Jira history through 2022-05-04T00:14:43+00:00 records no edit after last committer
+        time 2022-05-03T07:22:01+00:00.
+    C7:
+      result: NOT_APPLICABLE
+      reason: The frozen Jira requirement does not require evidence of a test run.
+    C8:
+      result: ''
+      reason: ''
+    C9:
+      result: NOT_APPLICABLE
+      reason: All 3 actual PR commits and the net/landed changes touch only python/pyspark/tests/test_broadcast.py;
+        zero eligible production functions changed.
+  overall_verdict:
+    verdict: PASS
+    reason: PASS because C1, C2 and C6 are satisfied, and C5 and C9 are satisfied or not applicable.
+  semantic:
+    criteria:
+    - criterion_id: SPARK-39029:v1:ac1
+      relevant: []
+      no_match: true
+      reason: "Confidence: sure. Whole-root search at 86a8d931ec64ef4a61ac6b88021e31f8733c77e5 for Broadcast, broadcast.py,\
+        \ rddsampler, unpersist, dump and load_from_path and pinned production/test bodies confirm the only changed\
+        \ implementation is python/pyspark/tests/test_broadcast.py. The tests cover the sc=None deserialization\
+        \ path, pickle failures and driver-only operations. The frozen title says broadcast.py and the description\
+        \ says rddsampler.py. The sampler stays unchanged; either reading asks for tests. Related only: python/pyspark/broadcast.py::Broadcast.destroy,\
+        \ python/pyspark/broadcast.py::Broadcast.dump, python/pyspark/broadcast.py::Broadcast.load_from_path, python/pyspark/broadcast.py::Broadcast.unpersist,\
+        \ python/pyspark/broadcast.py::Broadcast.value.\n\nFrozen criterion text:\nImprove the test coverage for\
+        \ pyspark/broadcast.py\r\n\r\nImprove the test coverage of rddsampler.py."
+      indeterminate: false
+indeterminate: false
+indeterminate_reason: ''

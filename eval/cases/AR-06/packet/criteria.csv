@@ -1,0 +1,8 @@
+criterion_id,key,version_no,criterion_text
+ARROW-16294:v1:ac1,ARROW-16294,1,"[C++] Improve performance of parquet readahead
+
+The 7.0.0 readahead for parquet would read up to 256 row groups at once which meant that, if the consumer were too slow, we would almost certainly run out of memory."
+ARROW-16294:v1:ac2,ARROW-16294,1,"ARROW-15410 improved readahead as a whole and, in the process, changed parquet so it's always  reading 1 row group in advance."
+ARROW-16294:v1:ac3,ARROW-16294,1,This is not always ideal in S3 scenarios.
+ARROW-16294:v1:ac4,ARROW-16294,1,We may want to read many row groups in advance if the row groups are small.
+ARROW-16294:v1:ac5,ARROW-16294,1,To fix this we should continue reading in parallel until there are at least batch_size * batch_readahead rows being fetched.

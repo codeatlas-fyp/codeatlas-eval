@@ -1,0 +1,43 @@
+case_id: "AF-05"
+adjudicator: "Areej"
+adjudicated_on: "2026-12-01"
+minutes_spent: 20
+initial_agreement:
+  jira_links: {AIRFLOW-3632: true}
+  rules: {C1: true, C2: true, C3: true, C4: true, C5: true, C6: true, C7: true, C8: true, C9: true}
+  overall: true
+final:
+  jira_links:
+    - key: "AIRFLOW-3632"
+      relevance: relevant
+      reason: "The verified frozen title at merge and the actual keyed commit subject identify AIRFLOW-3632. Its pinned change implements the cutoff issue."
+  rules:
+    C1: {result: "SATISFIED", reason: "No qualifying edit after the first committer timestamp 2019-11-18T14:53:57+00:00 appears through cutoff 2019-11-20T17:27:29+00:00 in the reconstructed frozen history. Archive metadata lists two Comment Edited notifications, six Commented, one Created and one Resolved. The reconstructed requirement history contains no summary or description edits. Comment edits are not qualifying requirement edits. The comment bodies were not supplied."}
+    C2: {result: "SATISFIED", reason: "No changed path matches the frozen governance paths. Changed paths: UPDATING.md, airflow/utils/strings.py, airflow/www/api/experimental/endpoints.py, tests/www/api/experimental/test_endpoints.py."}
+    C3: {result: "", reason: ""}
+    C4: {result: "", reason: ""}
+    C5: {result: "NOT_APPLICABLE", reason: "The frozen CODEOWNERS_at_base.txt records no CODEOWNERS file at the base."}
+    C6: {result: "SATISFIED", reason: "No qualifying edit after the last committer timestamp 2019-11-19T08:32:29+00:00 appears through cutoff 2019-11-20T17:27:29+00:00 in the reconstructed frozen history."}
+    C7: {result: "NOT_APPLICABLE", reason: "The frozen cutoff issue does not ask for test evidence."}
+    C8: {result: "", reason: ""}
+    C9: {result: "SATISFIED", reason: "The net changed production entities are endpoints.trigger_dag and strings.to_boolean. d068ee668ebd252cbda1a593ca695380bcdd2a77 adds to_boolean and modifies the endpoint. 9a946119ec9407e2378d9b44b9219dff249dd434 also touches the endpoint. Both actual commit subjects contain AIRFLOW-3632. Both entities directly implement AC1. The intermediate changes to the common trigger file were reverted in the net diff."}
+  overall_verdict: {verdict: PASS, reason: "C1, C2 and C6 are satisfied. C5 is not applicable. C9 is satisfied under the adopted interpretation."}
+  semantic:
+    criteria:
+      - criterion_id: "AIRFLOW-3632:v1:ac1"
+        relevant: ["airflow/www/api/experimental/endpoints.py::trigger_dag", "airflow/utils/strings.py::to_boolean", "airflow/api/common/experimental/trigger_dag.py::_trigger_dag"]
+        no_match: false
+        reason: "Confidence: sure. Endpoint reads and forwards the option (78\u201383), the parser supplies its value (33\u201337), and the core applies it to the timestamp (55\u201363). The unchanged public trigger_dag wrapper passes the option through and is related. The unchanged core _trigger_dag applies the option and is scored. This retains S?s reviewed three-entity set and adds the core method omitted by Y.\n\nFrozen criterion text:\ndag_runs endpoint does not allow quick subsequent requests to same DAG\r\n\r\nThe experimental API endpoint to start dag runs (/dags/<string:dag_id>/dag_runs) does not allow quick subsequent requests to run same dag as\u00a0trigger_dag controller method does not pass replace_microseconds argument to\u00a0trigger_dag method of common/experimental/trigger_dag.py."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-3632:v1:ac2"
+        relevant: []
+        no_match: true
+        reason: "Confidence: sure. The row describes an external shell reproduction. No qualifying implementing entity or frozen shell attachment was found. Searches of 1,725 pinned paths included curl and dag_runs, example_bash_operator, replace_microseconds and successive-call synonyms. Inspected the endpoint tests, common trigger code and shell/documentation hits. The attachment is absent, but the procedure is clearly described and no qualifying reproduction script was found. S marked it indeterminate and Y marked it no-match with uncertainty.\n\nFrozen criterion text:\nThe attached shell script runs\u00a0example_bash_operator in quick successions."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-3632:v1:ac3"
+        relevant: ["airflow/www/api/experimental/endpoints.py::trigger_dag", "airflow/api/common/experimental/trigger_dag.py::_trigger_dag"]
+        no_match: false
+        reason: "Confidence: unsure. The endpoint chooses the microsecond policy at 78\u201383. The core applies it, derives the run ID and raises the duplicate diagnostic at 55\u201370. The optional to_boolean parser is related because the historical symptom does not require invoking it. The symptom depends on run identity, so confidence is unsure. The optional string parser is related only. S scored all three entities, and Y scored the endpoint and parser while treating the core as related. The final mapping scores the endpoint and core.\n\nFrozen criterion text:\nOnly first request is accepted and subsequent requests are rejected with message \"Run id manual__xxxxxx already exists for dag id example_bash_operator\"."
+        indeterminate: false
+indeterminate: false
+indeterminate_reason: ""

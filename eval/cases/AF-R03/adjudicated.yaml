@@ -1,0 +1,116 @@
+case_id: AF-R03
+adjudicator: Areej
+adjudicated_on: '2026-12-01'
+minutes_spent: 25
+initial_agreement:
+  jira_links:
+    AIRFLOW-6101: true
+  rules:
+    C1: true
+    C2: true
+    C3: true
+    C4: true
+    C5: true
+    C6: true
+    C7: true
+    C8: true
+    C9: true
+  overall: true
+final:
+  jira_links:
+  - key: AIRFLOW-6101
+    relevance: relevant
+    reason: The frozen issue and commit 054d185fdf33fd6a7228dfb2d47de0c273a99c6d identify the DataFlow rename and deprecation
+      migration.
+  rules:
+    C1:
+      result: VIOLATED
+      reason: The sole commit was 2019-12-19T09:40:17+00:00. A recorded Summary update is timestamped 2019-12-19T13:49:00+00:00,
+        before the 2019-12-19T14:51:51+00:00 cutoff. The previous Summary value is unavailable; no transition from literal
+        None or change in requirement scope is asserted. Under the retrospective frozen timing rule, the recorded update after
+        the commit violates C1.
+    C2:
+      result: SATISFIED
+      reason: None of the eleven changed paths matches a frozen governance path.
+    C3:
+      result: ''
+      reason: ''
+    C4:
+      result: ''
+      reason: ''
+    C5:
+      result: NOT_APPLICABLE
+      reason: No CODEOWNERS file existed at the base commit.
+    C6:
+      result: VIOLATED
+      reason: The sole commit was 2019-12-19T09:40:17+00:00. A recorded Summary update is timestamped 2019-12-19T13:49:00+00:00,
+        before the 2019-12-19T14:51:51+00:00 cutoff. The previous Summary value is unavailable; no transition from literal
+        None or change in requirement scope is asserted. Under the retrospective frozen timing rule, the recorded update after
+        the last commit violates C6.
+    C7:
+      result: NOT_APPLICABLE
+      reason: The frozen AIRFLOW-6101 text does not ask for test evidence.
+    C8:
+      result: ''
+      reason: ''
+    C9:
+      result: SATISFIED
+      reason: 'The sole touching commit 054d185fdf33fd6a7228dfb2d47de0c273a99c6d names AIRFLOW-6101 and changes these nine
+        packet references: airflow/contrib/hooks/gcp_dataflow_hook.py::DataFlowHook.__init__; airflow/contrib/operators/dataflow_operator.py::DataFlowJavaOperator.__init__;
+        airflow/contrib/operators/dataflow_operator.py::DataFlowPythonOperator.__init__; airflow/contrib/operators/dataflow_operator.py::DataflowTemplateOperator.__init__;
+        airflow/gcp/hooks/dataflow.py::_fallback_to_project_id_from_variables; airflow/gcp/operators/dataflow.py::DataflowCreateJavaJobOperator.execute;
+        airflow/gcp/operators/dataflow.py::DataflowCreatePythonJobOperator.execute; airflow/gcp/operators/dataflow.py::DataflowTemplatedJobStartOperator.execute;
+        airflow/gcp/utils/mlengine_operator_utils.py::create_evaluate_ops. The four constructors are directly relevant. The
+        three execute methods and create_evaluate_ops are necessary mechanical reference updates. The nested annotation attributed
+        to _fallback_to_project_id_from_variables is accepted as a necessary mechanical follow-on because it preserves an
+        existing static reference to the renamed canonical class. That annotation change is not runtime-essential; a runtime-only
+        interpretation could change C9, but C1 and C6 independently preserve REVIEW.'
+  overall_verdict:
+    verdict: REVIEW
+    reason: 'REVIEW: C1 VIOLATED, C6 VIOLATED'
+  semantic:
+    criteria:
+    - criterion_id: AIRFLOW-6101:v1:ac1
+      relevant:
+      - airflow/gcp/operators/dataflow.py::DataflowCreateJavaJobOperator
+      - airflow/gcp/operators/dataflow.py::DataflowCreatePythonJobOperator
+      - airflow/gcp/operators/dataflow.py::DataflowTemplatedJobStartOperator
+      - airflow/gcp/hooks/dataflow.py::DataflowHook
+      - airflow/contrib/hooks/gcp_dataflow_hook.py::DataFlowHook
+      - airflow/contrib/hooks/gcp_dataflow_hook.py::DataFlowHook.__init__
+      - airflow/contrib/operators/dataflow_operator.py::DataFlowJavaOperator
+      - airflow/contrib/operators/dataflow_operator.py::DataFlowJavaOperator.__init__
+      - airflow/contrib/operators/dataflow_operator.py::DataFlowPythonOperator
+      - airflow/contrib/operators/dataflow_operator.py::DataFlowPythonOperator.__init__
+      - airflow/contrib/operators/dataflow_operator.py::DataflowTemplateOperator
+      - airflow/contrib/operators/dataflow_operator.py::DataflowTemplateOperator.__init__
+      no_match: false
+      reason: "Confidence: unsure. The broader class-migration interpretation is adopted: the four canonical declarations\
+        \ implement the new names; the four legacy class declarations preserve old names and establish inheritance; and the\
+        \ four legacy constructors implement deprecation warnings and delegation. The frozen text names the new classes as\
+        \ warning targets, whereas implementation warnings occur on old-class instantiation; that contradiction is explicit\
+        \ and unresolved. The historical BigQuery list remains intact in criterion text but appears in the historical \"was:\"\
+        \ fragment and is not scored. A runtime-only reading of the nested _fallback_to_project_id_from_variables annotation\
+        \ could change C9; C1 and C6 independently preserve REVIEW.\n\nRelated entity references:\n- airflow/gcp/operators/dataflow.py::DataflowCreateJavaJobOperator.execute\n\
+        - airflow/gcp/operators/dataflow.py::DataflowCreatePythonJobOperator.execute\n- airflow/gcp/operators/dataflow.py::DataflowTemplatedJobStartOperator.execute\n\
+        - airflow/gcp/hooks/dataflow.py::_fallback_to_project_id_from_variables\n- airflow/gcp/utils/mlengine_operator_utils.py::create_evaluate_ops\n\
+        \nNote: The warning-target wording conflicts with the implementation; the broader migration reading is retained with\
+        \ unsure confidence.\n\nFrozen criterion text:\nRename DataFlow operators and hook\r\n\r\nAdded deprecation warning\
+        \ to these classes:\r\n * airflow.gcp.operators.dataflow.DataflowCreateJavaJobOperator\r\nairflow.gcp.operators.dataflow.DataflowCreatePythonJobOperator\r\
+        \nairflow.gcp.operators.dataflow.DataflowTemplatedJobStartOperator\r\nairflow.gcp.hooks.dataflow.DataflowHook\r\n\r\
+        \n  was:\r\nAdded deprecation warning to these classes:\r\n * airflow.gcp.operators.bigquery.BigQueryDeleteTableOperator\r\
+        \n * airflow.gcp.operators.bigquery.BigQueryToBigQueryOperator\r\n * airflow.gcp.operators.bigquery.BigQueryGetDataOperator\r\
+        \n * airflow.gcp.operators.bigquery.BigQueryCheckOperator\r\n * airflow.gcp.operators.bigquery.BigQueryIntervalCheckOperator\r\
+        \n * airflow.gcp.operators.bigquery.BigQueryValueCheckOperator\r\n * airflow.gcp.hooks.bigquery.BigQueryHook\r\n *\
+        \ airflow.gcp.operators.bigquery.BigQueryCreateEmptyDatasetOperator\r\n * airflow.gcp.operators.bigquery.BigQueryCreateEmptyTableOperator\r\
+        \n * airflow.gcp.operators.bigquery.BigQueryCreateExternalTableOperator\r\n * airflow.gcp.operators.bigquery.BigQueryDeleteDatasetOperator\r\
+        \n * airflow.gcp.operators.bigquery.BigQueryExecuteQueryOperator\r\n * airflow.gcp.sensors.bigquery.BigQueryTableExistenceSensor\r\
+        \n \r\n\r\n\r\n> Rename dataflow service\r\n> -----------------------\r\n>\r\n>                 Key: AIRFLOW-6101\r\
+        \n>                 URL: https://issues.apache.org/jira/browse/AIRFLOW-6101\r\n>             Project: Apache Airflow\r\
+        \n>          Issue Type: Sub-task\r\n>          Components: gcp\r\n>    Affects Versions: 1.10.6\r\n>            Reporter:\
+        \ Michał Słowikowski\r\n>            Priority: Minor\r\n>\r\n> Added deprecation warning to these classes:\r\n>  *\
+        \ airflow.gcp.operators.dataflow.DataflowCreateJavaJobOperator\r\n> airflow.gcp.operators.dataflow.DataflowCreatePythonJobOperator\r\
+        \n> airflow.gcp.operators.dataflow.DataflowTemplatedJobStartOperator\r\n> airflow.gcp.hooks.dataflow.DataflowHook."
+      indeterminate: false
+indeterminate: false
+indeterminate_reason: ''

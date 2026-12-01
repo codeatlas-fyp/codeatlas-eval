@@ -1,0 +1,70 @@
+case_id: SP-01
+labeller: S
+labelled_on: '2026-11-29'
+labelling_guide_version: silver-v1
+minutes_spent: 2
+silver:
+  model: claude-opus-5-5
+  skill_version: codeatlas-silver-label 1.2
+  skill_sha256: a42631d9c94202b6edcb2f96d78112ad8ea8915b66fe3e65a5942de87735fb08
+  drafted_at: '2026-11-28T20:56:05Z'
+  draft_minutes: 0
+  reviewer: Saleha Muhammad
+  reviewed_on: '2026-11-29'
+  changed_fields: []
+  overrides: []
+jira_links:
+- key: SPARK-39314
+  relevance: relevant
+  reason: Title at merge '[SPARK-39314][PS] Respect ps.concat sort parameter to follow pandas behavior' and commit 614da4908d change concat's sort handling, the work the issue (summary at cutoff) asks for.
+rules:
+  C1:
+    result: VIOLATED
+    reason: SPARK-39314 summary edited 2022-05-28T09:33:17Z ('test_concat_index_axis failed' -> 'Respect ps.concat sort parameter...'), after the first commit 2022-05-28T09:26:39Z.
+    source_record: sources/jira_SPARK-39314.json changelog.histories 2022-05-28T09:33:17 summary; sources/commits.json 614da4908d
+  C2:
+    result: SATISFIED
+    reason: Changed files python/pyspark/pandas/namespace.py and python/pyspark/pandas/tests/test_namespace.py match no governance_paths entry.
+    source_record: sources/files.json; sources/effective_policy.yaml governance_paths
+  C3:
+    result: ''
+    reason: ''
+    source_record: ''
+  C4:
+    result: ''
+    reason: ''
+    source_record: ''
+  C5:
+    result: NOT_APPLICABLE
+    reason: no CODEOWNERS file at the base commit
+    source_record: sources/CODEOWNERS_at_base.txt
+  C6:
+    result: SATISFIED
+    reason: 'SPARK-39314 (reconstructed): last requirement edit 2022-05-28T09:33:17Z (summary) is before the last commit 2022-05-30T02:41:33Z.'
+    source_record: sources/jira_SPARK-39314.json changelog.histories; sources/commits.json ef6d944449
+  C7:
+    result: NOT_APPLICABLE
+    reason: no requirement asks for test evidence
+    source_record: sources/jira_SPARK-39314_at_cutoff.txt
+  C8:
+    result: ''
+    reason: ''
+    source_record: ''
+  C9:
+    result: VIOLATED
+    reason: Changed entity python/pyspark/pandas/namespace.py::concat was touched only by commit 614da4908d ('Respect ps.concat sort parameter to follow pandas behavior'), whose message has no Jira key (fails a), although it is relevant to SPARK-39314:v1:ac1.
+    source_record: sources/commits.json 614da4908d; git log -L:concat:python/pyspark/pandas/namespace.py 11760e37..ef6d9444
+overall_verdict:
+  verdict: REVIEW
+  reason: 'REVIEW: C1 VIOLATED, C9 VIOLATED'
+semantic:
+  criteria:
+  - criterion_id: SPARK-39314:v1:ac1
+    text: "Respect ps.concat sort parameter to follow pandas behavior\r\n\r\n[https://github.com/Yikun/spark/pull/101/checks?check_run_id=6621103945]\r\n\r\n\r\n\r\n \r\n\r\n\r\n\r\n[https://github.com/pandas-dev/pandas/issues/47127]."
+    relevant:
+    - python/pyspark/pandas/namespace.py::concat
+    related: []
+    no_match: false
+    no_match_rationale: ''
+    confidence: sure
+    note: concat now sorts merged column labels only when sort=True (removed the forced sort for multi-index columns and multiple Series). The links in the issue text (CI run, pandas issue) are not available in the frozen sources.

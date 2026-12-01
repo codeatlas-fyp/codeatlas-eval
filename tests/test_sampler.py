@@ -206,7 +206,7 @@ class RareCaseTests(unittest.TestCase):
         self.assertIsNone(pick)
         self.assertIn("airflow #7: skipped by --rare-skip", passed[-1])
         taken["airflow"].append({"pr_number": "7"})
-        self.assertIn("in the 9-case draw", sc.rare_case(pools, taken, {}, order=self.ORDER[2:])[1][0])
+        self.assertIn("in the pilot draw", sc.rare_case(pools, taken, {}, order=self.ORDER[2:])[1][0])
 
     def test_rare_order_is_the_plans(self):
         self.assertEqual(sc.RARE_ORDER[0], ("arrow", "12672"))
@@ -235,6 +235,126 @@ class RareCaseTests(unittest.TestCase):
                 sc.main(["--pool-dir", str(tmp), "--cases", str(cases), "--report", str(rep), "--force",
                          "--rare-skip", "arrow#12672"])
             self.assertFalse([c for c in read_csv(cases) if c["set"] == "rare"])
+
+
+class ExtendTests(unittest.TestCase):
+    """--extend: keep the cases file, draw the rest of the 24 (Silver Labelling Plan, 28 Nov 2026)."""
+
+    def write_pools(self, tmp, per_cell=6):
+        avail = {r: {c: per_cell for c in sc.QUOTAS} for r in REPOS}
+        for i, r in enumerate(REPOS):
+            rows = pool_rows(r, avail[r], start=1000 * (i + 1))
+            write_csv(tmp / f"{r}_pool.csv", rows, list(rows[0]))
+
+    def sample(self, *args):
+        with contextlib.redirect_stdout(io.StringIO()):
+            return sc.main(list(args))
+
+    def test_constants_are_the_24_case_plan(self):
+        self.assertEqual(sc.QUOTAS_24, QUOTAS_24)
+        self.assertEqual((sc.PER_REPO_24, sum(sc.QUOTAS_24.values()), sc.RARE_EXTEND), (8, 24, 3))
+
+    def test_allocate_takes_room_per_repo(self):
+        avail = {r: {c: 5 for c in sc.QUOTAS} for r in REPOS}
+        room = {"airflow": 1, "arrow": 2, "spark": 3}
+        alloc = sc.allocate(avail, REPOS, {c: 2 for c in sc.QUOTAS}, room)
+        self.assertEqual({r: sum(alloc[r].values()) for r in REPOS}, room)
+        short = sc.shortfalls(avail, alloc, REPOS, {c: 2 for c in sc.QUOTAS}, room)
+        self.assertTrue(short and all(s["what"] in sc.QUOTAS for s in short))   # 6 of 10: categories short
+
+    def test_extend_keeps_the_9_and_fills_the_24(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            self.write_pools(tmp)
+            cases, rep, dev = tmp / "cases.csv", tmp / "report.md", tmp / "dev_cases.csv"
+            self.sample("--pool-dir", str(tmp), "--cases", str(cases), "--report", str(rep))
+            first = read_csv(cases)
+            self.sample("--pool-dir", str(tmp), "--cases", str(cases), "--report", str(tmp / "ext.md"), "--extend",
+                     "--dev-cases", str(dev))
+            got = read_csv(cases)
+            self.assertEqual(got[:len(first)], first)                         # kept rows unchanged, in order
+            pilot = [c for c in got if c["set"] == "pilot"]
+            self.assertEqual(len(pilot), 24)
+            self.assertEqual(Counter_of(pilot, "category_provisional"), QUOTAS_24)
+            self.assertEqual(Counter_of(pilot, "repo"), {r: 8 for r in REPOS})
+            self.assertEqual(len({(c["repo"], c["pr_number"]) for c in got}), len(got))   # no PR twice
+            new_ids = [c["case_id"] for c in got[len(first):] if c["set"] == "pilot"]
+            self.assertEqual(new_ids, [f"{p}-{i:02d}" for p in ("AF", "AR", "SP") for i in range(4, 9)])
+            text = (tmp / "ext.md").read_text(encoding="utf-8")
+            self.assertIn("New cases: 15 of 15; pilot total 24 of 24.", text)
+            self.assertIn("| supported_approval | 7 | 3 | 4 |", text)
+            with self.assertRaises(SystemExit) as again:                     # a second extension refuses
+                self.sample("--pool-dir", str(tmp), "--cases", str(cases), "--report", str(tmp / "x.md"), "--extend",
+                         "--dev-cases", str(dev))
+            self.assertIn("already has 24 cases", str(again.exception))
+
+    def test_extend_is_seeded(self):
+        outs = []
+        for _ in range(2):
+            with tempfile.TemporaryDirectory() as tmp:
+                tmp = Path(tmp)
+                self.write_pools(tmp)
+                cases = tmp / "cases.csv"
+                self.sample("--pool-dir", str(tmp), "--cases", str(cases), "--report", str(tmp / "r.md"))
+                self.sample("--pool-dir", str(tmp), "--cases", str(cases), "--report", str(tmp / "e.md"), "--extend",
+                         "--dev-cases", str(tmp / "none.csv"))
+                outs.append([(c["case_id"], c["pr_number"]) for c in read_csv(cases)])
+        self.assertEqual(outs[0], outs[1])
+
+    def test_extend_leaves_out_dev_cases_groups_and_reverts(self):
+        pools = {r: pool_rows(r, {c: 8 for c in sc.QUOTAS}, start=1000 * (i + 1)) for i, r in enumerate(REPOS)}
+        cfgs = {"airflow": {"case_prefix": "AF", "analysis_root": ""}, "arrow": {"case_prefix": "AR", "analysis_root": ""},
+                "spark": {"case_prefix": "SP", "analysis_root": ""}}
+        kept = [sc.case_row(pools["airflow"][0], "airflow", "AF-01", "pilot", cfgs["airflow"])]
+        dev = [sc.case_row(pools["airflow"][1], "airflow", "AF-D01", "dev", cfgs["airflow"])]
+        grouped = pools["airflow"][2]["pr_number"]
+        groups = {("airflow", kept[0]["pr_number"]): "G-01", ("airflow", grouped): "G-01"}
+        pools["airflow"][3]["title"] = 'Revert "[AIRFLOW-1] something"'
+        ext = sc.extend(kept, pools, dev, groups, cfgs, REPOS, rare_total=0)
+        drawn = {x["pr_number"] for x in ext["rows"]}
+        for pr in (kept[0]["pr_number"], dev[0]["pr_number"], grouped, pools["airflow"][3]["pr_number"]):
+            self.assertNotIn(pr, drawn)
+        self.assertEqual(len(ext["rows"]), 23)
+        self.assertIn(f"airflow #{grouped}: case group G-01 has a kept or dev case", ext["removed"])
+        self.assertIn(f"airflow #{dev[0]['pr_number']}: kept as AF-D01 (dev)", ext["removed"])
+        self.assertEqual(ext["reverts"]["airflow"], [pools["airflow"][3]["pr_number"]])
+        self.assertEqual(ext["out_groups"], ["G-01"])
+        self.assertEqual([x["case_id"] for x in ext["rows"] if x["repo"] == "airflow"][0], "AF-02")
+
+    def test_extend_adds_rare_cases_numbered_per_repo(self):
+        pools = {r: pool_rows(r, {c: 8 for c in sc.QUOTAS}, start=1000 * (i + 1)) for i, r in enumerate(REPOS)}
+        cfgs = {r: {"case_prefix": p, "analysis_root": ""} for r, p in zip(REPOS, ("AF", "AR", "SP"))}
+        for repo, pr in (("arrow", "12672"), ("airflow", "6949"), ("airflow", "6702"), ("airflow", "6681")):
+            pools[repo].append(dict(pools[repo][-1], pr_number=pr, pr_url=f"u/{pr}", link_status="uncertain"))
+        kept = [sc.case_row(pools["airflow"][0], "airflow", "AF-01", "pilot", cfgs["airflow"]),
+                sc.case_row(pools["arrow"][-1], "arrow", "AR-R01", "rare", cfgs["arrow"])]
+        ext = sc.extend(kept, pools, [], {}, cfgs, REPOS, skip={("airflow", "6702")})
+        self.assertEqual([(x["case_id"], x["pr_number"], x["set"]) for x in ext["rare_rows"]],
+                         [("AF-R01", "6949", "rare"), ("AF-R02", "6681", "rare")])
+        self.assertEqual(ext["rare_passed"][:2], ["arrow #12672: already the rare case AR-R01",
+                                                  "airflow #6702: skipped by --rare-skip (did not freeze cleanly)"])
+        self.assertEqual(len(ext["rare_passed"]), len(set(ext["rare_passed"])))
+
+    def test_extend_refuses_kept_cases_beyond_the_quotas(self):
+        pools = {r: pool_rows(r, {c: 1 for c in sc.QUOTAS}) for r in REPOS}
+        cfgs = {r: {"case_prefix": "X", "analysis_root": ""} for r in REPOS}
+        kept = [sc.case_row(dict(pools["spark"][0], pr_number=str(n)), "spark", f"SP-{n:02d}", "pilot", cfgs["spark"])
+                for n in range(1, 10)]
+        with self.assertRaises(SystemExit) as err:
+            sc.extend(kept, pools, [], {}, cfgs, REPOS)
+        self.assertIn("exceed the 24-case quotas", str(err.exception))
+
+    def test_extend_needs_pilot_cases_and_rare_needs_extend(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            self.write_pools(tmp)
+            cases = tmp / "cases.csv"
+            write_csv(cases, [], sc._case_fields())
+            with self.assertRaises(SystemExit) as err:
+                self.sample("--pool-dir", str(tmp), "--cases", str(cases), "--extend")
+            self.assertIn("no pilot cases", str(err.exception))
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                self.sample("--pool-dir", str(tmp), "--cases", str(cases), "--rare", "2")
 
 
 def Counter_of(rows, field):

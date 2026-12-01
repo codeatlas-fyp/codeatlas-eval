@@ -1,35 +1,113 @@
-# Adjudication (build plan C8 rule 5). Initial labels are never edited.
-case_id: ""
-adjudicator: ""
-adjudicated_on: ""
-minutes_spent: 0
-initial_agreement:                 # filled before resolving: true/false per rule and overall
-  jira_links: {}                   # key: true/false, did the two labels give the same relevance
-  rules: {C1: null, C2: null, C3: null, C4: null, C5: null, C6: null, C7: null, C8: null, C9: null}
-  overall: null
+case_id: "AF-03"
+adjudicator: "Areej"
+adjudicated_on: "2026-12-01"
+minutes_spent: 60
+initial_agreement:
+  jira_links: {AIRFLOW-5744: true}
+  rules: {C1: true, C2: true, C3: true, C4: true, C5: true, C6: true, C7: true, C8: true, C9: true}
+  overall: true
 final:
-  jira_links:                      # one entry per key, resolved before rules and criteria; scored keys are
-                                   # status verified AND relevance relevant (eval/scoring_rules.md)
-    - key: ""
-      relevance: ""        # relevant | not_relevant | unclear
-      reason: ""           # one line citing the source
-  rules:                           # same values as the label files
-    C1: {result: "", reason: ""}
-    C2: {result: "", reason: ""}
+  jira_links:
+    - key: "AIRFLOW-5744"
+      relevance: relevant
+      reason: "The frozen title at merge and actual commit 14b3e52 name AIRFLOW-5744. The pinned diff restores caller-supplied variables to the local YARN submission environment."
+  rules:
+    C1: {result: "SATISFIED", reason: "The frozen requirement history is reconstructed. Its only recorded qualifying edit is the description update at 2019-12-11 19:53:00 UTC, before the first commit at 2019-12-12 09:27:43 UTC. Archive metadata counts two update notifications and the frozen changelog documents one requirement edit. The extra notification does not identify a field or qualifying edit time."}
+    C2: {result: "SATISFIED", reason: "The changed hook and its test match no governance path in the frozen effective policy."}
     C3: {result: "", reason: ""}
     C4: {result: "", reason: ""}
-    C5: {result: "", reason: ""}
-    C6: {result: "", reason: ""}
-    C7: {result: "", reason: ""}
+    C5: {result: "NOT_APPLICABLE", reason: "CODEOWNERS_at_base.txt records no CODEOWNERS file at the base commit."}
+    C6: {result: "SATISFIED", reason: "No qualifying edit after the sole commit at 2019-12-12 09:27:43 UTC appears in the reconstructed frozen history through the cutoff at 17:16:36 UTC. Under skill v1.2 section 3.4, reconstructed means known requirement history. The notification count does not establish an additional qualifying edit."}
+    C7: {result: "NOT_APPLICABLE", reason: "No requirement asks for test evidence in the frozen AIRFLOW-5744 cutoff text."}
     C8: {result: "", reason: ""}
-    C9: {result: "", reason: ""}
-  overall_verdict: {verdict: "", reason: ""}
+    C9: {result: "SATISFIED", reason: "The sole changed non-test entity is SparkSubmitHook._build_spark_submit_command, including its comment edit. The actual touching commit 14b3e52 names AIRFLOW-5744, and the method implements the YARN assignment at pinned line 240, directly supporting AC6, AC7 and AC13."}
+  overall_verdict: {verdict: PASS, reason: "C1, C2, C6 and C9 are satisfied. C5 is not applicable."}
   semantic:
-    criteria:                      # one entry per criterion_id, same fields as the label files
-      - criterion_id: ""
-        relevant: []               # final label_ref list
+    criteria:
+      - criterion_id: "AIRFLOW-5744:v1:ac1"
+        relevant: ["airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command", "airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit"]
         no_match: false
-        reason: ""                 # why, when the two labels differed
-        indeterminate: false       # true when guide Section 4 cannot settle it (excluded, counted)
-indeterminate: false               # true when the written guide cannot settle it; stays that way
+        reason: "Confidence: sure. B stages the caller-supplied variables at pinned lines 236-248 and S applies them to the local process at 340-352. The earlier Jira reference supplies context for the bug.\n\nFrozen criterion text:\nEnvironment variables not correctly set in Spark submit operator\r\n\r\nAIRFLOW-2380 added support for setting environment variables at runtime for the SparkSubmitOperator."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5744:v1:ac2"
+        relevant: ["airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command", "airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit"]
+        no_match: false
+        reason: "Confidence: sure. The builder stages caller-supplied values at pinned line 240, and submit overlays them onto the local spark-submit environment at 340-352. This carries HADOOP_CONF_DIR if supplied. No dedicated Hadoop path discovery or configuration parsing was found.\n\nFrozen criterion text:\nThe intention was to allow for dynamic configuration paths (such as HADOOP_CONF_DIR)."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5744:v1:ac3"
+        relevant: ["airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command", "airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit"]
+        no_match: false
+        reason: "Confidence: unsure. Standalone-client runtime behavior genuinely exists: the historical builder stages _env and submit passes it to Popen. At the base, spark_submit_hook.py:236-249 selects the YARN/Kubernetes branch by master and accepts any remaining deploy mode other than literal cluster at 245-246, including unset mode. The word \"only\" therefore overstates the historical restriction. Both methods remain relevant to the supported behavior. Saleha selected the builder only. The runtime effect also requires submit.\n\nFrozen criterion text:\nThe pull request, however, only made it so that these env vars would only be set at runtime if a standalone cluster and a client deploy mode was chosen."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5744:v1:ac4"
+        relevant: ["airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command"]
+        no_match: false
+        reason: "Confidence: sure. Pinned lines 236-246 construct spark.yarn.appMasterEnv and spark.kubernetes.driverEnv arguments. This row concerns argument construction, which is done in B.\n\nFrozen criterion text:\nFor kubernetes and yarn modes, the env vars would be sent to the driver via the spark arguments _spark.yarn.appMasterEnv_ (and equivalent for k8s)."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5744:v1:ac5"
+        relevant: ["airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command", "airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit"]
+        no_match: false
+        reason: "Confidence: sure. The builder assigns _env in the pinned YARN branch at 236-240, and submit passes the merged environment to Popen at 340-352. At the base, the YARN branch emitted a Spark flag without staging the caller-supplied environment. This makes caller-supplied configuration variables available at launch. Airflow does not parse yarn-site.xml in this path.\n\nFrozen criterion text:\nIf one wishes to dynamically set the yarn master address (via a _yarn-site.xml_ file), then one or more environment variables __ need to be present at runtime, and this is not currently done."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5744:v1:ac6"
+        relevant: ["airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command"]
+        no_match: false
+        reason: "Confidence: sure. Pinned line 240 assigns self._env = self._env_vars. The hook constructor stores _env_vars at 142 and does not perform this assignment.\n\nFrozen criterion text:\nThe SparkSubmitHook class var `_env` is assigned the `_env_vars` variable from the SparkSubmitOperator, in the `_build_spark_submit_command` method."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5744:v1:ac7"
+        relevant: ["airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command", "airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit"]
+        no_match: false
+        reason: "Confidence: sure. The builder assigns _env in the pinned YARN branch at 236-240, and submit passes the merged environment to Popen at 340-352. At the base, the YARN branch emitted a Spark flag without staging the caller-supplied environment. The appended old-description fragment provides historical context.\n\nFrozen criterion text:\nIf running in YARN mode however, this is not set as it should be, and therefore `_env` is not passed to the Popen process.\r\n\r\n  was:\r\nAIRFLOW-2380 added support for setting environment variables at runtime for the SparkSubmitOperator."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5744:v1:ac8"
+        relevant: ["airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command", "airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit"]
+        no_match: false
+        reason: "Confidence: sure. B and S carry a caller-supplied YARN_CONF_DIR through to spark-submit at pinned lines 240 and 340-352. The case does not require Airflow to create the preceding cluster or discover the configuration path.\n\nFrozen criterion text:\nThis allows one to dynamically set the Hadoop configuration paths (such as YARN_CONF_DIR), in cases where the previous step was creating a Spark cluster."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5744:v1:ac9"
+        relevant: ["airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command"]
+        no_match: false
+        reason: "Confidence: sure. B performs the stated assignment at pinned lines 240 and 248. The superseded wording is preserved in the criterion.\n\nFrozen criterion text:\nNormal behaviour should ensure that the SparkSubmitHook class var `_env` is assigned the `_env_vars` variable from the SparkSubmitOperator, in the `_build_spark_submit_command` method."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5744:v1:ac10"
+        relevant: ["airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command", "airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit"]
+        no_match: false
+        reason: "Confidence: sure. The builder assigns _env in the pinned YARN branch at 236-240, and submit passes the merged environment to Popen at 340-352. At the base, the YARN branch emitted a Spark flag without staging the caller-supplied environment.\n\nFrozen criterion text:\nIf running in YARN mode however, this is not set as it should be, and therefore `_env` is not passed to the Popen process."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5744:v1:ac11"
+        relevant: []
+        no_match: false
+        reason: "INDETERMINATE: Confidence: unsure. The superseded row asserts a cluster-only YARN omission. Base lines 236-249 omit the local environment assignment in the YARN branch regardless of deploy mode. Pinned lines 236-246 likewise apply the fix for every YARN deploy mode, and connection resolution at 171-203 treats master and deploy mode separately. The cluster-only assertion is the sole substantive claim. Under skill v1.2 section 3.3 there is no reliable positive semantic match to that claim. This agrees with Saleha on indeterminacy and excludes the builder that Yusra selected with uncertainty.\n\nFrozen criterion text:\nThis currently only occurs when the deploy_mode is 'cluster' (yarn and cluster deploy modes are possible)."
+        indeterminate: true
+      - criterion_id: "AIRFLOW-5744:v1:ac12"
+        relevant: []
+        no_match: true
+        reason: "Confidence: sure. The procedure has a clear target. The whole analysis root was searched for spark-submit, spark_binary, printenv, standalone shell env, env-dump and Python environment-printing equivalents. The executable resolver at 171-218 and submit at 340-352 permit a user-supplied executable. BashOperator.execute at 93-123 logs context variables for a separate task. No candidate implements the Spark environment-printing reproducer. Skill v1.2 section 3.3 supports a determinate no-match when the search finds no qualifying implementation. This agrees with Yusra?s reviewed no-match. Saleha treated the procedure as indeterminate.\n\nFrozen criterion text:\nOne can replicate this by setting a bash script which subsequently prints the environment variables as the spark-submit executable instead of the real one."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5744:v1:ac13"
+        relevant: ["airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command", "airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit"]
+        no_match: false
+        reason: "Confidence: sure. B adds exactly self._env = self._env_vars at pinned line 240. S at 340-352 is necessary for the claimed propagation, since it applies the staged map to the launched process. Quoted ticket metadata does not add a separate requirement. Saleha selected the builder only. The runtime effect also requires submit.\n\nFrozen criterion text:\nI have confirmed that adding the line: {{self._env = self._env_vars }}after line 244 in spark_submit_hook.py correctly propagates these environment variables.\r\n\r\n\r\n> Environment variables not correctly set in Spark submit operator\r\n> ----------------------------------------------------------------\r\n>\r\n>                 Key: AIRFLOW-5744\r\n>                 URL: https://issues.apache.org/jira/browse/AIRFLOW-5744\r\n>             Project: Apache Airflow\r\n>          Issue Type: Bug\r\n>          Components: contrib, operators\r\n>    Affects Versions: 1.10.5\r\n>            Reporter: Joseph McCartin\r\n>            Priority: Trivial\r\n>\r\n> AIRFLOW-2380 added support for setting environment variables at runtime for the SparkSubmitOperator."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5744:v1:ac14"
+        relevant: ["airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command", "airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit"]
+        no_match: false
+        reason: "Confidence: sure. The builder stages caller-supplied values at pinned line 240, and submit overlays them onto the local spark-submit environment at 340-352. This carries HADOOP_CONF_DIR if supplied. No dedicated Hadoop path discovery or configuration parsing was found.\n\nFrozen criterion text:\nThe intention was to allow for dynamic configuration paths (such as HADOOP_CONF_DIR)."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5744:v1:ac15"
+        relevant: ["airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command", "airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit"]
+        no_match: false
+        reason: "Confidence: unsure. Standalone-client runtime behavior genuinely exists: the historical builder stages _env and submit passes it to Popen. At the base, spark_submit_hook.py:236-249 selects the YARN/Kubernetes branch by master and accepts any remaining deploy mode other than literal cluster at 245-246, including unset mode. The word \"only\" therefore overstates the historical restriction. Both methods remain relevant to the supported behavior. Saleha selected the builder only. The runtime effect also requires submit.\n\nFrozen criterion text:\nThe pull request, however, only made it so that these env vars would only be set at runtime if a standalone cluster and a client deploy mode was chosen."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5744:v1:ac16"
+        relevant: ["airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command", "airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit"]
+        no_match: false
+        reason: "Confidence: sure. The row contains three substantive statements. B builds the YARN and Kubernetes Spark flags at 236-246 and performs the assignment at 240. B and S together make the environment available to the local process at launch (240 and 340-352), which is the yarn-site.xml motivation. Airflow does not implement the configuration parser. Yusra selected the builder only. The local runtime statement requires submit as well.\n\nFrozen criterion text:\nFor kubernetes and yarn modes, the env vars would be sent to the driver via the spark arguments _spark.yarn.appMasterEnv_ (and equivalent for k8s).\r\n> If one wishes to dynamically set the yarn master address (via a _yarn-site.xml_ file), then one or more environment variables __ need to be present at runtime, and this is not currently done.\r\n> The SparkSubmitHook class var `_env` is assigned the `_env_vars` variable from the SparkSubmitOperator, in the `_build_spark_submit_command` method."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5744:v1:ac17"
+        relevant: ["airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook._build_spark_submit_command", "airflow/contrib/hooks/spark_submit_hook.py::SparkSubmitHook.submit"]
+        no_match: false
+        reason: "Confidence: sure. The builder assigns _env in the pinned YARN branch at 236-240, and submit passes the merged environment to Popen at 340-352. At the base, the YARN branch emitted a Spark flag without staging the caller-supplied environment.\n\nFrozen criterion text:\nIf running in YARN mode however, this is not set as it should be, and therefore `_env` is not passed to the Popen process."
+        indeterminate: false
+indeterminate: false
 indeterminate_reason: ""

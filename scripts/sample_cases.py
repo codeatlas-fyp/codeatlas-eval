@@ -27,7 +27,16 @@ Usage:
    group with a drawn PR. A candidate that does not freeze cleanly is skipped with --rare-skip repo#pr, and the
    reason recorded in eval/SAMPLING.md.
 
-Quotas, 3 per repo, the revert rule and the rare case are from the Dataset Plan (Final), 21 Nov 2026.
+5. Extension (--extend). Keeps every row of the cases file (the 9 pilot cases and the rare case), takes those PRs,
+   the dev cases (eval/dev_cases.csv) and every PR in a case group with any of them out of the pools, and fills
+   the rest of the 24-case quotas (QUOTAS_24, PER_REPO_24 per repo) with the same allocation, preference order
+   and seed. New IDs continue each repo's numbering in merge order (AF-04 ... AF-08). Rare cases are added up to
+   --rare (3 with --extend) from the same seeded RARE_ORDER, numbered per repo (AF-R01, AF-R02). Kept rows are
+   never changed or re-drawn; a shortfall is listed in the report with its reason, never filled by hand. The
+   report goes to eval/results/sampling_report_extend.md so the report of the first draw stays as it was.
+
+Quotas, 3 per repo, the revert rule and the rare case are from the Dataset Plan (Final), 21 Nov 2026; the extension
+to 24 and the two extra rare cases from the Silver Labelling Plan, 28 Nov 2026.
 """
 
 from __future__ import annotations
@@ -53,6 +62,18 @@ QUOTAS = {
 }
 PER_REPO = 3
 PLAN = "Dataset Plan (Final), 21 Nov 2026"
+# the 24 cases agreed on 20 Nov (eval/SAMPLING.md), reached by --extend (Silver Labelling Plan, 28 Nov 2026)
+QUOTAS_24 = {
+    "supported_approval": 7,
+    "ownership_gap": 6,
+    "no_approval": 7,
+    "requirement_changed": 2,
+    "no_key": 2,
+}
+PER_REPO_24 = 8
+PLAN_EXTEND = "Silver Labelling Plan (FYP-1), 28 Nov 2026: 24 cases, 8 per repo, quotas of 20 Nov"
+RARE_EXTEND = 3     # AR-R01 plus the next two of RARE_ORDER (Silver Labelling Plan, section 4)
+DEV_FILE = EVAL / "dev_cases.csv"
 # Sandbox and Rare-Case Plan, section 5: the 5 pool PRs that change a governance file, shuffled with seed 20261114
 RARE_ORDER = [("arrow", "12672"), ("airflow", "6949"), ("airflow", "6702"), ("airflow", "6681"), ("airflow", "6563")]
 SEED = 20261114
@@ -70,8 +91,13 @@ def _case_fields() -> list[str]:
 # ---------------------------------------------------------------- allocation
 
 
+def _room(per_repo: int | dict[str, int], repos: list[str]) -> dict[str, int]:
+    """Cases each repo may still take: one number for all repos, or one per repo (--extend)."""
+    return dict(per_repo) if isinstance(per_repo, dict) else {r: per_repo for r in repos}
+
+
 def max_total(avail: dict[str, dict[str, int]], repos: list[str], cats: list[str], quotas: dict[str, int],
-              per_repo: int) -> int:
+              per_repo: int | dict[str, int]) -> int:
     """Most cases any allocation can reach: max-flow source -> category (quota) -> repo (cell) -> sink (per_repo)."""
     nodes = ["s", *cats, *repos, "t"]
     cap: dict[tuple[str, str], int] = {}
@@ -79,8 +105,9 @@ def max_total(avail: dict[str, dict[str, int]], repos: list[str], cats: list[str
         cap[("s", c)] = quotas[c]
         for r in repos:
             cap[(c, r)] = avail[r][c]
+    room = _room(per_repo, repos)
     for r in repos:
-        cap[(r, "t")] = per_repo
+        cap[(r, "t")] = room[r]
     for (a, b) in list(cap):
         cap.setdefault((b, a), 0)
     flow = 0
@@ -113,7 +140,7 @@ def _splits(total: int, limits: list[int]) -> list[tuple[int, ...]]:
 
 
 def allocate(avail: dict[str, dict[str, int]], repos: list[str], quotas: dict[str, int] = QUOTAS,
-             per_repo: int = PER_REPO) -> dict[str, dict[str, int]]:
+             per_repo: int | dict[str, int] = PER_REPO) -> dict[str, dict[str, int]]:
     """Counts per repo and category: meets every quota and repo total when feasible, else the most cases.
 
     Backtracking over the categories (in QUOTAS order); each step tries every split of the category's count over
@@ -142,14 +169,15 @@ def allocate(avail: dict[str, dict[str, int]], repos: list[str], quotas: dict[st
                     return [split, *rest]
         return None
 
-    found = rec(0, {r: per_repo for r in repos}, 0)
+    found = rec(0, _room(per_repo, repos), 0)
     assert found is not None, "max-flow target must be reachable"
     return {r: {c: found[j][k] for j, c in enumerate(cats)} for k, r in enumerate(repos)}
 
 
 def shortfalls(avail: dict[str, dict[str, int]], alloc: dict[str, dict[str, int]], repos: list[str],
-               quotas: dict[str, int] = QUOTAS, per_repo: int = PER_REPO) -> list[dict[str, Any]]:
+               quotas: dict[str, int] = QUOTAS, per_repo: int | dict[str, int] = PER_REPO) -> list[dict[str, Any]]:
     """One row per category below its quota and per repo below PER_REPO, with the reason."""
+    room = _room(per_repo, repos)
     rows = []
     for c, q in quotas.items():
         got = sum(alloc[r][c] for r in repos)
@@ -160,15 +188,15 @@ def shortfalls(avail: dict[str, dict[str, int]], alloc: dict[str, dict[str, int]
             else:
                 full = [r for r in repos if have[r] > alloc[r][c]]
                 why = (f"{sum(have.values())} rows exist ({_fmt(have)}), but the repos that have more "
-                       f"({', '.join(full)}) are already at {per_repo} cases")
+                       f"({', '.join(full)}) are already full ({_fmt({r: room[r] for r in full})} cases)")
             rows.append({"what": c, "target": q, "got": got, "reason": why})
     for r in repos:
         got = sum(alloc[r].values())
-        if got < per_repo:
+        if got < room[r]:
             open_rows = {c: avail[r][c] - alloc[r][c] for c in quotas if avail[r][c] > alloc[r][c]}
             why = (f"no more rows in categories with quota left (unused rows only in full categories: "
                    f"{_fmt(open_rows) or 'none'})")
-            rows.append({"what": r, "target": per_repo, "got": got, "reason": why})
+            rows.append({"what": r, "target": room[r], "got": got, "reason": why})
     return rows
 
 
@@ -186,11 +214,15 @@ def preference(row: dict[str, str]) -> tuple[int, int, int, int]:
 
 
 def choose(pools: dict[str, list[dict[str, str]]], alloc: dict[str, dict[str, int]], repos: list[str],
-           seed: int = SEED, groups: dict[tuple[str, str], str] | None = None) -> dict[str, list[dict[str, str]]]:
-    """The PRs of each cell: preference order first, seeded random order among equals; one PR per case group."""
+           seed: int = SEED, groups: dict[tuple[str, str], str] | None = None,
+           used_groups: set[str] | None = None) -> dict[str, list[dict[str, str]]]:
+    """The PRs of each cell: preference order first, seeded random order among equals; one PR per case group.
+
+    used_groups: groups already taken by kept cases (--extend), so no new PR joins them.
+    """
     rng = random.Random(seed)
     groups = groups or {}
-    used: set[str] = set()
+    used: set[str] = set(used_groups or ())
     taken: dict[str, list[dict[str, str]]] = {r: [] for r in repos}
     for r in repos:
         for c in QUOTAS:
@@ -235,20 +267,24 @@ def case_rows(taken: dict[str, list[dict[str, str]]], repos: list[str], cfgs: di
 
 def rare_case(pools: dict[str, list[dict[str, str]]], taken: dict[str, list[dict[str, str]]],
               groups: dict[tuple[str, str], str] | None = None, skip: frozenset[tuple[str, str]] | set[tuple[str, str]] = frozenset(),
-              order: list[tuple[str, str]] = RARE_ORDER) -> tuple[tuple[str, dict[str, str]] | None, list[str]]:
+              order: list[tuple[str, str]] = RARE_ORDER,
+              already: dict[tuple[str, str], str] | None = None) -> tuple[tuple[str, dict[str, str]] | None, list[str]]:
     """The rare case: the first PR of `order` that is in the pool, not drawn and in no group with a drawn PR.
 
+    already: {(repo, pr): case_id} of rare cases chosen before (--extend); they are passed over, not chosen again.
     Returns ((repo, pool row) or None, one line per candidate passed over, with the reason).
     """
     groups = groups or {}
+    already = already or {}
     drawn = {(r, x["pr_number"]) for r, rows in taken.items() for x in rows}
     drawn_groups = {group_of(groups, r, pr) for r, pr in drawn} - {""}
     passed: list[str] = []
     for repo, pr in order:
         row = next((x for x in pools.get(repo, []) if x["pr_number"] == pr), None)
-        why = ("skipped by --rare-skip (did not freeze cleanly)" if (repo, pr) in skip
+        why = (f"already the rare case {already[(repo, pr)]}" if (repo, pr) in already
+               else "skipped by --rare-skip (did not freeze cleanly)" if (repo, pr) in skip
                else "not in the included pool rows" if row is None
-               else "in the 9-case draw" if (repo, pr) in drawn
+               else "in the pilot draw" if (repo, pr) in drawn
                else f"case group {group_of(groups, repo, pr)} has a drawn PR"
                if group_of(groups, repo, pr) in drawn_groups else "")
         if not why:
@@ -339,17 +375,184 @@ def report(seed: int, repos: list[str], pool_files: dict[str, Path], avail, allo
     return out
 
 
+# ---------------------------------------------------------------- extension to 24 (--extend)
+
+
+def extend(kept: list[dict[str, str]], included: dict[str, list[dict[str, str]]], dev: list[dict[str, str]],
+           groups: dict[tuple[str, str], str], cfgs: dict[str, Any], repos: list[str], seed: int = SEED,
+           skip: frozenset[tuple[str, str]] | set[tuple[str, str]] = frozenset(),
+           rare_total: int = RARE_EXTEND) -> dict[str, Any]:
+    """The rows to add to `kept` (the cases file as it is) so the pilot reaches QUOTAS_24 and PER_REPO_24.
+
+    Kept and dev PRs, and every PR in a case group with one of them, leave the pools; reverts too. Returns the new
+    rows and everything the report needs. Raises SystemExit when a kept row is outside the 24-case quotas.
+    """
+    pilot = [x for x in kept if x["set"] == "pilot"]
+    kept_rare = [x for x in kept if x["set"] == "rare"]
+    have = {r: {c: sum(x["repo"] == r and x["category_provisional"] == c for x in pilot) for c in QUOTAS_24}
+            for r in repos}
+    unknown = sorted({x["category_provisional"] for x in pilot} - set(QUOTAS_24))
+    if unknown or {x["repo"] for x in pilot} - set(repos):
+        raise SystemExit(f"kept cases outside the 24-case plan: categories {unknown}, repos "
+                         f"{sorted({x['repo'] for x in pilot} - set(repos))}")
+    quotas = {c: QUOTAS_24[c] - sum(have[r][c] for r in repos) for c in QUOTAS_24}
+    room = {r: PER_REPO_24 - sum(have[r].values()) for r in repos}
+    if min(quotas.values()) < 0 or min(room.values()) < 0:
+        raise SystemExit(f"the kept cases exceed the 24-case quotas (left: {quotas}, per repo: {room})")
+    if not sum(quotas.values()):
+        raise SystemExit("the pilot already has 24 cases: nothing to extend")
+    out_prs = {(x["repo"], x["pr_number"]): f"{x['case_id']} ({x['set']})" for x in [*kept, *dev]}
+    out_groups = {group_of(groups, r, pr) for r, pr in out_prs} - {""}
+    reverts = {r: [x["pr_number"] for x in rows if is_revert(x)] for r, rows in included.items()}
+    removed: list[str] = []
+    pools: dict[str, list[dict[str, str]]] = {}
+    for r in repos:
+        pools[r] = []
+        for x in included[r]:
+            key, gid = (r, x["pr_number"]), group_of(groups, r, x["pr_number"])
+            if is_revert(x):
+                continue
+            if key in out_prs:
+                removed.append(f"{r} #{x['pr_number']}: kept as {out_prs[key]}")
+            elif gid in out_groups:
+                removed.append(f"{r} #{x['pr_number']}: case group {gid} has a kept or dev case")
+            else:
+                pools[r].append(x)
+    avail = {r: {c: sum(x["provisional_category"] == c for x in pools[r]) for c in QUOTAS_24} for r in repos}
+    alloc = allocate(avail, repos, quotas, room)
+    short = shortfalls(avail, alloc, repos, quotas, room)
+    taken = choose(pools, alloc, repos, seed, groups, used_groups=out_groups)
+    rows: list[dict[str, str]] = []
+    for r in repos:
+        prefix = cfgs[r]["case_prefix"]
+        start = sum(x["repo"] == r for x in pilot)
+        for i, x in enumerate(sorted(taken[r], key=lambda x: x["merged_at"]), start=start + 1):
+            rows.append(case_row(x, r, f"{prefix}-{i:02d}", "pilot", cfgs[r]))
+    # rare cases: pass over the kept and newly drawn pilot PRs, their groups, and the rare cases already chosen
+    drawn = {r: [*taken[r], *({"pr_number": x["pr_number"]} for x in pilot if x["repo"] == r)] for r in repos}
+    already = {(x["repo"], x["pr_number"]): x["case_id"] for x in kept_rare}
+    rare_pools = {r: [x for x in included[r] if not is_revert(x)] for r in included}
+    rare_rows: list[dict[str, str]] = []
+    passed: list[str] = []
+    seen = set(already)
+    while len(kept_rare) + len(rare_rows) < rare_total:
+        pick, why = rare_case(rare_pools, drawn, groups, skip, [o for o in RARE_ORDER if o not in seen],
+                              already={})
+        passed += [w for w in why if w not in passed]
+        if pick is None:
+            break
+        repo, x = pick
+        seen.add((repo, x["pr_number"]))
+        n = 1 + sum(y["repo"] == repo for y in [*kept_rare, *rare_rows])
+        rare_rows.append(case_row(x, repo, f"{cfgs[repo]['case_prefix']}-R{n:02d}", "rare", cfgs[repo]))
+    passed = [f"{r} #{pr}: already the rare case {cid}" for (r, pr), cid in already.items()] + passed
+    return {"quotas": quotas, "room": room, "have": have, "avail": avail, "alloc": alloc, "short": short,
+            "taken": taken, "rows": rows, "rare_rows": rare_rows, "rare_passed": passed, "reverts": reverts,
+            "removed": removed, "out_groups": sorted(out_groups)}
+
+
+def extend_report(seed: int, repos: list[str], pool_files: dict[str, Path], kept: list[dict[str, str]],
+                  dev: list[dict[str, str]], groups: dict[tuple[str, str], str], ext: dict[str, Any],
+                  rare_total: int) -> list[str]:
+    cats = list(QUOTAS_24)
+    pilot = [x for x in kept if x["set"] == "pilot"]
+    new = ext["rows"]
+    out = ["# Sampling report: extension to 24 cases", "", f"Seed {seed}; repos {', '.join(repos)}; {PLAN_EXTEND}.",
+           "", "Pool files:", ""]
+    out += [f"- `{p.relative_to(EVAL.parent).as_posix() if p.is_relative_to(EVAL.parent) else p}` sha256 `{sha256(p)}`"
+            for p in pool_files.values()]
+    out += ["", f"## Quotas: {sum(QUOTAS_24.values())} cases, {PER_REPO_24} per repo", "",
+            "| Category | Quota | Kept | To draw |", "|---|---|---|---|"]
+    out += [f"| {c} | {QUOTAS_24[c]} | {sum(ext['have'][r][c] for r in repos)} | {ext['quotas'][c]} |" for c in cats]
+    out += ["", "## Kept cases (never re-drawn or changed)", "", "| Case | Set | Repo | PR | Category |",
+            "|---|---|---|---|---|"]
+    out += [f"| {x['case_id']} | {x['set']} | {x['repo']} | #{x['pr_number']} | {x['category_provisional']} |"
+            for x in kept]
+    out += ["", f"Dev cases kept out of the draw ({DEV_FILE.name}): "
+            + (", ".join(f"{x['case_id']} = {x['repo']} #{x['pr_number']}" for x in dev) or "none") + "."]
+    out += ["", "## Taken out of the pools", "", f"Case groups of kept or dev cases: "
+            f"{', '.join(ext['out_groups']) or 'none'} (groups in {GROUPS_FILE.name}: {len(set(groups.values()))})."]
+    out += [""] + [f"- {line}" for line in ext["removed"]]
+    out += ["", "Reverts excluded:", "", "| Repo | Reverts | PRs |", "|---|---|---|"]
+    out += [f"| {r} | {len(ext['reverts'].get(r, []))} | "
+            f"{', '.join('#' + n for n in ext['reverts'].get(r, [])) or '-'} |" for r in repos]
+    out += ["", "## Pool rows left per cell", "", "| Repo | " + " | ".join(cats) + " |", "|---" * (len(cats) + 1) + "|"]
+    out += [f"| {r} | " + " | ".join(str(ext["avail"][r][c]) for c in cats) + " |" for r in repos]
+    out += ["", "## Allocation of the new cases", "", "| Repo | " + " | ".join(cats) + " | New | Room |",
+            "|---" * (len(cats) + 3) + "|"]
+    out += [f"| {r} | " + " | ".join(str(ext["alloc"][r][c]) for c in cats)
+            + f" | {sum(ext['alloc'][r].values())} | {ext['room'][r]} |" for r in repos]
+    total = len(pilot) + len(new)
+    out += ["", f"New cases: {len(new)} of {sum(ext['quotas'].values())}; pilot total {total} of "
+            f"{sum(QUOTAS_24.values())}.", "", "## Shortfalls", ""]
+    if ext["short"]:
+        out += ["| Category or repo | Target | Got | Reason |", "|---|---|---|---|"]
+        out += [f"| {s['what']} | {s['target']} | {s['got']} | {s['reason']} |" for s in ext["short"]]
+    else:
+        out += ["None: every quota and every repo total is met."]
+    out += ["", "## New cases", "", "| Case | Repo | PR | Category | Jira keys | Link | Quality |",
+            "|---|---|---|---|---|---|---|"]
+    picked = {(r, x["pr_number"]): x for r in repos for x in ext["taken"][r]}
+    for row in new:
+        x = picked[(row["repo"], row["pr_number"])]
+        out.append(f"| {row['case_id']} | {row['repo']} | #{row['pr_number']} | {row['category_provisional']} | "
+                   f"{row['jira_keys'] or '-'} | {x.get('link_status') or '-'} | {x.get('requirement_quality') or '-'} |")
+    shared = shared_keys([dict(x, repo=x["repo"], jira_keys=x["jira_keys"]) for x in [*pilot, *new]])
+    out += ["", "## Pilot cases that share a Jira key", "",
+            "Decide whether each pair is one case group before freezing (sharing a key alone does not make them one):",
+            ""]
+    out += (["| Jira key | PRs |", "|---|---|"] + [f"| {k} | {', '.join(v)} |" for k, v in shared]) if shared \
+        else ["None."]
+    out += ["", f"## Rare cases (up to {rare_total}; reported separately, never pooled with the 24)", "",
+            "Seeded order fixed before the draw: " + ", ".join(f"{r} #{n}" for r, n in RARE_ORDER) + "."]
+    out += [""] + [f"- passed over: {p}" for p in ext["rare_passed"]]
+    out += [""] + ([f"- added: {x['case_id']} = {x['repo']} #{x['pr_number']} ({x['category_provisional']})"
+                    for x in ext["rare_rows"]] or ["- added: none"])
+    return out
+
+
+def extend_main(a: argparse.Namespace) -> int:
+    kept = [r for r in read_csv(a.cases) if r.get("case_id")]
+    if not [x for x in kept if x["set"] == "pilot"]:
+        raise SystemExit(f"{a.cases} has no pilot cases to extend; run the first draw without --extend")
+    cfgs = load_repos()
+    pool_files = {r: a.pool_dir / f"{r}_pool.csv" for r in a.repos}
+    included = {r: [x for x in read_csv(p) if x["included"] == "yes"] for r, p in pool_files.items()}
+    dev = [r for r in read_csv(a.dev_cases) if r.get("case_id")] if a.dev_cases.exists() else []
+    groups = load_groups()
+    skip = {tuple(s.split("#", 1)) for s in a.rare_skip}
+    rare_total = RARE_EXTEND if a.rare is None else a.rare
+    ext = extend(kept, included, dev, groups, cfgs, a.repos, a.seed, skip, rare_total)
+    write_csv(a.cases, [*kept, *ext["rows"], *ext["rare_rows"]], _case_fields())
+    lines = extend_report(a.seed, a.repos, pool_files, kept, dev, groups, ext, rare_total)
+    report_path = a.report or EVAL / "results" / "sampling_report_extend.md"
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repos", nargs="+", default=DEFAULT_REPOS)
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--pool-dir", type=Path, default=EVAL / "pool")
     ap.add_argument("--cases", type=Path, default=EVAL / "cases.csv")
-    ap.add_argument("--report", type=Path, default=EVAL / "results" / "sampling_report.md")
+    ap.add_argument("--report", type=Path, default=None,
+                    help="default eval/results/sampling_report.md (sampling_report_extend.md with --extend)")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--rare-skip", action="append", default=[], metavar="REPO#PR",
                     help="a rare-case candidate that did not freeze cleanly (repeatable), e.g. arrow#12672")
+    ap.add_argument("--extend", action="store_true",
+                    help="keep the cases file and draw the rest of the 24 (Silver Labelling Plan, 28 Nov 2026)")
+    ap.add_argument("--dev-cases", type=Path, default=DEV_FILE, help="dev cases kept out of the draw (--extend)")
+    ap.add_argument("--rare", type=int, default=None, help=f"rare cases in all with --extend (default {RARE_EXTEND})")
     a = ap.parse_args(argv)
+    if a.extend:
+        return extend_main(a)
+    if a.rare is not None:
+        ap.error("--rare only works with --extend")
+    a.report = a.report or EVAL / "results" / "sampling_report.md"
 
     if [r for r in read_csv(a.cases) if r.get("case_id")] and not a.force:
         raise SystemExit(f"{a.cases} already has cases; use --force only before any evidence is frozen")

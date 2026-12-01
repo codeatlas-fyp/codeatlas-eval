@@ -1,0 +1,84 @@
+case_id: AR-06
+adjudicator: Areej
+adjudicated_on: '2026-12-01'
+minutes_spent: 20
+initial_agreement:
+  jira_links:
+    ARROW-16294: true
+  rules:
+    C1: true
+    C2: true
+    C3: true
+    C4: true
+    C5: true
+    C6: true
+    C7: true
+    C8: true
+    C9: true
+  overall: true
+final:
+  jira_links:
+  - key: ARROW-16294
+    relevance: relevant
+    reason: 'ARROW-16294 is verified and relevant: the frozen issue/title concerns Parquet readahead, and commit 731841e0c30d55ce77bfb9c83d8af080060248d9 implements the requested row-count-based readahead.'
+  rules:
+    C1:
+      result: SATISFIED
+      reason: Reconstructed ARROW-16294 history has no summary/description edit by cutoff. The earliest committer timestamp is 2022-04-27T02:45:36Z.
+    C2:
+      result: SATISFIED
+      reason: The changed paths are C++ sources, python/pyarrow/_dataset.pyx, and a test file; none matches the frozen governance_paths.
+    C3:
+      result: ''
+      reason: ''
+    C4:
+      result: ''
+      reason: ''
+    C5:
+      result: NOT_APPLICABLE
+      reason: sources/CODEOWNERS_at_base.txt records NO CODEOWNERS FILE AT BASE.
+    C6:
+      result: SATISFIED
+      reason: Reconstructed ARROW-16294 history has no summary/description edit after the latest committer timestamp 2022-04-27T19:02:09Z and before cutoff 2022-04-27T21:03:24Z.
+    C7:
+      result: NOT_APPLICABLE
+      reason: The frozen issue does not require evidence of test execution.
+    C8:
+      result: ''
+      reason: ''
+    C9:
+      result: NOT_APPLICABLE
+      reason: No non-test Python .py function or method changed. The readahead implementation is C++; _dataset.pyx is Cython; the only changed Python test is excluded.
+  overall_verdict:
+    verdict: PASS
+    reason: 'PASS: C1, C2, and C6 are SATISFIED; C5, C7, and C9 are NOT_APPLICABLE; C3, C4, and C8 remain empty.'
+  semantic:
+    criteria:
+    - criterion_id: ARROW-16294:v1:ac1
+      relevant: []
+      no_match: true
+      reason: "Confidence: sure.\n\nAdjudicated resolution: No eligible Python entity implements the requested Parquet readahead performance change. The native algorithm is implemented in C++ and the Cython bridge is outside the eligible .py entity universe.\n\nInitial reviewed-label comparison: S {\"relevant\": [], \"related\": [], \"no_match\": true, \"confidence\": \"sure\", \"indeterminate\": false}; Y {\"relevant\": [], \"related\": [], \"no_match\": true, \"confidence\": \"sure\", \"indeterminate\": false}. \n\nRelated only: the Python Parquet reader APIs discussed in the evidence review; they expose native functionality but do not implement the readahead mechanism.\n\nFrozen criterion text (exact):\n[C++] Improve performance of parquet readahead\r\n\r\nThe 7.0.0 readahead for parquet would read up to 256 row groups at once which meant that, if the consumer were too slow, we would almost certainly run out of memory."
+      indeterminate: false
+    - criterion_id: ARROW-16294:v1:ac2
+      relevant: []
+      no_match: true
+      reason: "Confidence: unsure.\n\nAdjudicated resolution: Determinate no-match: considered with the complete issue, this is a historical description of ARROW-15410's prior behavior, not an independent Python implementation request. The pinned change replaces that behavior in the C++ reader. The Python reader APIs only expose native behavior and are related, not relevant. S marked this criterion indeterminate/unsure; Y marked a determinate no-match/sure. Adopt the determinate no-match outcome and the approved unsure confidence because this individual sentence describes historical behavior.\n\nInitial reviewed-label comparison: S {\"relevant\": [], \"related\": [], \"no_match\": false, \"confidence\": \"unsure\", \"indeterminate\": true}; Y {\"relevant\": [], \"related\": [], \"no_match\": true, \"confidence\": \"sure\", \"indeterminate\": false}. \n\nRelated only: the Python Parquet reader APIs discussed in the evidence review; they expose native functionality but do not implement the\
+        \ readahead mechanism.\n\nFrozen criterion text (exact):\nARROW-15410 improved readahead as a whole and, in the process, changed parquet so it's always  reading 1 row group in advance."
+      indeterminate: false
+    - criterion_id: ARROW-16294:v1:ac3
+      relevant: []
+      no_match: true
+      reason: "Confidence: unsure.\n\nAdjudicated resolution: Determinate no-match: in the complete issue, the S3 sentence states motivation, while the actual behavior change is implemented in C++. The Python Parquet reader APIs do not implement readahead. S marked this criterion indeterminate/unsure; Y marked a determinate no-match/sure. Adopt the determinate no-match outcome and the approved unsure confidence because this individual sentence is motivation rather than an operational specification.\n\nInitial reviewed-label comparison: S {\"relevant\": [], \"related\": [], \"no_match\": false, \"confidence\": \"unsure\", \"indeterminate\": true}; Y {\"relevant\": [], \"related\": [], \"no_match\": true, \"confidence\": \"sure\", \"indeterminate\": false}. \n\nRelated only: the Python Parquet reader APIs discussed in the evidence review; they expose native functionality but do not implement the readahead mechanism.\n\nFrozen criterion text (exact):\nThis is not always ideal in S3 scenarios."
+      indeterminate: false
+    - criterion_id: ARROW-16294:v1:ac4
+      relevant: []
+      no_match: true
+      reason: "Confidence: sure.\n\nAdjudicated resolution: The many-row-group prefetch operation is implemented by the native C++ readahead code. Python wrapper APIs do not implement this operation; Cython implementation details are not eligible references.\n\nInitial reviewed-label comparison: S {\"relevant\": [], \"related\": [], \"no_match\": true, \"confidence\": \"sure\", \"indeterminate\": false}; Y {\"relevant\": [], \"related\": [], \"no_match\": true, \"confidence\": \"sure\", \"indeterminate\": false}. \n\nRelated only: the Python Parquet reader APIs discussed in the evidence review; they expose native functionality but do not implement the readahead mechanism.\n\nFrozen criterion text (exact):\nWe may want to read many row groups in advance if the row groups are small."
+      indeterminate: false
+    - criterion_id: ARROW-16294:v1:ac5
+      relevant: []
+      no_match: true
+      reason: "Confidence: sure.\n\nAdjudicated resolution: The row threshold batch_size * batch_readahead is implemented in the pinned C++ reader/dataset code. No eligible Python .py function carries it out.\n\nInitial reviewed-label comparison: S {\"relevant\": [], \"related\": [], \"no_match\": true, \"confidence\": \"sure\", \"indeterminate\": false}; Y {\"relevant\": [], \"related\": [], \"no_match\": true, \"confidence\": \"sure\", \"indeterminate\": false}. \n\nRelated only: the Python Parquet reader APIs discussed in the evidence review; they expose native functionality but do not implement the readahead mechanism.\n\nFrozen criterion text (exact):\nTo fix this we should continue reading in parallel until there are at least batch_size * batch_readahead rows being fetched."
+      indeterminate: false
+indeterminate: false
+indeterminate_reason: ''

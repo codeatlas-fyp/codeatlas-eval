@@ -1,35 +1,251 @@
-# Adjudication (build plan C8 rule 5). Initial labels are never edited.
-case_id: ""
-adjudicator: ""
-adjudicated_on: ""
-minutes_spent: 0
-initial_agreement:                 # filled before resolving: true/false per rule and overall
-  jira_links: {}                   # key: true/false, did the two labels give the same relevance
-  rules: {C1: null, C2: null, C3: null, C4: null, C5: null, C6: null, C7: null, C8: null, C9: null}
-  overall: null
+case_id: AR-02
+adjudicator: Areej
+adjudicated_on: '2026-12-01'
+minutes_spent: 25
+initial_agreement:
+  jira_links:
+    ARROW-11259: true
+    ARROW-13798: true
+    ARROW-14596: true
+  rules:
+    C1: true
+    C2: true
+    C3: true
+    C4: true
+    C5: true
+    C6: true
+    C7: true
+    C8: true
+    C9: true
+  overall: true
 final:
-  jira_links:                      # one entry per key, resolved before rules and criteria; scored keys are
-                                   # status verified AND relevance relevant (eval/scoring_rules.md)
-    - key: ""
-      relevance: ""        # relevant | not_relevant | unclear
-      reason: ""           # one line citing the source
-  rules:                           # same values as the label files
-    C1: {result: "", reason: ""}
-    C2: {result: "", reason: ""}
-    C3: {result: "", reason: ""}
-    C4: {result: "", reason: ""}
-    C5: {result: "", reason: ""}
-    C6: {result: "", reason: ""}
-    C7: {result: "", reason: ""}
-    C8: {result: "", reason: ""}
-    C9: {result: "", reason: ""}
-  overall_verdict: {verdict: "", reason: ""}
+  jira_links:
+  - key: ARROW-11259
+    relevance: relevant
+    reason: Verified Jira issue; frozen title '[Python] Allow to create field reference to nested field' matches the changed
+      nested-field API in python/pyarrow/compute.py::field.
+  - key: ARROW-13798
+    relevance: not_relevant
+    reason: Verified Jira issue; frozen title '[Python] Selective projection of struct fields errors with use_legacy_dataset
+      = False' describes a separate nested-column projection follow-up, not this PR's compute.field work.
+  - key: ARROW-14596
+    relevance: not_relevant
+    reason: Verified Jira issue; frozen title '[Python] parquet.read_table nested fields in columns does not work for use_legacy_dataset=False'
+      describes a separate nested-column projection follow-up, not this PR's compute.field work.
+  rules:
+    C1:
+      result: SATISFIED
+      reason: Scored key(s) ARROW-11259 have reconstructed summary/description histories with no edit after the first committer
+        timestamp 2022-04-13T11:21:46Z and by cutoff 2022-04-18T10:46:22Z; the frozen commit records give first 2022-04-13T11:21:46Z
+        and last 2022-04-18T09:24:23Z.
+    C2:
+      result: SATISFIED
+      reason: Frozen files.json paths (including previous_filename on renames) are cpp/src/arrow/compute/exec/expression.cc;
+        cpp/src/arrow/compute/exec/expression_test.cc; cpp/src/arrow/type.h; python/pyarrow/_compute.pyx; python/pyarrow/compute.py;
+        python/pyarrow/includes/libarrow.pxd; python/pyarrow/tests/test_compute.py; python/pyarrow/tests/test_dataset.py.
+        None matches the exact or /** governance_paths in sources/effective_policy.yaml.
+    C3:
+      result: ''
+      reason: ''
+    C4:
+      result: ''
+      reason: ''
+    C5:
+      result: NOT_APPLICABLE
+      reason: sources/CODEOWNERS_at_base.txt records NO CODEOWNERS FILE AT BASE.
+    C6:
+      result: SATISFIED
+      reason: Scored key(s) ARROW-11259 have reconstructed summary/description histories with no edit after the last committer
+        timestamp 2022-04-18T09:24:23Z and by cutoff 2022-04-18T10:46:22Z; the frozen commit records give first 2022-04-13T11:21:46Z
+        and last 2022-04-18T09:24:23Z.
+    C7:
+      result: NOT_APPLICABLE
+      reason: The scored issue asks for nested-field Python API behavior and examples; it does not request test evidence.
+    C8:
+      result: ''
+      reason: ''
+    C9:
+      result: VIOLATED
+      reason: 'VIOLATED: the sole surviving changed eligible production entity is python/pyarrow/compute.py::field. Actual
+        touching PR commits are 92c5b8ac705841575cefea1a03e2cecfdf515938, b460a79af39913ad9aefb80bf2885f8a7e956a7b, 318d3be1447b8c9a91938dd518801de3790b4d88.
+        Each full frozen commit message lacks ARROW-11259. The entity implements ARROW-11259 ac1/ac3, but the C9 Jira-key
+        attribution condition fails.'
+  overall_verdict:
+    verdict: REVIEW
+    reason: 'REVIEW: C9 VIOLATED.'
   semantic:
-    criteria:                      # one entry per criterion_id, same fields as the label files
-      - criterion_id: ""
-        relevant: []               # final label_ref list
-        no_match: false
-        reason: ""                 # why, when the two labels differed
-        indeterminate: false       # true when guide Section 4 cannot settle it (excluded, counted)
-indeterminate: false               # true when the written guide cannot settle it; stays that way
-indeterminate_reason: ""
+    criteria:
+    - criterion_id: ARROW-11259:v1:ac1
+      relevant:
+      - python/pyarrow/compute.py::field
+      no_match: false
+      reason: "Confidence: sure. The changed Python compute.field function implements nested field references: it accepts\
+        \ a tuple or multiple names and calls Expression._nested_field. The Cython bridge and C++ FieldRef construct the lower-level\
+        \ expression but are outside the eligible Python packet; dataset.field is an alias of this same function, not another\
+        \ entity. The frozen whole-root search covered nested-field/FieldRef terms in python/ and found the Python entry point\
+        \ plus those ineligible implementation layers.\n\nInitial reviewed labels:\nS: relevant=[\"python/pyarrow/compute.py::field\"\
+        ]; no_match=False; confidence=sure; indeterminate=False; related=[]\nY: relevant=[\"python/pyarrow/compute.py::field\"\
+        ]; no_match=False; confidence=sure; indeterminate=False; related=[]\n\nFrozen criterion text:\n[Python] Allow to create\
+        \ field reference to nested field\r\n\r\nCurrently in the Python layer we have {{ds.field(name)}} for referencing\
+        \ a field eg when creating a filter expression."
+      indeterminate: false
+    - criterion_id: ARROW-11259:v1:ac2
+      relevant: []
+      no_match: true
+      reason: 'Confidence: sure. Related, not scored: python/pyarrow/compute.py::field exposes a capability implemented by
+        the C++ FieldRef and its Cython bridge; this criterion describes that existing C++ capability and does not request
+        its Python implementation. Accept S''s narrow reading over Y''s broader wrapper mapping. The frozen whole-root search
+        found no eligible Python implementation of the described C++ capability; the C++ and Cython definitions are outside
+        entities.csv.
+
+
+        Initial reviewed labels:
+
+        S: relevant=[]; no_match=True; confidence=sure; indeterminate=False; related=[]
+
+        Y: relevant=["python/pyarrow/compute.py::field"]; no_match=False; confidence=unsure; indeterminate=False; related=[]
+
+
+        Frozen criterion text:
+
+        On the C++ side, the {{FieldRef}} has the ability to reference nested fields (eg a child of a struct), for example
+        constructed with {{FieldRef::FromDotPath}}.'
+      indeterminate: false
+    - criterion_id: ARROW-11259:v1:ac3
+      relevant:
+      - python/pyarrow/compute.py::field
+      no_match: false
+      reason: 'Confidence: sure. The Python API suggestion is implemented by compute.field supporting pc.field((''a'', ''b''))
+        and pc.field(''a'', ''b'') through Expression._nested_field. The Cython/C++ bridge is necessary lower-level code but
+        is not a separate eligible Python entity; dataset.field re-exports this same function.
+
+
+        Initial reviewed labels:
+
+        S: relevant=["python/pyarrow/compute.py::field"]; no_match=False; confidence=sure; indeterminate=False; related=[]
+
+        Y: relevant=["python/pyarrow/compute.py::field"]; no_match=False; confidence=sure; indeterminate=False; related=[]
+
+
+        Frozen criterion text:
+
+        We should think about how to enable users to reference nested fields like this in the Python API.'
+      indeterminate: false
+    - criterion_id: ARROW-13798:v1:ac1
+      relevant: []
+      no_match: true
+      reason: "Confidence: sure. No eligible Python entity implements nested dotted-column projection in the new dataset API.\
+        \ _ParquetDatasetV2.read and read_table only forward columns to Dataset.to_table; the nested projection work is in\
+        \ Cython/C++. compute.field constructs filter expressions, not Parquet columns. Related, not scored: python/pyarrow/parquet.py::_ParquetDatasetV2.read,\
+        \ python/pyarrow/parquet.py::read_table, python/pyarrow/compute.py::field. Whole-root search at the pinned head checked\
+        \ use_legacy_dataset, columns, nested/struct, and dotted-path handling throughout python/. The criterion is still\
+        \ evaluated although ARROW-13798 is a verified but not-relevant Jira link.\n\nInitial reviewed labels:\nS: relevant=[];\
+        \ no_match=True; confidence=unsure; indeterminate=False; related=[\"python/pyarrow/parquet.py::_ParquetDatasetV2.read\"\
+        , \"python/pyarrow/parquet.py::read_table\", \"python/pyarrow/compute.py::field\"]\nY: relevant=[]; no_match=True;\
+        \ confidence=sure; indeterminate=False; related=[\"python/pyarrow/parquet.py::_ParquetDatasetV2.read\"]\n\nFrozen\
+        \ criterion text:\n[Python] Selective projection of struct fields errors with use_legacy_dataset = False\r\n\r\nSelectively\
+        \ projecting fields from within a struct when reading from parquet files triggers an {{ArrowInvalid}} error when using\
+        \ the new dataset api ({{use_legacy_dataset=False}})."
+      indeterminate: false
+    - criterion_id: ARROW-13798:v1:ac2
+      relevant:
+      - python/pyarrow/parquet.py::ParquetFile._build_nested_paths
+      - python/pyarrow/parquet.py::ParquetFile._get_column_indices
+      no_match: false
+      reason: 'Confidence: unsure. The existing legacy implementation directly carries out the described dotted nested-field
+        behavior: _build_nested_paths maps dotted prefixes to leaf-column indices, and _get_column_indices selects those indices
+        recursively. Related, not scored: python/pyarrow/parquet.py::ParquetFile.read and python/pyarrow/parquet.py::ParquetDatasetPiece.read
+        are callers/delegation paths rather than separate nested-path algorithms. S and Y agree on the exact two relevant
+        references and unsure confidence; the sentence describes existing legacy behavior rather than a new imperative.
+
+
+        Initial reviewed labels:
+
+        S: relevant=["python/pyarrow/parquet.py::ParquetFile._build_nested_paths", "python/pyarrow/parquet.py::ParquetFile._get_column_indices"];
+        no_match=False; confidence=unsure; indeterminate=False; related=["python/pyarrow/parquet.py::ParquetFile.read", "python/pyarrow/parquet.py::ParquetDatasetPiece.read"]
+
+        Y: relevant=["python/pyarrow/parquet.py::ParquetFile._build_nested_paths", "python/pyarrow/parquet.py::ParquetFile._get_column_indices"];
+        no_match=False; confidence=unsure; indeterminate=False; related=["python/pyarrow/parquet.py::ParquetFile.read"]
+
+
+        Frozen criterion text:
+
+        Passing {{use_legacy_dataset=True}} yields the expected behavior: loading only the columns enumerated in the {{columns}} argument,
+        recursing into structs if there is a {{.}} delimeter in the field name.'
+      indeterminate: false
+    - criterion_id: ARROW-13798:v1:ac3
+      relevant: []
+      no_match: true
+      reason: "Confidence: unsure. The title and preceding criterion identify the failed new-API projection as the target;\
+        \ the reproduction contrasts that failure with successful legacy output. The two legacy helpers implement only the\
+        \ successful control path, while _ParquetDatasetV2.read forwards columns and does not map dotted paths. Related, not\
+        \ scored: python/pyarrow/parquet.py::_ParquetDatasetV2.read, python/pyarrow/parquet.py::read_table, and the two legacy\
+        \ helpers as control-path evidence. Reject S's indeterminate reading and Y's legacy-helper mapping; whole-root search\
+        \ found no eligible Python implementation for the failing new path. Confidence remains unsure because this criterion\
+        \ is a reproduction embedded in the issue.\n\nInitial reviewed labels:\nS: relevant=[]; no_match=False; confidence=unsure;\
+        \ indeterminate=True; related=[\"python/pyarrow/parquet.py::_ParquetDatasetV2.read\", \"python/pyarrow/parquet.py::read_table\"\
+        ]\nY: relevant=[\"python/pyarrow/parquet.py::ParquetFile._build_nested_paths\", \"python/pyarrow/parquet.py::ParquetFile._get_column_indices\"\
+        ]; no_match=False; confidence=unsure; indeterminate=False; related=[\"python/pyarrow/parquet.py::_ParquetDatasetV2.read\"\
+        ]\n\nFrozen criterion text:\nUsing the following test table:\r\n\r\n{code:python}\r\n\r\ndf = pd.DataFrame({\r\n\r\
+        \n    'user_id': ['abc123', 'qrs456'],\r\n\r\n    'interaction': [{'type': 'click', 'element': 'button'}, {'type':'scroll',\
+        \ 'element': 'window'}]\r\n\r\n})\r\n\r\n\r\n\r\ntable = pa.Table.from_pandas(df)\r\n\r\n\r\n\r\npq.write_table(table,\
+        \ 'example.parquet')\r\n\r\n{code}\r\n\r\nUsing the current default datasets API:\r\n\r\n{code:python}\r\n\r\ntable_latest\
+        \ = pq.read_table('example.parquet', columns = ['user_id', 'interaction.type'])\r\n\r\n{code}\r\n\r\nyields:\r\n\r\
+        \n{noformat}\r\n\r\n---------------------------------------------------------------------------\r\n\r\nArrowInvalid\
+        \                              Traceback (most recent call last)\r\n\r\n<ipython-input-25-982ca2d96075> in <module>\r\
+        \n\r\n----> 1 table_latest = pq.read_table('/'.join([out_path, 'example.parquet']), columns = ['user_id', 'interaction.type'],\
+        \ filesystem = fs)\r\n\r\n      2 table_latest\r\n\r\n\r\n\r\n/usr/local/share/sciencebox/venv/lib/python3.6/site-packages/pyarrow/parquet.py\
+        \ in read_table(source, columns, use_threads, metadata, use_pandas_metadata, memory_map, read_dictionary, filesystem,\
+        \ filters, buffer_size, partitioning, use_legacy_dataset, ignore_prefixes, pre_buffer, coerce_int96_timestamp_unit)\r\
+        \n\r\n   1894 \r\n\r\n   1895         return dataset.read(columns=columns, use_threads=use_threads,\r\n\r\n-> 1896\
+        \                             use_pandas_metadata=use_pandas_metadata)\r\n\r\n   1897 \r\n\r\n   1898     if ignore_prefixes\
+        \ is not None:\r\n\r\n\r\n\r\n/usr/local/share/sciencebox/venv/lib/python3.6/site-packages/pyarrow/parquet.py in read(self,\
+        \ columns, use_threads, use_pandas_metadata)\r\n\r\n   1744         table = self._dataset.to_table(\r\n\r\n   1745\
+        \             columns=columns, filter=self._filter_expression,\r\n\r\n-> 1746             use_threads=use_threads\r\
+        \n\r\n   1747         )\r\n\r\n   1748 \r\n\r\n\r\n\r\n/usr/local/share/sciencebox/venv/lib/python3.6/site-packages/pyarrow/_dataset.pyx\
+        \ in pyarrow._dataset.Dataset.to_table()\r\n\r\n\r\n\r\n/usr/local/share/sciencebox/venv/lib/python3.6/site-packages/pyarrow/_dataset.pyx\
+        \ in pyarrow._dataset.Dataset.scanner()\r\n\r\n\r\n\r\n/usr/local/share/sciencebox/venv/lib/python3.6/site-packages/pyarrow/_dataset.pyx\
+        \ in pyarrow._dataset.Scanner.from_dataset()\r\n\r\n\r\n\r\n/usr/local/share/sciencebox/venv/lib/python3.6/site-packages/pyarrow/_dataset.pyx\
+        \ in pyarrow._dataset._populate_builder()\r\n\r\n\r\n\r\n/usr/local/share/sciencebox/venv/lib/python3.6/site-packages/pyarrow/error.pxi\
+        \ in pyarrow.lib.check_status()\r\n\r\n\r\n\r\nArrowInvalid: No match for FieldRef.Name(interaction.type) in user_id:\
+        \ string\r\n\r\ninteraction: struct<element: string, type: string>{noformat}\r\n\r\nWhereas: \r\n\r\n{code:python}\r\
+        \n\r\ntable_legacy = pq.read_table('example.parquet', columns = ['user_id', 'interaction.type'], use_legacy_dataset\
+        \ = True)\r\n\r\n{code}\r\n\r\nYields:\r\n\r\n{noformat}\r\n\r\npyarrow.Table\r\n\r\nuser_id: string\r\n\r\ninteraction:\
+        \ struct<type: string>\r\n\r\n  child 0, type: string{noformat}."
+      indeterminate: false
+    - criterion_id: ARROW-14596:v1:ac1
+      relevant: []
+      no_match: true
+      reason: "Confidence: sure. The title identifies the new-API nested projection failure, but no eligible Python function\
+        \ implements dotted-column selection on that path: read_table and _ParquetDatasetV2.read forward columns to Dataset.to_table,\
+        \ where projection is handled below the Python entity universe. compute.field handles expression references, not columns.\
+        \ Related, not scored: python/pyarrow/parquet.py::_ParquetDatasetV2.read, python/pyarrow/parquet.py::read_table, python/pyarrow/compute.py::field.\
+        \ The whole-root search found no additional eligible implementation. Retain the report's sure confidence; the original\
+        \ S label was unsure while Y was sure.\n\nInitial reviewed labels:\nS: relevant=[]; no_match=True; confidence=unsure;\
+        \ indeterminate=False; related=[\"python/pyarrow/parquet.py::_ParquetDatasetV2.read\", \"python/pyarrow/parquet.py::read_table\"\
+        , \"python/pyarrow/compute.py::field\"]\nY: relevant=[]; no_match=True; confidence=sure; indeterminate=False; related=[\"\
+        python/pyarrow/parquet.py::_ParquetDatasetV2.read\", \"python/pyarrow/parquet.py::read_table\"]\n\nFrozen criterion\
+        \ text:\n[Python] parquet.read_table nested fields in columns does not work for use_legacy_dataset=False\r\n\r\nReading\
+        \ nested field does not work with use_legacy_dataset=False."
+      indeterminate: false
+    - criterion_id: ARROW-14596:v1:ac2
+      relevant: []
+      no_match: true
+      reason: "Confidence: unsure. The two calls show a working legacy control and a failing use_legacy_dataset=False path.\
+        \ _build_nested_paths and _get_column_indices implement legacy dotted projection only; they do not implement the failing\
+        \ new path. _ParquetDatasetV2.read is a forwarder, not the nested-name implementation. Related, not scored: python/pyarrow/parquet.py::_ParquetDatasetV2.read\
+        \ and the two legacy helpers as control-path evidence. Accept the determinate no-match reading over S's indeterminate\
+        \ classification and Y's legacy-helper mapping; the issue title and AC1 make the target identifiable. Confidence is\
+        \ unsure because the criterion itself is a reproduction.\n\nInitial reviewed labels:\nS: relevant=[]; no_match=False;\
+        \ confidence=unsure; indeterminate=True; related=[\"python/pyarrow/parquet.py::ParquetFile._get_column_indices\",\
+        \ \"python/pyarrow/parquet.py::ParquetFile._build_nested_paths\", \"python/pyarrow/parquet.py::_ParquetDatasetV2.read\"\
+        ]\nY: relevant=[\"python/pyarrow/parquet.py::ParquetFile._build_nested_paths\", \"python/pyarrow/parquet.py::ParquetFile._get_column_indices\"\
+        ]; no_match=False; confidence=unsure; indeterminate=False; related=[\"python/pyarrow/parquet.py::_ParquetDatasetV2.read\"\
+        ]\n\nFrozen criterion text:\nThis works:\r\n\r\n\r\n\r\n \r\n\r\n{code:java}\r\n\r\nimport pyarrow.parquet as pq\r\
+        \n\r\nt = pq.read_table(\r\n\r\n source=*filename*,\r\n\r\n columns=['store_key', 'properties.country'], \r\n\r\n\
+        \ use_legacy_dataset=True,\r\n\r\n).to_pandas()\r\n\r\n{code}\r\n\r\nThis does not work (for the same parquet file):\r\
+        \n\r\n\r\n\r\n \r\n\r\n{code:java}\r\n\r\nimport pyarrow.parquet as pq\r\n\r\n\r\n\r\nt = pq.read_table(\r\n\r\n source=*filename*,\r\
+        \n\r\n columns=['store_key', 'properties.country'], \r\n\r\n use_legacy_dataset=False,\r\n\r\n).to_pandas(){code}."
+      indeterminate: false
+indeterminate: false
+indeterminate_reason: ''

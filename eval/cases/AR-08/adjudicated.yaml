@@ -1,0 +1,71 @@
+case_id: AR-08
+adjudicator: Areej
+adjudicated_on: '2026-12-01'
+minutes_spent: 20
+initial_agreement:
+  jira_links:
+    ARROW-16302: true
+  rules:
+    C1: true
+    C2: true
+    C3: true
+    C4: true
+    C5: true
+    C6: true
+    C7: true
+    C8: true
+    C9: true
+  overall: true
+final:
+  jira_links:
+  - key: ARROW-16302
+    relevance: relevant
+    reason: 'ARROW-16302 is verified and relevant: the frozen title and issue identify null FilenamePartitioning values, and the pinned C++ parser/discovery changes address that behavior.'
+  rules:
+    C1:
+      result: SATISFIED
+      reason: The reconstructed description and summary edits (2022-04-24T22:59:56.937Z and 2022-04-24T23:01:46.726Z) both precede the earliest committer timestamp 2022-05-21T14:03:40Z.
+    C2:
+      result: SATISFIED
+      reason: None of the nine changed paths matches the frozen governance_paths.
+    C3:
+      result: ''
+      reason: ''
+    C4:
+      result: ''
+      reason: ''
+    C5:
+      result: NOT_APPLICABLE
+      reason: sources/CODEOWNERS_at_base.txt records NO CODEOWNERS FILE AT BASE.
+    C6:
+      result: SATISFIED
+      reason: The latest reconstructed requirement edit, the summary on 2022-04-24T23:01:46.726Z, precedes the latest committer timestamp 2022-05-26T08:06:35Z and cutoff 2022-05-27T00:08:08Z.
+    C7:
+      result: NOT_APPLICABLE
+      reason: The frozen issue does not require evidence of test execution.
+    C8:
+      result: ''
+      reason: ''
+    C9:
+      result: VIOLATED
+      reason: The surviving eligible function python/pyarrow/dataset.py::partitioning has an in-body comment removed at parent line 221 by 2c3cfb0b3e4932abda358d15ebc2cca13649dd06. That commit's full message contains no Jira key. The comment-only body edit counts under the frozen rule; the squash merge message does not attribute the touching PR commit.
+  overall_verdict:
+    verdict: REVIEW
+    reason: 'REVIEW: C9 VIOLATED.'
+  semantic:
+    criteria:
+    - criterion_id: ARROW-16302:v1:ac1
+      relevant: []
+      no_match: true
+      reason: "Confidence: sure.\n\nAdjudicated resolution: Determinate no-match: the criterion explicitly names C++ FilenamePartitioning. The pinned parser/discovery fix is in C++, while Python partitioning/dataset entry points dispatch to Cython/native implementation and are related only. S and Y both reviewed determinate no-match/sure; their related-reference lists differ in breadth, but neither maps an eligible function as relevant.\n\nInitial reviewed-label comparison: S {\"relevant\": [], \"related\": [\"python/pyarrow/dataset.py::partitioning\", \"python/pyarrow/dataset.py::dataset\", \"python/pyarrow/dataset.py::_filesystem_dataset\"], \"no_match\": true, \"confidence\": \"sure\", \"indeterminate\": false}; Y {\"relevant\": [], \"related\": [\"python/pyarrow/dataset.py::partitioning\"], \"no_match\": true, \"confidence\": \"sure\", \"indeterminate\": false}. \n\nRelated only: python/pyarrow/dataset.py::partitioning; python/pyarrow/dataset.py::dataset; python/pyarrow/dataset.py::_filesystem_dataset;\
+        \ python/pyarrow/dataset.py::write_dataset. They are API entry points in the reproduction, not the C++ parser fix.\n\nFrozen criterion text (exact):\n[C++] Null values in partitioning field for FilenamePartitioning\r\n\r\nWhile using FilenamePartitioning, currently when we read a dataset, say from PyArrow, the partitioning field only has Null values."
+      indeterminate: false
+    - criterion_id: ARROW-16302:v1:ac2
+      relevant: []
+      no_match: true
+      reason: "Confidence: sure.\n\nAdjudicated resolution: Determinate no-match: this frozen text is a concrete reproduction and output for the same identifiable C++ null-partitioning defect, not an indeterminate independent requirement. S reviewed it as indeterminate/unsure; Y reviewed determinate no-match/sure. Adopt Y's determinate result and the approved sure confidence. The Python partitioning, write_dataset, and dataset APIs participate in the reproduction but do not implement filename parsing; they are related only.\n\nInitial reviewed-label comparison: S {\"relevant\": [], \"related\": [\"python/pyarrow/dataset.py::partitioning\", \"python/pyarrow/dataset.py::write_dataset\", \"python/pyarrow/dataset.py::dataset\"], \"no_match\": false, \"confidence\": \"unsure\", \"indeterminate\": true}; Y {\"relevant\": [], \"related\": [\"python/pyarrow/dataset.py::partitioning\"], \"no_match\": true, \"confidence\": \"sure\", \"indeterminate\": false}. \n\nRelated only: python/pyarrow/dataset.py::partitioning;\
+        \ python/pyarrow/dataset.py::dataset; python/pyarrow/dataset.py::_filesystem_dataset; python/pyarrow/dataset.py::write_dataset. They are API entry points in the reproduction, not the C++ parser fix.\n\nFrozen criterion text (exact):\nThe issue can be reproduced with the following code\r\n\r\n\r\n\r\n \r\n\r\n{code:python}\r\n\r\ntable = pa.table([\r\n\r\n            pa.array(range(20)), pa.array(np.random.randn(20)),\r\n\r\n            pa.array(np.repeat(['a', 'b'], 10))],\r\n\r\n            names=[\"f1\", \"f2\", \"part\"]\r\n\r\n        ) \r\n\r\n\r\n\r\npart = ds.partitioning(pa.schema([(\"part\", pa.string())]), flavor=\"filename\")\r\n\r\n\r\n\r\n# test is the directory where partitions are written\r\n\r\nds.write_dataset(\r\n\r\n            table, \"test\",\r\n\r\n            format=\"parquet\",  partitioning=part\r\n\r\n        )\r\n\r\n\r\n\r\nresult = ds.dataset(\r\n\r\n             \"test\",  format=\"parquet\", partitioning=part,\r\n\r\n         ).to_table(){code}\r\n\r\
+        \nThis results in something this:\r\n\r\n{code:python}\r\n\r\npyarrow.Table\r\n\r\nf1: int64\r\n\r\nf2: double\r\n\r\npart: string\r\n\r\n----\r\n\r\nf1: [[0,1,2,3,4,5,6,7,8,9],[10,11,12,13,14,15,16,17,18,19]]\r\n\r\nf2: [[-1.1753280347394899,-0.9640239222827617,0.7907247451009602,1.3667778347936321,0.005079832420686733,0.9024313772071855,-1.01618656608383,-1.1459911861999188,-0.7407261867306765,-0.012823499364722428],[0.29893685698088185,1.3907720928021299,-0.48826416913435605,-1.3436821154932153,-0.5492388164165941,-0.07093280675027104,0.009918818541272493,-1.05561750529359,-2.0209000426858927,-0.28081085330210676]]\r\n\r\npart: [[null,null,null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null,null,null]] {code}."
+      indeterminate: false
+indeterminate: false
+indeterminate_reason: ''

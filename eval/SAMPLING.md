@@ -82,6 +82,29 @@ evaluated on the challenge set (CH-11), not on the real pilot.
      that is in the included pool, not drawn and in no case group with a drawn PR. It is frozen, labelled and
      adjudicated like the 9 and reported in its own row, never pooled with them. A candidate that does not freeze
      cleanly is passed over with `--rare-skip arrow#12672` and the reason logged under "Changes".
+  5. **extension to 24** (`--extend`, Silver Labelling Plan, 28 Nov 2026): keeps every row of `eval/cases.csv`
+     (the 9 and the rare case) exactly as it is, takes those PRs, the dev cases (`eval/dev_cases.csv`) and every PR
+     in a case group with any of them out of the pools, and fills the rest of the 24-case quotas (7/6/7/2/2, 8 per
+     repo, so 4/4/5/1/1 and 5 per repo after the 9) with the same allocation, preference order and seed. New IDs
+     continue each repo's numbering in merge order (AF-04 to AF-08, AR-04 to AR-08, SP-04 to SP-08). Rare cases
+     are added up to 3 in all (`--rare`), the next PRs of the same seeded order, numbered per repo (AF-R01,
+     AF-R02). The report goes to `eval/results/sampling_report_extend.md`; the report of the first draw is kept.
+     A second `--extend` on 24 cases refuses. Then freeze, `--verify` and build packets as for the 9.
+  6. **late-edit rare case** (C6, Silver Labelling Plan section 4): `scripts/late_requirement_edits.py` reads the
+     requirement_changed pool rows (not already a case, a dev case or in their case groups; no reverts) and lists
+     those whose Jira summary or description was edited after the PR's **last** commit and before the merge, the
+     only real way to see C6 VIOLATED. The last commit comes from the cached `eval/pool/raw/<repo>/<pr>/commits.json`
+     and the issue from the cached REST copy or the mail archive; a row without them, or with an unknown edit
+     history (created_text_only), is listed as unknown, never guessed. Late-edit rows are put in a seeded order
+     (seed 20261114) and `--add` appends the first **scorable** one as set `rare` with the next rare ID of its repo.
+     Scorable means the late-edited key's link is not uncertain (not found only in the PR description), because
+     `prepare_packets.py` scores only verified keys. A row that is not scorable stays in the order, marked, and is
+     passed over; the order never changes. The report is `eval/results/late_requirement_edits.md`; if no row is
+     scorable, C6 VIOLATED is covered only by the sandbox.
+
+     ```
+     python scripts/sample_cases.py --extend
+     ```
 - Case IDs: AF-01 to AF-03 (Airflow), AR-01 to AR-03 (Arrow), SP-01 to SP-03 (Spark), one rare case (-R01),
   AF-D01 (the dev case). For the extension to 24: AF-01 to AF-08 (Airflow), AR-01 to AR-08 (Arrow), SP-01 to SP-08 (Spark), CH-01 onwards (challenge).
 - The sample is drawn only after the team approves the quotas and the baseline policy (`eval/policies/README.md`).
@@ -94,8 +117,9 @@ shared Jira key alone does not make two PRs one group, it only puts them in the 
 sampler takes at most one PR per group, `freeze_case.py` writes the group into `case.yaml` (`case_group`), and
 `dev_cases.py` refuses a dev case in the group of a scored case. A PR in two groups is an error.
 
-Open decision: the trial draw of 21 Nov puts airflow #6241 and #6783 (both AIRFLOW-3014) in the sample as AF-06
-and AF-07. Decide whether they are one group before the official draw.
+Decided 28 Nov 2026 (AF-06/07 of the 21 Nov trial draw): airflow #6783 is the revert of #6241 (merged the same
+day, both AIRFLOW-3014), so they are one group, G-01. Reverts are excluded from the draw anyway, so only #6241
+could be drawn; the group keeps both out if the revert rule ever changes.
 
 ## Development cases
 
@@ -140,3 +164,7 @@ written to `eval/cases.csv`) is in `eval/results/dataset_integrity_fixes.md`.
 | 20 Nov 2026 | Allocation by backtracking with a shortfall table; preference order inside cells | The old greedy draw could underfill a feasible sample | (to agree) |
 | 21 Nov 2026 | Case groups (one PR per group), shared-key report, content status in the preference order; three dev cases outside the 24 | Audit of 21 Nov | (to agree) |
 | 23 Nov 2026 | 9 cases (3/2/2/1/1, 3 per repo); reverts excluded from the draw and the dev case; seeded rare case added as set `rare`; one Airflow dev case | Dataset Plan (Final) and Sandbox and Rare-Case Plan, 21 Nov 2026, tasks 3 and 4 | (to sign off at task 1) |
+| 28 Nov 2026 | airflow #6241 and #6783 (AIRFLOW-3014, original and revert) recorded as case group G-01 | Open decision of 21 Nov, settled before the extension | Yusra, Saleha |
+| 28 Nov 2026 | Late-edit check for a C6 rare case (`late_requirement_edits.py`), result in `eval/results/late_requirement_edits.md` | Silver Labelling Plan (FYP-1), section 4 | (to agree) |
+| 28 Nov 2026 | Late-edit `--add` passes over rows whose late-edited key is uncertain; AF-R03 is the next scorable row in the unchanged seeded order (airflow #6805, the first, was dropped: AIRFLOW-6240 only in the PR description, no packet) | `prepare_packets.py` on AF-R03, 28 Nov 2026 | (to agree) |
+| 28 Nov 2026 | Draw extended from 9 to 24 cases (`--extend`, same seed, pools and rules; the 9 kept); rare cases from 1 to 3 (AF-R01, AF-R02 from the same seeded order). Pool sha256 in `eval/results/sampling_report_extend.md` | Silver Labelling Plan (FYP-1), 28 Nov 2026; silver labelling approved orally by the supervisor, Dr. Ali Zeeshan Ijaz, on 26 Nov 2026 | (to agree) |

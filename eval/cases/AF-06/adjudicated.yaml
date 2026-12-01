@@ -1,0 +1,33 @@
+case_id: "AF-06"
+adjudicator: "Areej"
+adjudicated_on: "2026-12-01"
+minutes_spent: 20
+initial_agreement:
+  jira_links: {AIRFLOW-6122: true}
+  rules: {C1: true, C2: true, C3: true, C4: true, C5: true, C6: true, C7: true, C8: true, C9: true}
+  overall: true
+final:
+  jira_links:
+    - key: "AIRFLOW-6122"
+      relevance: relevant
+      reason: "The verified frozen title at merge and the actual keyed commit subject identify AIRFLOW-6122. Its pinned change implements the cutoff issue."
+  rules:
+    C1: {result: "SATISFIED", reason: "No qualifying edit after the first committer timestamp 2019-12-12T09:16:43+00:00 appears through cutoff 2019-12-13T11:01:37+00:00 in the reconstructed frozen history. The archive lists one Updated notification but the frozen reconstructed changelog has no qualifying history entries. The metadata supplies neither a qualifying field nor a timestamp. Under v1.2 and the frozen contract the key remains reconstructed. The notification discrepancy is an evidence limitation, without assuming an unseen edit."}
+    C2: {result: "SATISFIED", reason: "No changed path matches the frozen governance paths. Changed paths: UPDATING.md, airflow/contrib/hooks/gcp_kms_hook.py, airflow/gcp/hooks/kms.py, tests/gcp/hooks/test_kms.py, tests/test_core_to_contrib.py."}
+    C3: {result: "", reason: ""}
+    C4: {result: "", reason: ""}
+    C5: {result: "NOT_APPLICABLE", reason: "The frozen CODEOWNERS_at_base.txt records no CODEOWNERS file at the base."}
+    C6: {result: "SATISFIED", reason: "No qualifying edit after the last committer timestamp 2019-12-12T09:16:43+00:00 appears through cutoff 2019-12-13T11:01:37+00:00 in the reconstructed frozen history."}
+    C7: {result: "NOT_APPLICABLE", reason: "The frozen cutoff issue does not ask for test evidence."}
+    C8: {result: "", reason: ""}
+    C9: {result: "SATISFIED", reason: "The sole changed non-test method is GoogleCloudKMSHook.__init__, added by 16a9ae22920b566cc4780c6ab963ef8777635ec4, whose subject contains AIRFLOW-6122. It directly supplies class-specific deprecation guidance and delegation under the adopted broader migration interpretation. A compatibility subclass could inherit initialization. A narrower canonical-rename interpretation could exclude this constructor and would require reassessing C9."}
+  overall_verdict: {verdict: PASS, reason: "C1, C2 and C6 are satisfied. C5 is not applicable. C9 is satisfied under the adopted interpretation."}
+  semantic:
+    criteria:
+      - criterion_id: "AIRFLOW-6122:v1:ac1"
+        relevant: ["airflow/gcp/hooks/kms.py::CloudKMSHook", "airflow/contrib/hooks/gcp_kms_hook.py::GoogleCloudKMSHook", "airflow/contrib/hooks/gcp_kms_hook.py::GoogleCloudKMSHook.__init__"]
+        no_match: false
+        reason: "Confidence: unsure. The canonical rename and legacy subclass support the broader class-migration interpretation. The constructor supplies a class-specific deprecation warning and delegates. Basic compatibility could use inherited initialization. The missing class list leaves scope unsure. A narrower interpretation could omit the constructor and require reassessing C9. Inclusion rests on the migration behavior.\n\nFrozen criterion text:\nRename kms service\r\n\r\nAdded these classes:."
+        indeterminate: false
+indeterminate: false
+indeterminate_reason: ""

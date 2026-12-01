@@ -1,0 +1,76 @@
+case_id: AF-R01
+adjudicator: Areej
+adjudicated_on: '2026-12-01'
+minutes_spent: 15
+initial_agreement:
+  jira_links:
+    AIRFLOW-6391: true
+  rules:
+    C1: true
+    C2: true
+    C3: true
+    C4: true
+    C5: true
+    C6: true
+    C7: true
+    C8: true
+    C9: true
+  overall: true
+final:
+  jira_links:
+  - key: AIRFLOW-6391
+    relevance: relevant
+    reason: The frozen title and keyed commit 7dff8f3266 identify the move of utils.tests content into tests.test_utils.
+  rules:
+    C1:
+      result: SATISFIED
+      reason: No qualifying requirement edit appears after the first commit, 2019-12-29T13:00:50+00:00, in the reconstructed
+        history through the 2019-12-29T20:17:57+00:00 cutoff.
+    C2:
+      result: VIOLATED
+      reason: The exact protected path .pre-commit-config.yaml was modified. Only hook display names changed, but C2 is path-based.
+        This is the retrospective frozen evaluation policy applied to a 2019 diff; it does not imply the same rule governed
+        historical Airflow or that security checks were weakened.
+    C3:
+      result: ''
+      reason: ''
+    C4:
+      result: ''
+      reason: ''
+    C5:
+      result: NOT_APPLICABLE
+      reason: No CODEOWNERS file existed at the base commit.
+    C6:
+      result: SATISFIED
+      reason: No qualifying requirement edit appears after the last commit, 2019-12-29T13:47:07+00:00, in the reconstructed
+        history through the 2019-12-29T20:17:57+00:00 cutoff.
+    C7:
+      result: NOT_APPLICABLE
+      reason: The frozen AIRFLOW-6391 text does not ask for test evidence.
+    C8:
+      result: ''
+      reason: ''
+    C9:
+      result: NOT_APPLICABLE
+      reason: 'No surviving added or modified eligible production methods exist: the original helper definitions were deleted
+        and relocated definitions are test-only. Unchanged production infrastructure does not implement the relocation.'
+  overall_verdict:
+    verdict: REVIEW
+    reason: 'REVIEW: C2 VIOLATED'
+  semantic:
+    criteria:
+    - criterion_id: AIRFLOW-6391:v1:ac1
+      relevant: []
+      no_match: true
+      reason: 'Confidence: sure. This is a determinate no-match, not an indeterminate result. The original airflow/utils/tests.py
+        helper definitions were deleted. Their relocated definitions are in tests/test_utils and have is_test=1, so they are
+        excluded from the scored entity universe. Unchanged production infrastructure does not implement the relocation. The
+        frozen criterion names a concrete move; no eligible production method survives at the head to implement it.
+
+
+        Frozen criterion text:
+
+        Move content of utils.tests to tests.test_utils.'
+      indeterminate: false
+indeterminate: false
+indeterminate_reason: ''

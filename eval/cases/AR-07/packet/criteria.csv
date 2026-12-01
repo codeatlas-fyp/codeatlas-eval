@@ -1,0 +1,8 @@
+criterion_id,key,version_no,criterion_text
+ARROW-16468:v1:ac1,ARROW-16468,1,"[Python] Test the _exec_plan.filter_table helper with complex expressions
+
+Create a comprehensive test suite for {{_exec_plan.filter_table}} with the primary purpose of testing its convenience and ease of use.
+
+
+
+(PS: {{pc.field}} and {{pc.scalar}} shoul be used when building expressions, not {{Expression._fied}} etc..)."

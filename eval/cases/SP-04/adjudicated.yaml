@@ -1,0 +1,55 @@
+# Adjudication (build plan C8 rule 5). Initial labels are never edited.
+case_id: SP-04
+adjudicator: Areej
+adjudicated_on: '2026-12-01'
+minutes_spent: 15
+initial_agreement:
+  jira_links: {}
+  rules:
+    C1: true
+    C2: true
+    C3: true
+    C4: true
+    C5: true
+    C6: true
+    C7: true
+    C8: true
+    C9: true
+  overall: true
+final:
+  jira_links: []
+  rules:
+    C1:
+      result: INSUFFICIENT_EVIDENCE
+      reason: 'No scored key ("no scored key").'
+    C2:
+      result: SATISFIED
+      reason: None of the changed paths matches the frozen governance_paths.
+    C3:
+      result: ''
+      reason: ''
+    C4:
+      result: ''
+      reason: ''
+    C5:
+      result: NOT_APPLICABLE
+      reason: sources/CODEOWNERS_at_base.txt records NO CODEOWNERS FILE AT BASE.
+    C6:
+      result: INSUFFICIENT_EVIDENCE
+      reason: 'No scored key ("no scored key").'
+    C7:
+      result: NOT_APPLICABLE
+      reason: 'No verified Jira requirement requests test evidence; no Jira issue is linked.'
+    C8:
+      result: ''
+      reason: ''
+    C9:
+      result: VIOLATED
+      reason: 'Five unexplained production methods: python/pyspark/pandas/generic.py::Frame.to_json; python/pyspark/pandas/generic.py::Frame.bool; python/pyspark/pandas/indexes/base.py::Index.get_level_values; python/pyspark/pandas/series.py::Series.duplicated; python/pyspark/sql/streaming/readwriter.py::DataStreamReader.table. All contain docstring-only body changes. Actual touching commit: 5e0cccb152d8713f47962633ee826855060ee3eb ("Remove PySpark doc build warnings"); no Jira key present.'
+  overall_verdict:
+    verdict: REVIEW
+    reason: 'REVIEW: C9 VIOLATED.'
+  semantic:
+    criteria: []
+indeterminate: false
+indeterminate_reason: ''

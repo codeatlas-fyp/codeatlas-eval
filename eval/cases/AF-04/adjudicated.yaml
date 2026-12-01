@@ -1,0 +1,43 @@
+case_id: "AF-04"
+adjudicator: "Areej"
+adjudicated_on: "2026-12-01"
+minutes_spent: 25
+initial_agreement:
+  jira_links: {AIRFLOW-5714: true}
+  rules: {C1: true, C2: true, C3: true, C4: true, C5: true, C6: true, C7: true, C8: true, C9: true}
+  overall: true
+final:
+  jira_links:
+    - key: "AIRFLOW-5714"
+      relevance: relevant
+      reason: "The frozen title at merge and commit 104927f8291d00749d5db3cb9f1fbc5023e8d15f name AIRFLOW-5714. Its diff restricts SLA email collection to recorded misses."
+  rules:
+    C1: {result: "SATISFIED", reason: "No qualifying requirement edit after the first committer timestamp, 2019-10-22T06:01:03Z, appears in the reconstructed frozen history through the cutoff at 2019-10-22T18:37:22Z. The archive lists four comment notifications without their bodies and supplies no qualifying edits."}
+    C2: {result: "SATISFIED", reason: "The two changed paths, airflow/jobs/scheduler_job.py and tests/jobs/test_scheduler_job.py, match none of the frozen governance paths."}
+    C3: {result: "", reason: ""}
+    C4: {result: "", reason: ""}
+    C5: {result: "NOT_APPLICABLE", reason: "CODEOWNERS_at_base.txt records no CODEOWNERS file at the base commit."}
+    C6: {result: "SATISFIED", reason: "No qualifying requirement edit after the last committer timestamp, 2019-10-22T07:15:23Z, appears in the reconstructed frozen history through the cutoff at 2019-10-22T18:37:22Z."}
+    C7: {result: "NOT_APPLICABLE", reason: "The frozen AIRFLOW-5714 cutoff text does not ask for test evidence."}
+    C8: {result: "", reason: ""}
+    C9: {result: "SATISFIED", reason: "SchedulerJob.manage_slas is the sole changed non-test production method. Commit 104927f8291d00749d5db3cb9f1fbc5023e8d15f, whose subject contains AIRFLOW-5714, actually changed its recipient loop and implements AC1 and AC3 and addresses AC2. S cites this touching commit. Y cites both keyed commits. The fixup 0f04be2fc2dc6f756d5b71e68afd12974a5f2d38 changed only the exception test mock target and did not touch manage_slas."}
+  overall_verdict: {verdict: PASS, reason: "C1, C2, C6 and C9 are satisfied. C5 is not applicable."}
+  semantic:
+    criteria:
+      - criterion_id: "AIRFLOW-5714:v1:ac1"
+        relevant: ["airflow/jobs/scheduler_job.py::SchedulerJob.manage_slas"]
+        no_match: false
+        reason: "Confidence: sure. The base iterated dag.tasks. Pinned head 0f04be2fc2 at scheduler_job.py:503-510 selects task IDs from pending SlaMiss rows and collects their addresses. Both reviewed labels list get_email_address_list as related. DAG.get_task resolves the IDs supplied by the scheduler. The address helpers get_email_address_list and _get_email_list_from_str normalize or split addresses after task selection. They do not decide whose addresses to collect.\n\nFrozen criterion text:\nCollect SLA miss emails only from tasks missed SLA\r\n\r\nCurrently when a task in the DAG missed the SLA, Airflow would traverse through all the tasks in the DAG and collect all the task-level emails."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5714:v1:ac2"
+        relevant: ["airflow/jobs/scheduler_job.py::SchedulerJob.manage_slas"]
+        no_match: false
+        reason: "Confidence: sure. Y marked AC2 sure and S marked it unsure because it describes the old behavior and motivation. The base loop at scheduler_job.py:503 and its send call show that a miss could trigger email to owners of unrelated DAG tasks. The pinned head at 503-516 sends only the narrowed set. Isolated base and head checks with a single recorded miss confirmed that the head excludes the unrelated address. This supports sure confidence. Both reviewed labels listed send_email as related. Y also listed SchedulerJob._process_dags as related. The scheduler chooses and passes the recipient set. The send_email wrapper and SMTP and SendGrid backends handle generic normalization or delivery, and _process_dags dispatches the scheduler work. None determines eligibility from SlaMiss rows.\n\nFrozen criterion text:\nThen Airflow would send an SLA miss email to all those collected emails, which can add unnecessary noise to task owners that does not contribute to the SLA miss."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5714:v1:ac3"
+        relevant: ["airflow/jobs/scheduler_job.py::SchedulerJob.manage_slas"]
+        no_match: false
+        reason: "Confidence: sure. Pinned head scheduler_job.py:448-453 and 503-510 collects addresses only from tasks resolved from pending SlaMiss rows. A blocking task without a miss row is excluded from the recipient set, as confirmed by the isolated check. S listed the generic address parser as related and Y listed no related entity. The lookup and parsers support collection without implementing the SLA-specific policy. Evidence limitations: a synthetic stale pending SlaMiss for a removed task caused DAG.get_task to raise before sending at the head. This is a conditional regression risk, with no observed deployment occurrence. The historical regression test checks the first recipient set, but assertTrue(1, len(...)) does not verify exactly one call. The separate exception test patches airflow.utils.email.send_email and does not reliably replace the scheduler module?s imported binding. Historical tests were inspected and were not executed. Isolated pinned-code checks used stubbed database results and mocked email delivery. These findings add no frozen requirement and do not change the verdict.\n\nFrozen criterion text:\nThus, changing the code to only collect emails from the tasks that missed the SLA."
+        indeterminate: false
+indeterminate: false
+indeterminate_reason: ""

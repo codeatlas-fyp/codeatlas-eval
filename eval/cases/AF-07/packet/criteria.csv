@@ -1,0 +1,7 @@
+criterion_id,key,version_no,criterion_text
+AIRFLOW-3189:v1:ac1,AIRFLOW-3189,1,"DbAPI get_uri returns invalid uri if schema is None
+
+the current implementation of get_uri attaches the schema name to the URI even if no schema was specified."
+AIRFLOW-3189:v1:ac2,AIRFLOW-3189,1,"This leads to errors in downstream functions such as returning an invalid sqlalchemy engine.
+
+we should add a simple check, such when the schema is None, it should not be appended to the URI."

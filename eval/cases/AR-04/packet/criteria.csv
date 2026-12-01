@@ -1,0 +1,5 @@
+criterion_id,key,version_no,criterion_text
+ARROW-15824:v1:ac1,ARROW-15824,1,"[Python] Make pyarrow.parquet a package
+
+We should probably make {{pyarrow.parquet}} a package and move {{pyarrow.parquet_encryption}} to {{pyarrow.parquet.encryption}}."
+ARROW-15824:v1:ac2,ARROW-15824,1,"Since that would slightly break the encryption API, it would probably be better to do this before 8.0.0 is released."

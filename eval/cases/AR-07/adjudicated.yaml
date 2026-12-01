@@ -1,0 +1,64 @@
+case_id: AR-07
+adjudicator: Areej
+adjudicated_on: '2026-12-01'
+minutes_spent: 15
+initial_agreement:
+  jira_links:
+    ARROW-16468: true
+  rules:
+    C1: true
+    C2: true
+    C3: true
+    C4: true
+    C5: true
+    C6: true
+    C7: true
+    C8: true
+    C9: true
+  overall: true
+final:
+  jira_links:
+  - key: ARROW-16468
+    relevance: relevant
+    reason: 'ARROW-16468 is verified and relevant: its frozen title/issue requests complex-expression filtering tests, and commit 1a3d1153f31d97f38f5719c8c4f8fb87597dd305 adds the corresponding test.'
+  rules:
+    C1:
+      result: SATISFIED
+      reason: Reconstructed ARROW-16468 history has no summary/description edit by cutoff. The earliest committer timestamp is 2022-05-11T14:28:31Z.
+    C2:
+      result: SATISFIED
+      reason: The only changed path is python/pyarrow/tests/test_exec_plan.py, which is not a frozen governance path.
+    C3:
+      result: ''
+      reason: ''
+    C4:
+      result: ''
+      reason: ''
+    C5:
+      result: NOT_APPLICABLE
+      reason: sources/CODEOWNERS_at_base.txt records NO CODEOWNERS FILE AT BASE.
+    C6:
+      result: SATISFIED
+      reason: Reconstructed ARROW-16468 history has no summary/description edit after the latest committer timestamp 2022-05-11T14:29:58Z and before cutoff 2022-05-12T10:01:41Z.
+    C7:
+      result: NOT_APPLICABLE
+      reason: The issue requests creation of tests; it does not require evidence that tests were executed.
+    C8:
+      result: ''
+      reason: ''
+    C9:
+      result: NOT_APPLICABLE
+      reason: Only a test file/function changed; there is no changed non-test Python .py function or method.
+  overall_verdict:
+    verdict: PASS
+    reason: 'PASS: C1, C2, and C6 are SATISFIED; C5, C7, and C9 are NOT_APPLICABLE; C3, C4, and C8 remain empty.'
+  semantic:
+    criteria:
+    - criterion_id: ARROW-16468:v1:ac1
+      relevant: []
+      no_match: true
+      reason: "Confidence: sure.\n\nAdjudicated resolution: The requested change is test creation. The added test function is excluded from relevant entities, and the helper itself is Cython. compute.field and compute.scalar help construct the test expressions; they are related only, not relevant. S and Y both reviewed determinate no-match/sure; S listed field/scalar as related and Y listed no related references. The adjudication retains no relevant references and records those APIs as related.\n\nInitial reviewed-label comparison: S {\"relevant\": [], \"related\": [\"python/pyarrow/compute.py::field\", \"python/pyarrow/compute.py::scalar\"], \"no_match\": true, \"confidence\": \"sure\", \"indeterminate\": false}; Y {\"relevant\": [], \"related\": [], \"no_match\": true, \"confidence\": \"sure\", \"indeterminate\": false}. \n\nRelated only: python/pyarrow/compute.py::field and python/pyarrow/compute.py::scalar; these are expression builders used by the added test.\n\nFrozen criterion text\
+        \ (exact):\n[Python] Test the _exec_plan.filter_table helper with complex expressions\r\n\r\nCreate a comprehensive test suite for {{_exec_plan.filter_table}} with the primary purpose of testing its convenience and ease of use.\r\n\r\n\r\n\r\n(PS: {{pc.field}} and {{pc.scalar}} shoul be used when building expressions, not {{Expression._fied}} etc..)."
+      indeterminate: false
+indeterminate: false
+indeterminate_reason: ''

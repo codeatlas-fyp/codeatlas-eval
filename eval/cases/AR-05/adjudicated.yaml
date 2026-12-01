@@ -1,0 +1,92 @@
+case_id: AR-05
+adjudicator: Areej
+adjudicated_on: '2026-12-01'
+minutes_spent: 20
+initial_agreement:
+  jira_links:
+    ARROW-16122: true
+  rules:
+    C1: true
+    C2: true
+    C3: true
+    C4: true
+    C5: true
+    C6: true
+    C7: true
+    C8: true
+    C9: true
+  overall: true
+final:
+  jira_links:
+  - key: ARROW-16122
+    relevance: relevant
+    reason: Verified Jira issue; frozen title '[Python] Change use_legacy_dataset default and deprecate no-longer supported
+      keywords in parquet.write_to_dataset' matches the default and deprecation changes in parquet.write_to_dataset.
+  rules:
+    C1:
+      result: VIOLATED
+      reason: Scored key ARROW-16122 summary edit at 2022-04-21T07:48:40.913Z ([Python] Deprecate no-longer supported keywords
+        in parquet.write_to_dataset -> [Python] Change use_legacy_dataset default and deprecate no-longer supported keywords
+        in parquet.write_to_dataset) is after the first committer timestamp 2022-04-19T18:08:35Z and before cutoff 2022-04-21T07:49:24Z;
+        all 19 frozen PR commits have committer timestamp 2022-04-19T18:08:35Z.
+    C2:
+      result: SATISFIED
+      reason: Frozen files.json paths (including previous_filename on renames) are python/pyarrow/parquet/__init__.py; python/pyarrow/tests/parquet/test_dataset.py;
+        python/pyarrow/tests/test_dataset.py. None matches the exact or /** governance_paths in sources/effective_policy.yaml.
+    C3:
+      result: ''
+      reason: ''
+    C4:
+      result: ''
+      reason: ''
+    C5:
+      result: NOT_APPLICABLE
+      reason: sources/CODEOWNERS_at_base.txt records NO CODEOWNERS FILE AT BASE.
+    C6:
+      result: VIOLATED
+      reason: Scored key ARROW-16122 summary edit at 2022-04-21T07:48:40.913Z ([Python] Deprecate no-longer supported keywords
+        in parquet.write_to_dataset -> [Python] Change use_legacy_dataset default and deprecate no-longer supported keywords
+        in parquet.write_to_dataset) is after the last committer timestamp 2022-04-19T18:08:35Z and before cutoff 2022-04-21T07:49:24Z;
+        all 19 frozen PR commits have committer timestamp 2022-04-19T18:08:35Z. The edit is 43.087 seconds before cutoff.
+    C7:
+      result: NOT_APPLICABLE
+      reason: The frozen criterion requests default/deprecation behavior and does not ask for test evidence.
+    C8:
+      result: ''
+      reason: ''
+    C9:
+      result: VIOLATED
+      reason: 'VIOLATED: the sole surviving changed eligible production entity is python/pyarrow/parquet/__init__.py::write_to_dataset.
+        The 18 actual function-touch commits are 6c88c332e1e4040da43a0039416c4a9ecb9f83d1, c2cf5291847e8de12c9abc0b55e336bf26cdd48b,
+        aa33d714ab5793f4176fc730373897fd0eea63f8, 71c97dcac22c1d7df8087236ed5143e56ac97218, 4477b5f87d5c9ebeb1764c0734b775d0b67f942a,
+        0515a7d4b23bddc3887863530c3da1cfbd998e9c, b0e4423e8ac527dd521349f65b73f056b1b2a169, 26ad057d341e4f1c5b0185be6a95b5b38fe58b49,
+        52b7f5ade444fa30eb478086301dba2bf777c940, 1417886fc5747b86efd1cc6cbc6bbdab372d70ad, 19c9440e01632086b6c3063ccbdde00e0a88fff4,
+        55069f0afbfd36d30cba18b28fa5b705e6b61f6c, 90e6b72101348086a77d22e1c6dba55fefe5905f, eb891c949e4e4c230f452b14a13d03d82aa92038,
+        359ddc0e725e871b876ebe3adc1aabe77ca1b7f7, 5a9f5c5f021ffb3b5026c9ddc923226b143b04e9, a75664e6ab0489d3cd8dd938f62f589049a1ad2f,
+        23c62fddf492f254575327ac51972900962597b2. None contains ARROW-16122 in its full message. The non-touching test amendment
+        170ef523278d8d4e2f21123324372af2492a5fe9 is excluded. The entity is relevant to ARROW-16122 ac1, but attribution condition
+        (a) fails.'
+  overall_verdict:
+    verdict: REVIEW
+    reason: 'REVIEW: C1, C6, C9 VIOLATED.'
+  semantic:
+    criteria:
+    - criterion_id: ARROW-16122:v1:ac1
+      relevant:
+      - python/pyarrow/parquet/__init__.py::write_to_dataset
+      no_match: false
+      reason: "Confidence: sure. write_to_dataset alone selects the legacy/new implementation default, preserves the legacy\
+        \ path for partition_filename_cb, emits the use_legacy_dataset=True and partition_filename_cb deprecation warnings,\
+        \ rejects incompatible legacy/new-only options, and forwards new-path options to dataset.write_dataset. This directly\
+        \ implements the frozen criterion. The generic python/pyarrow/dataset.py::write_dataset performs output writing but\
+        \ does not choose this default or issue these deprecations, so it is related support and not an additional relevant\
+        \ mapping. S and Y agree on the sole mapping and sure confidence.\n\nInitial reviewed labels:\nS: relevant=[\"python/pyarrow/parquet/__init__.py::write_to_dataset\"\
+        ]; no_match=False; confidence=sure; indeterminate=False; related=[]\nY: relevant=[\"python/pyarrow/parquet/__init__.py::write_to_dataset\"\
+        ]; no_match=False; confidence=sure; indeterminate=False; related=[]\n\nFrozen criterion text:\n[Python] Change use_legacy_dataset\
+        \ default and deprecate no-longer supported keywords in parquet.write_to_dataset\r\n\r\nCurrently, the {{pq.write_to_dataset}}\
+        \ function also had a {{use_legacy_dataset}} keyword, but we should:\r\n\r\n\r\n\r\n1) in case of {{use_legacy_dataset=True}},\
+        \ ensure we raise deprecation warnings for all keywords that won't be supported in the new implementation (eg {{partition_filename_cb}})\r\
+        \n\r\n2) raise a deprecation warning for {{use_legacy_dataset=True}}, and/or already switch the default?."
+      indeterminate: false
+indeterminate: false
+indeterminate_reason: ''
