@@ -1,0 +1,4 @@
+criterion_id,key,version_no,criterion_text
+SPARK-38854:v1:ac1,SPARK-38854,1,"Improve the test coverage for pyspark/statcounter.py
+
+Improve the test coverage of statcounter.py."

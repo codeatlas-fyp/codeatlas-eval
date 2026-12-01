@@ -1,0 +1,4 @@
+criterion_id,key,version_no,criterion_text
+SPARK-39029:v1:ac1,SPARK-39029,1,"Improve the test coverage for pyspark/broadcast.py
+
+Improve the test coverage of rddsampler.py."

@@ -1,0 +1,5 @@
+Collect SLA miss emails only from tasks missed SLA
+
+Currently when a task in the DAG missed the SLA, Airflow would traverse through all the tasks in the DAG and collect all the task-level emails. Then Airflow would send an SLA miss email to all those collected emails, which can add unnecessary noise to task owners that does not contribute to the SLA miss.
+
+Thus, changing the code to only collect emails from the tasks that missed the SLA.

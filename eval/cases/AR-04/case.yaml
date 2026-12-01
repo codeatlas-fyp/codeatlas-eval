@@ -1,0 +1,36 @@
+# Case identity and frozen evidence (build plan C5 step 3). Written by scripts/freeze_case.py.
+case_id: AR-04
+set: pilot                         # pilot | held-out | dev | challenge
+repo: apache/arrow
+pr_number: 12837
+pr_url: https://github.com/apache/arrow/pull/12837
+category_provisional: no_approval   # from source metadata only, never from CodeAtlas output
+decision_cutoff_utc: 2022-04-13T13:25:19Z      # PR merged_at; nothing after this time may be used
+merge_commit_sha: 421e8852344f7b184a2f7992bdc08a93c1c8f0b1     # the PR's commit on the main branch
+merge_strategy: single_parent         # merge (two parents) | single_parent (squash, rebase, merge script)
+base_at_merge: ccaef092c297b8af5d375bc542d908cda8fd415e           # 1st parent of the merge commit: the base branch at the merge
+head_at_merge: dcd6efb924c5464af403021cf932d143785c4f59           # 2nd parent, or the PR head (pull/<n>/head) for single_parent
+merge_base_sha: 5441c4b10c0ce44315f18b2ff6c6970ad62258de         # git merge-base base_at_merge head_at_merge
+historical_diff_status: verified   # verified | unverifiable (diff vs the PR file list)
+historical_diff_reason: ""
+historical_content_status: identical   # identical | differs | not_checked (patch-id per file)
+historical_content_reason: "all 10 files changed the same way on the main branch"
+api_base_sha: ccaef092c297b8af5d375bc542d908cda8fd415e             # GitHub API base, for comparison only
+api_head_sha: dcd6efb924c5464af403021cf932d143785c4f59             # GitHub API head, for comparison only
+jira_keys: [ARROW-15824]                 # every historically supported key, none dropped (B4)
+jira_links:
+  - {key: ARROW-15824, found_in: [branch, commit, merge_commit, title, title_at_merge], status: verified, requirement_quality: descriptive_issue, reconstruction_status: reconstructed, state_at_cutoff: reconstructed, source: jira_rest_cache}
+# jira_links: one entry per key, verified first, then by key. status verified | uncertain (A5);
+# requirement_quality explicit_criteria | descriptive_issue | title_only | unavailable (B3);
+# reconstruction_status of jira_<KEY>_at_cutoff.txt. Scored keys: verified AND adjudicated relevant
+# (eval/scoring_rules.md).
+policy_file: eval/policies/arrow.yaml
+policy_sha256: b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55           # sha256 of the policy file at the freeze (B5)
+policy_status: "Baseline policy v0.1 (20 Nov 2026) - identical for all repos - status: SIGNED OFF 23 Nov 2026 by Areej, Yusra, Saleha"
+policy_snapshot: sources/effective_policy.yaml   # the exact policy bytes (sha256 = policy_sha256)
+analysis_root: python/
+codeowners_at_base: none               # read at base_at_merge
+sources_fetched_at: 2026-11-28T15:06:30+00:00
+inaccessible: []                   # e.g. ["membership of @apache/team-x at cutoff"]; never write "no approval"
+case_group: ""         # related PRs (revert + original, follow-up fix) share one group id (eval/case_groups.csv)
+notes: ""

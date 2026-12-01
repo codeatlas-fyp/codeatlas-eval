@@ -1,0 +1,4 @@
+criterion_id,key,version_no,criterion_text
+SPARK-37405:v1:ac1,SPARK-37405,1,"Inline type hints for python/pyspark/ml/feature.py
+
+Inline type hints from python/pyspark/ml/feature.pyi to python/pyspark/ml/feature.py."

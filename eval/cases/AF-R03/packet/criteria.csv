@@ -1,0 +1,44 @@
+criterion_id,key,version_no,criterion_text
+AIRFLOW-6101:v1:ac1,AIRFLOW-6101,1,"Rename DataFlow operators and hook
+
+Added deprecation warning to these classes:
+ * airflow.gcp.operators.dataflow.DataflowCreateJavaJobOperator
+airflow.gcp.operators.dataflow.DataflowCreatePythonJobOperator
+airflow.gcp.operators.dataflow.DataflowTemplatedJobStartOperator
+airflow.gcp.hooks.dataflow.DataflowHook
+
+  was:
+Added deprecation warning to these classes:
+ * airflow.gcp.operators.bigquery.BigQueryDeleteTableOperator
+ * airflow.gcp.operators.bigquery.BigQueryToBigQueryOperator
+ * airflow.gcp.operators.bigquery.BigQueryGetDataOperator
+ * airflow.gcp.operators.bigquery.BigQueryCheckOperator
+ * airflow.gcp.operators.bigquery.BigQueryIntervalCheckOperator
+ * airflow.gcp.operators.bigquery.BigQueryValueCheckOperator
+ * airflow.gcp.hooks.bigquery.BigQueryHook
+ * airflow.gcp.operators.bigquery.BigQueryCreateEmptyDatasetOperator
+ * airflow.gcp.operators.bigquery.BigQueryCreateEmptyTableOperator
+ * airflow.gcp.operators.bigquery.BigQueryCreateExternalTableOperator
+ * airflow.gcp.operators.bigquery.BigQueryDeleteDatasetOperator
+ * airflow.gcp.operators.bigquery.BigQueryExecuteQueryOperator
+ * airflow.gcp.sensors.bigquery.BigQueryTableExistenceSensor
+ 
+
+
+> Rename dataflow service
+> -----------------------
+>
+>                 Key: AIRFLOW-6101
+>                 URL: https://issues.apache.org/jira/browse/AIRFLOW-6101
+>             Project: Apache Airflow
+>          Issue Type: Sub-task
+>          Components: gcp
+>    Affects Versions: 1.10.6
+>            Reporter: Michał Słowikowski
+>            Priority: Minor
+>
+> Added deprecation warning to these classes:
+>  * airflow.gcp.operators.dataflow.DataflowCreateJavaJobOperator
+> airflow.gcp.operators.dataflow.DataflowCreatePythonJobOperator
+> airflow.gcp.operators.dataflow.DataflowTemplatedJobStartOperator
+> airflow.gcp.hooks.dataflow.DataflowHook."

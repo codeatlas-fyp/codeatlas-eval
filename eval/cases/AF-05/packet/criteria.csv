@@ -1,0 +1,6 @@
+criterion_id,key,version_no,criterion_text
+AIRFLOW-3632:v1:ac1,AIRFLOW-3632,1,"dag_runs endpoint does not allow quick subsequent requests to same DAG
+
+The experimental API endpoint to start dag runs (/dags/<string:dag_id>/dag_runs) does not allow quick subsequent requests to run same dag as trigger_dag controller method does not pass replace_microseconds argument to trigger_dag method of common/experimental/trigger_dag.py."
+AIRFLOW-3632:v1:ac2,AIRFLOW-3632,1,The attached shell script runs example_bash_operator in quick successions.
+AIRFLOW-3632:v1:ac3,AIRFLOW-3632,1,"Only first request is accepted and subsequent requests are rejected with message ""Run id manual__xxxxxx already exists for dag id example_bash_operator""."

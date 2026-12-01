@@ -1,0 +1,5 @@
+criterion_id,key,version_no,criterion_text
+SPARK-39456:v1:ac1,SPARK-39456,1,Fix broken function links in the auto-generated pandas API support list documentation.
+SPARK-39456:v1:ac2,SPARK-39456,1,"In the auto-generated documentation on pandas API support list, there are cases where the link of the function property provided in the document is not connected, so it needs to be corrected."
+SPARK-39456:v1:ac3,SPARK-39456,1,The current 'supported API generation' function dynamically compares the modules of `{{{}PySpark.pandas`{}}} and `{{{}pandas`{}}} to find the difference.
+SPARK-39456:v1:ac4,SPARK-39456,1,"At this time, the inherited class is also aggregated, and the link is not generated correctly (such as {{`CategoricalIndex.all()`}} is used internally by inheriting `{{{}Index.all()`{}}}.) because it does not match the pattern of each API document."

@@ -1,0 +1,21 @@
+{
+  "case_id": "AR-06",
+  "head_at_merge": "d3b8e2ff2c7da98cc426a9699c1c99c0f402d677",
+  "analysis_root": "python",
+  "requirement_version": 1,
+  "keys_used": [
+    {
+      "key": "ARROW-16294",
+      "reconstruction_status": "reconstructed",
+      "criteria": 5
+    }
+  ],
+  "keys_skipped": [],
+  "entities": 3259,
+  "prepare_case_sha256": "4b4dba9913bd930740357c07d02ee62591e67d78ff8fe872652dcf204604a109",
+  "codeatlas_commit": "f168306b5e2666065feff50c799131caf3689f48",
+  "deleted_code": "entities are the code at head_at_merge; code the PR deleted is not a candidate",
+  "prepare_case_output": {
+    "ARROW-16294": "repo arrow @ d3b8e2ff2c7da98cc426a9699c1c99c0f402d677\nentities.csv: 3259 entities (2521 in test files)\ncriteria.csv: 5 criteria for ARROW-16294 v1"
+  }
+}

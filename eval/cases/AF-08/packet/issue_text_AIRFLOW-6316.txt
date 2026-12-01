@@ -1,0 +1,6 @@
+Use sphinx render in tutorial.rst
+
+Recently we hard code in tutorial.rst which
+is hard to maintain, such as `set_upstream`
+is change to shift in tutorial.py but still
+in tutorial.rst. Use sphinx is a better way
