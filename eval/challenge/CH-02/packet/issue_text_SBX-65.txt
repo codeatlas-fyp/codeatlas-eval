@@ -1,0 +1,9 @@
+Grace period before a loan counts as overdue
+
+As a librarian, I want a short grace period before a loan is flagged overdue.
+
+*Acceptance criteria*
+
+# Given grace_days, when Loan.is_overdue(today, grace_days) (loans.py) is called within grace_days after the due date, then it returns False.
+# Given a returned loan, when Loan.is_overdue is called, then it returns False.
+# Given a negative grace_days, when Loan.is_overdue is called, then it raises ValueError.
