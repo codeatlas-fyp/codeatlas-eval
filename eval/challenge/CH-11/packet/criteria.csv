@@ -1,0 +1,9 @@
+criterion_id,key,version_no,criterion_text
+SBX-74:v1:ac1,SBX-74,1,"Due dates on open days, with a reminder
+
+As a borrower, I want my due date to fall on a day the library is open, and to be reminded when it arrives.
+
+*Acceptance criteria*
+
+# Given a loan whose due date falls on a Saturday, when Loan.due_date (loans.py) is called, then it returns the following Monday.
+# Given an open loan, on its due date the borrower receives an SMS reminder."
