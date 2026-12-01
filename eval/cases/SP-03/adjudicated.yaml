@@ -1,35 +1,55 @@
 # Adjudication (build plan C8 rule 5). Initial labels are never edited.
-case_id: ""
-adjudicator: ""
-adjudicated_on: ""
-minutes_spent: 0
-initial_agreement:                 # filled before resolving: true/false per rule and overall
-  jira_links: {}                   # key: true/false, did the two labels give the same relevance
-  rules: {C1: null, C2: null, C3: null, C4: null, C5: null, C6: null, C7: null, C8: null, C9: null}
-  overall: null
+case_id: SP-03
+adjudicator: Areej
+adjudicated_on: '2026-12-01'
+minutes_spent: 15
+initial_agreement:
+  jira_links: {}
+  rules:
+    C1: true
+    C2: true
+    C3: true
+    C4: true
+    C5: true
+    C6: true
+    C7: true
+    C8: true
+    C9: true
+  overall: true
 final:
-  jira_links:                      # one entry per key, resolved before rules and criteria; scored keys are
-                                   # status verified AND relevance relevant (eval/scoring_rules.md)
-    - key: ""
-      relevance: ""        # relevant | not_relevant | unclear
-      reason: ""           # one line citing the source
-  rules:                           # same values as the label files
-    C1: {result: "", reason: ""}
-    C2: {result: "", reason: ""}
-    C3: {result: "", reason: ""}
-    C4: {result: "", reason: ""}
-    C5: {result: "", reason: ""}
-    C6: {result: "", reason: ""}
-    C7: {result: "", reason: ""}
-    C8: {result: "", reason: ""}
-    C9: {result: "", reason: ""}
-  overall_verdict: {verdict: "", reason: ""}
+  jira_links: []
+  rules:
+    C1:
+      result: INSUFFICIENT_EVIDENCE
+      reason: 'No scored key ("no scored key").'
+    C2:
+      result: SATISFIED
+      reason: None of the changed paths matches the frozen governance_paths.
+    C3:
+      result: ''
+      reason: ''
+    C4:
+      result: ''
+      reason: ''
+    C5:
+      result: NOT_APPLICABLE
+      reason: sources/CODEOWNERS_at_base.txt records NO CODEOWNERS FILE AT BASE.
+    C6:
+      result: INSUFFICIENT_EVIDENCE
+      reason: 'No scored key ("no scored key").'
+    C7:
+      result: NOT_APPLICABLE
+      reason: 'No verified Jira requirement requests test evidence; no Jira issue is linked.'
+    C8:
+      result: ''
+      reason: ''
+    C9:
+      result: VIOLATED
+      reason: 'Unexplained entity: python/pyspark/pandas/namespace.py::read_csv; four actual touching commits lack Jira-key attribution: e58cbfb9d63a1b83866eae11b105ac1ea8493c74, 4d4bd7e75eb71ed28090eadd0dae76eeded68e13, 1ecd94baccf86fafab983dc172893a1c33f2e279, 905aadc02f932c213a06b35d8fcdf4357e3ba011. None contains a Jira key. There is no verified relevant Jira requirement. Condition A fails.'
+  overall_verdict:
+    verdict: REVIEW
+    reason: 'REVIEW: C9 VIOLATED.'
   semantic:
-    criteria:                      # one entry per criterion_id, same fields as the label files
-      - criterion_id: ""
-        relevant: []               # final label_ref list
-        no_match: false
-        reason: ""                 # why, when the two labels differed
-        indeterminate: false       # true when guide Section 4 cannot settle it (excluded, counted)
-indeterminate: false               # true when the written guide cannot settle it; stays that way
-indeterminate_reason: ""
+    criteria: []
+indeterminate: false
+indeterminate_reason: ''

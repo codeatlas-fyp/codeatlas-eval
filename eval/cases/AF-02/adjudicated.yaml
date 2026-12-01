@@ -1,35 +1,48 @@
-# Adjudication (build plan C8 rule 5). Initial labels are never edited.
-case_id: ""
-adjudicator: ""
-adjudicated_on: ""
-minutes_spent: 0
-initial_agreement:                 # filled before resolving: true/false per rule and overall
-  jira_links: {}                   # key: true/false, did the two labels give the same relevance
-  rules: {C1: null, C2: null, C3: null, C4: null, C5: null, C6: null, C7: null, C8: null, C9: null}
-  overall: null
+case_id: "AF-02"
+adjudicator: "Areej"
+adjudicated_on: "2026-12-01"
+minutes_spent: 15
+initial_agreement:
+  jira_links: {AIRFLOW-5683: true}
+  rules: {C1: true, C2: true, C3: true, C4: true, C5: true, C6: true, C7: true, C8: true, C9: true}
+  overall: true
 final:
-  jira_links:                      # one entry per key, resolved before rules and criteria; scored keys are
-                                   # status verified AND relevance relevant (eval/scoring_rules.md)
-    - key: ""
-      relevance: ""        # relevant | not_relevant | unclear
-      reason: ""           # one line citing the source
-  rules:                           # same values as the label files
-    C1: {result: "", reason: ""}
-    C2: {result: "", reason: ""}
+  jira_links:
+    - key: "AIRFLOW-5683"
+      relevance: relevant
+      reason: "The frozen title and the actual commit 1d238c2 identify AIRFLOW-5683. The historical diff adds the requested propagation option and its implementation."
+  rules:
+    C1: {result: "SATISFIED", reason: "The summary and description edits at 2019-10-31 11:02:00 UTC preceded the first commit at 2019-11-05 12:36:02 UTC."}
+    C2: {result: "SATISFIED", reason: "The frozen files.json lists airflow/operators/subdag_operator.py, scripts/ci/pylint_todo.txt, and tests/operators/test_subdag_operator.py. None matches a governance path in the effective policy."}
     C3: {result: "", reason: ""}
     C4: {result: "", reason: ""}
-    C5: {result: "", reason: ""}
-    C6: {result: "", reason: ""}
-    C7: {result: "", reason: ""}
+    C5: {result: "NOT_APPLICABLE", reason: "CODEOWNERS_at_base.txt records no CODEOWNERS file at the base commit."}
+    C6: {result: "SATISFIED", reason: "No cutoff-valid requirement edit followed the last commit at 2019-11-05 12:36:02 UTC through the 2019-11-06 06:12:38 UTC cutoff."}
+    C7: {result: "NOT_APPLICABLE", reason: "The frozen AIRFLOW-5683 requirement does not ask for test evidence."}
     C8: {result: "", reason: ""}
-    C9: {result: "", reason: ""}
-  overall_verdict: {verdict: "", reason: ""}
+    C9: {result: "VIOLATED", reason: "All nine changed methods were touched by 1d238c2, which names AIRFLOW-5683. Five implement propagation. _validate_dag and _validate_pool extract unrelated checks, and pre_execute only changes blank lines. None of those edits was required by propagation. The fourth unexplained method is documented in the verdict reason."}
+  overall_verdict: {verdict: REVIEW, reason: "C9 is VIOLATED. The fourth unexplained method, _reset_dag_run_and_task_instances, only reflows the existing query at lines 134-138. It and pre_execute have identical base and head ASTs, but their body edits count under skill v1.2 section 1a as clarified. S reached the same four-method conclusion. Y also recorded VIOLATED and expressed uncertainty about the two extracted validators. Their checks were already inline at the base and the feature does not require extracting either. C5 is not applicable."}
   semantic:
-    criteria:                      # one entry per criterion_id, same fields as the label files
-      - criterion_id: ""
-        relevant: []               # final label_ref list
+    criteria:
+      - criterion_id: "AIRFLOW-5683:v1:ac1"
+        relevant: ["airflow/operators/subdag_operator.py::SubDagOperator.__init__", "airflow/operators/subdag_operator.py::SubDagOperator.post_execute", "airflow/operators/subdag_operator.py::SubDagOperator._check_skipped_states", "airflow/operators/subdag_operator.py::SubDagOperator._get_leaves_tis", "airflow/operators/subdag_operator.py::SubDagOperator._skip_downstream_tasks", "airflow/models/skipmixin.py::SkipMixin.skip"]
         no_match: false
-        reason: ""                 # why, when the two labels differed
-        indeterminate: false       # true when guide Section 4 cannot settle it (excluded, counted)
-indeterminate: false               # true when the written guide cannot settle it; stays that way
+        reason: "Confidence: sure. At pinned head 1d238c2, subdag_operator.py:68-78 stores the option, lines 167-188 gate propagation after a successful sub-DAG and evaluate the configured leaf predicate, and lines 190-214 retrieve leaf instances and select immediate parent-side downstream tasks. The inherited, unchanged SkipMixin.skip writes State.SKIPPED for those tasks in the parent DAG run (skipmixin.py:43-55). The final scored set and confidence agree with S. S listed the generic task-instance lookup as related. Y omitted the inherited state writer, which is included here. The functioning feature requires the full chain from accepting the option through evaluating leaf states to persisting the downstream skip. The enum at subdag_operator.py:40-45 declares modes and is outside the scored set. DAG.leaves, BaseOperator.downstream_list, get_task_instance, DagRun.get_task_instance and the base lifecycle hooks provide generic topology, retrieval or dispatch. The frozen Jira text links to a background discussion whose body is unavailable and does not define \"essential\". The repeated extraction supplies no separate requirement.\n\nFrozen criterion text:\nAdd propagate_skipped_state to SubDagOperator\r\n\r\nCurrently there is no way of telling the parent dag of a sub dag that an essential task has been skipped."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5683:v1:ac2"
+        relevant: ["airflow/operators/subdag_operator.py::SubDagOperator.__init__", "airflow/operators/subdag_operator.py::SubDagOperator.post_execute", "airflow/operators/subdag_operator.py::SubDagOperator._check_skipped_states", "airflow/operators/subdag_operator.py::SubDagOperator._get_leaves_tis", "airflow/operators/subdag_operator.py::SubDagOperator._skip_downstream_tasks", "airflow/models/skipmixin.py::SkipMixin.skip"]
+        no_match: false
+        reason: "Confidence: sure. At pinned head 1d238c2, subdag_operator.py:68-78 stores the option, lines 167-188 gate propagation after a successful sub-DAG and evaluate the configured leaf predicate, and lines 190-214 retrieve leaf instances and select immediate parent-side downstream tasks. The inherited, unchanged SkipMixin.skip writes State.SKIPPED for those tasks in the parent DAG run (skipmixin.py:43-55). S treated leaf lookup, downstream selection and state persistence as related and marked the row unsure. The final set includes each as necessary for functioning propagation. Y marked the row sure and omitted the inherited state writer, which is included here. The functioning feature requires the full chain from accepting the option through evaluating leaf states to persisting the downstream skip. The enum at subdag_operator.py:40-45 declares modes and is outside the scored set. DAG.leaves, BaseOperator.downstream_list, get_task_instance, DagRun.get_task_instance and the base lifecycle hooks provide generic topology, retrieval or dispatch. The frozen Jira text links to a background discussion whose body is unavailable and does not define \"essential\". The repeated extraction supplies no separate requirement.\n\nFrozen criterion text:\nThis PR addresses this issue by adding a new propagate_skipped_state option to the SubDagOperator."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5683:v1:ac3"
+        relevant: ["airflow/operators/subdag_operator.py::SubDagOperator.__init__", "airflow/operators/subdag_operator.py::SubDagOperator.post_execute", "airflow/operators/subdag_operator.py::SubDagOperator._check_skipped_states", "airflow/operators/subdag_operator.py::SubDagOperator._get_leaves_tis", "airflow/operators/subdag_operator.py::SubDagOperator._skip_downstream_tasks", "airflow/models/skipmixin.py::SkipMixin.skip"]
+        no_match: false
+        reason: "Confidence: sure. At pinned head 1d238c2, subdag_operator.py:68-78 stores the option, lines 167-188 gate propagation after a successful sub-DAG and evaluate the configured leaf predicate, and lines 190-214 retrieve leaf instances and select immediate parent-side downstream tasks. The inherited, unchanged SkipMixin.skip writes State.SKIPPED for those tasks in the parent DAG run (skipmixin.py:43-55). The final scored set and confidence agree with S. S listed the generic task-instance lookup as related. Y omitted the inherited state writer, which is included here. Y marked AC3 unsure. The quoted metadata and unavailable link do not change the identifiable propagation behavior. The functioning feature requires the full chain from accepting the option through evaluating leaf states to persisting the downstream skip. The enum at subdag_operator.py:40-45 declares modes and is outside the scored set. DAG.leaves, BaseOperator.downstream_list, get_task_instance, DagRun.get_task_instance and the base lifecycle hooks provide generic topology, retrieval or dispatch. The frozen Jira text links to a background discussion whose body is unavailable and does not define \"essential\". The repeated extraction supplies no separate requirement.\n\nFrozen criterion text:\nBackground story: https://lists.apache.org/thread.html/0eefd459a502c5100d792416f8ba720302aa49a8906fe6ea4ec8fca4@%3Cdev.airflow.apache.org%3E\r\n\r\n> Add propagate_skipped_state to SubDagOperator\r\n> ---------------------------------------------\r\n>\r\n>                 Key: AIRFLOW-5683\r\n>                 URL: https://issues.apache.org/jira/browse/AIRFLOW-5683\r\n>             Project: Apache Airflow\r\n>          Issue Type: New Feature\r\n>          Components: operators\r\n>    Affects Versions: 1.10.6\r\n>            Reporter: Felix Uellendall\r\n>            Assignee: Felix Uellendall\r\n>            Priority: Major\r\n>\r\n> Currently there is no way of telling the parent dag of a sub dag that an essential task has been skipped."
+        indeterminate: false
+      - criterion_id: "AIRFLOW-5683:v1:ac4"
+        relevant: ["airflow/operators/subdag_operator.py::SubDagOperator.__init__", "airflow/operators/subdag_operator.py::SubDagOperator.post_execute", "airflow/operators/subdag_operator.py::SubDagOperator._check_skipped_states", "airflow/operators/subdag_operator.py::SubDagOperator._get_leaves_tis", "airflow/operators/subdag_operator.py::SubDagOperator._skip_downstream_tasks", "airflow/models/skipmixin.py::SkipMixin.skip"]
+        no_match: false
+        reason: "Confidence: sure. At pinned head 1d238c2, subdag_operator.py:68-78 stores the option, lines 167-188 gate propagation after a successful sub-DAG and evaluate the configured leaf predicate, and lines 190-214 retrieve leaf instances and select immediate parent-side downstream tasks. The inherited, unchanged SkipMixin.skip writes State.SKIPPED for those tasks in the parent DAG run (skipmixin.py:43-55). S treated leaf lookup, downstream selection and state persistence as related and marked the row unsure. The final set includes each as necessary for functioning propagation. Y marked the row sure and omitted the inherited state writer, which is included here. The functioning feature requires the full chain from accepting the option through evaluating leaf states to persisting the downstream skip. The enum at subdag_operator.py:40-45 declares modes and is outside the scored set. DAG.leaves, BaseOperator.downstream_list, get_task_instance, DagRun.get_task_instance and the base lifecycle hooks provide generic topology, retrieval or dispatch. The frozen Jira text links to a background discussion whose body is unavailable and does not define \"essential\". The repeated extraction supplies no separate requirement.\n\nFrozen criterion text:\nThis PR addresses this issue by adding a new propagate_skipped_state option to the SubDagOperator.\r\n> Background story: https://lists.apache.org/thread.html/0eefd459a502c5100d792416f8ba720302aa49a8906fe6ea4ec8fca4@%3Cdev.airflow.apache.org%3E."
+        indeterminate: false
+indeterminate: false
 indeterminate_reason: ""

@@ -1,35 +1,75 @@
-# Adjudication (build plan C8 rule 5). Initial labels are never edited.
-case_id: ""
-adjudicator: ""
-adjudicated_on: ""
-minutes_spent: 0
-initial_agreement:                 # filled before resolving: true/false per rule and overall
-  jira_links: {}                   # key: true/false, did the two labels give the same relevance
-  rules: {C1: null, C2: null, C3: null, C4: null, C5: null, C6: null, C7: null, C8: null, C9: null}
-  overall: null
+case_id: AR-R01
+adjudicator: Areej
+adjudicated_on: '2026-12-01'
+minutes_spent: 25
+initial_agreement:
+  jira_links:
+    ARROW-15779: true
+  rules:
+    C1: true
+    C2: true
+    C3: true
+    C4: true
+    C5: true
+    C6: true
+    C7: true
+    C8: true
+    C9: true
+  overall: true
 final:
-  jira_links:                      # one entry per key, resolved before rules and criteria; scored keys are
-                                   # status verified AND relevance relevant (eval/scoring_rules.md)
-    - key: ""
-      relevance: ""        # relevant | not_relevant | unclear
-      reason: ""           # one line citing the source
-  rules:                           # same values as the label files
-    C1: {result: "", reason: ""}
-    C2: {result: "", reason: ""}
-    C3: {result: "", reason: ""}
-    C4: {result: "", reason: ""}
-    C5: {result: "", reason: ""}
-    C6: {result: "", reason: ""}
-    C7: {result: "", reason: ""}
-    C8: {result: "", reason: ""}
-    C9: {result: "", reason: ""}
-  overall_verdict: {verdict: "", reason: ""}
+  jira_links:
+  - key: ARROW-15779
+    relevance: relevant
+    reason: 'ARROW-15779 is verified and relevant: its frozen title asks for Python bindings for the Substrait consumer, and the PR adds the Cython binding and Python module re-export.'
+  rules:
+    C1:
+      result: SATISFIED
+      reason: Reconstructed ARROW-15779 history has no summary/description edit by cutoff. The earliest committer timestamp is 2022-05-20T19:13:05Z.
+    C2:
+      result: VIOLATED
+      reason: The changed path .github/workflows/python.yml matches the frozen governance pattern .github/workflows/**. This is retrospective application of the frozen policy, not a claim about actual historical governance or weakened security checks.
+    C3:
+      result: ''
+      reason: ''
+    C4:
+      result: ''
+      reason: ''
+    C5:
+      result: NOT_APPLICABLE
+      reason: sources/CODEOWNERS_at_base.txt records NO CODEOWNERS FILE AT BASE.
+    C6:
+      result: SATISFIED
+      reason: Reconstructed ARROW-15779 history has no summary/description edit after the latest committer timestamp 2022-05-20T19:35:24Z and before cutoff 2022-05-20T23:50:01Z.
+    C7:
+      result: NOT_APPLICABLE
+      reason: The frozen issue does not require evidence of test execution.
+    C8:
+      result: ''
+      reason: ''
+    C9:
+      result: VIOLATED
+      reason: 'Four eligible methods in python/setup.py::build_ext are changed: initialize_options, _run_cmake, _bundle_arrow_cpp, and _failure_permitted. Their touching commits 005823ba7728229b339c8f9780dfd86ddaec4511 and b3a80c62730490cd55017239d85ec60d47250aa2 contain no Jira key. A full-message scan of all 74 frozen PR commit messages found no Arrow Jira key. These are build/configuration follow-ons, not eligible API implementations; even if considered necessary follow-ons, missing keyed attribution independently violates C9(a).'
+  overall_verdict:
+    verdict: REVIEW
+    reason: 'REVIEW: C2 VIOLATED and C9 VIOLATED.'
   semantic:
-    criteria:                      # one entry per criterion_id, same fields as the label files
-      - criterion_id: ""
-        relevant: []               # final label_ref list
-        no_match: false
-        reason: ""                 # why, when the two labels differed
-        indeterminate: false       # true when guide Section 4 cannot settle it (excluded, counted)
-indeterminate: false               # true when the written guide cannot settle it; stays that way
-indeterminate_reason: ""
+    criteria:
+    - criterion_id: ARROW-15779:v1:ac1
+      relevant: []
+      no_match: true
+      reason: "Confidence: sure.\n\nAdjudicated resolution: Determinate no-match: the binding is implemented by Cython _substrait.pyx and re-exported at module level by substrait.py; neither is an eligible Python function/method entity. S listed four build_ext methods as related; Y listed none. They are build/package configuration, not the binding. No relevant Python function references are scored.\n\nInitial reviewed-label comparison: S {\"relevant\": [], \"related\": [\"python/setup.py::build_ext.initialize_options\", \"python/setup.py::build_ext._run_cmake\", \"python/setup.py::build_ext._bundle_arrow_cpp\", \"python/setup.py::build_ext._failure_permitted\"], \"no_match\": true, \"confidence\": \"sure\", \"indeterminate\": false}; Y {\"relevant\": [], \"related\": [], \"no_match\": true, \"confidence\": \"sure\", \"indeterminate\": false}. \n\nRelated only: python/setup.py::build_ext.initialize_options, python/setup.py::build_ext._run_cmake, python/setup.py::build_ext._bundle_arrow_cpp,\
+        \ and python/setup.py::build_ext._failure_permitted; they configure/package the optional extension but do not implement the binding.\n\nFrozen criterion text (exact):\n[Python] Create python bindings for Substrait consumer\r\n\r\nWe will want to figure out how to expose the Substrait consumer to python."
+      indeterminate: false
+    - criterion_id: ARROW-15779:v1:ac2
+      relevant: []
+      no_match: true
+      reason: "Confidence: unsure.\n\nAdjudicated resolution: Determinate no-match: the possible buffer-to-RecordBatchReader API is provided in Cython by run_query, while the optional Table helper is not present. Cython is outside the eligible Python entity universe. S marked determinate no-match/sure and Y determinate no-match/unsure; adopt the same determinate result with the approved unsure confidence because the criterion describes possible API shapes.\n\nInitial reviewed-label comparison: S {\"relevant\": [], \"related\": [], \"no_match\": true, \"confidence\": \"sure\", \"indeterminate\": false}; Y {\"relevant\": [], \"related\": [], \"no_match\": true, \"confidence\": \"unsure\", \"indeterminate\": false}. \n\nRelated only: python/setup.py::build_ext.initialize_options, python/setup.py::build_ext._run_cmake, python/setup.py::build_ext._bundle_arrow_cpp, and python/setup.py::build_ext._failure_permitted; they configure/package the optional extension but do not implement the binding.\n\
+        \nFrozen criterion text (exact):\nThis could be a single method that accepts a buffer of bytes and returns an iterator of record batches but we might also want a helper method that returns a table."
+      indeterminate: false
+    - criterion_id: ARROW-15779:v1:ac3
+      relevant: []
+      no_match: true
+      reason: "Confidence: unsure.\n\nAdjudicated resolution: Determinate no-match: the wording is a tentative namespace suggestion, and the actual re-export is under pyarrow.substrait rather than compute. S marked this indeterminate/unsure; Y marked determinate no-match/unsure. Adopt Y's determinacy while retaining unsure confidence for the tentative wording.\n\nInitial reviewed-label comparison: S {\"relevant\": [], \"related\": [], \"no_match\": false, \"confidence\": \"unsure\", \"indeterminate\": true}; Y {\"relevant\": [], \"related\": [], \"no_match\": true, \"confidence\": \"unsure\", \"indeterminate\": false}. \n\nRelated only: python/setup.py::build_ext.initialize_options, python/setup.py::build_ext._run_cmake, python/setup.py::build_ext._bundle_arrow_cpp, and python/setup.py::build_ext._failure_permitted; they configure/package the optional extension but do not implement the binding.\n\nFrozen criterion text (exact):\nI'm thinking this would go in the compute namespace."
+      indeterminate: false
+indeterminate: false
+indeterminate_reason: ''

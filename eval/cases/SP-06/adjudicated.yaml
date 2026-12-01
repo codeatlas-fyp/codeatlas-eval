@@ -1,35 +1,510 @@
-# Adjudication (build plan C8 rule 5). Initial labels are never edited.
-case_id: ""
-adjudicator: ""
-adjudicated_on: ""
-minutes_spent: 0
-initial_agreement:                 # filled before resolving: true/false per rule and overall
-  jira_links: {}                   # key: true/false, did the two labels give the same relevance
-  rules: {C1: null, C2: null, C3: null, C4: null, C5: null, C6: null, C7: null, C8: null, C9: null}
-  overall: null
+# Adjudication. Original silver labels are preserved.
+case_id: SP-06
+adjudicator: Areej
+adjudicated_on: '2026-12-01'
+minutes_spent: 35
+initial_agreement:
+  jira_links:
+    SPARK-37405: true
+  rules:
+    C1: true
+    C2: true
+    C3: true
+    C4: true
+    C5: true
+    C6: true
+    C7: true
+    C8: true
+    C9: true
+  overall: true
 final:
-  jira_links:                      # one entry per key, resolved before rules and criteria; scored keys are
-                                   # status verified AND relevance relevant (eval/scoring_rules.md)
-    - key: ""
-      relevance: ""        # relevant | not_relevant | unclear
-      reason: ""           # one line citing the source
-  rules:                           # same values as the label files
-    C1: {result: "", reason: ""}
-    C2: {result: "", reason: ""}
-    C3: {result: "", reason: ""}
-    C4: {result: "", reason: ""}
-    C5: {result: "", reason: ""}
-    C6: {result: "", reason: ""}
-    C7: {result: "", reason: ""}
-    C8: {result: "", reason: ""}
-    C9: {result: "", reason: ""}
-  overall_verdict: {verdict: "", reason: ""}
+  jira_links:
+  - key: SPARK-37405
+    relevance: relevant
+    reason: Verified Jira SPARK-37405 directly names feature.pyi and feature.py, matching the stub removal and inline
+      annotations.
+  rules:
+    C1:
+      result: SATISFIED
+      reason: 'Reconstructed frozen Jira history through 2022-04-14T19:11:32+00:00 records no edit after first committer
+        time 2022-02-11T15:49:28+00:00. Earlier recorded edits: none.'
+    C2:
+      result: SATISFIED
+      reason: Frozen files.json paths (M python/pyspark/ml/feature.py, D python/pyspark/ml/feature.pyi) match none
+        of the effective_policy.yaml governance paths.
+    C3:
+      result: ''
+      reason: ''
+    C4:
+      result: ''
+      reason: ''
+    C5:
+      result: NOT_APPLICABLE
+      reason: Frozen CODEOWNERS_at_base.txt records NO CODEOWNERS FILE AT BASE.
+    C6:
+      result: SATISFIED
+      reason: Reconstructed frozen Jira history through 2022-04-14T19:11:32+00:00 records no edit after last committer
+        time 2022-04-14T13:48:31+00:00.
+    C7:
+      result: NOT_APPLICABLE
+      reason: The frozen Jira requirement does not require evidence of a test run.
+    C8:
+      result: ''
+      reason: ''
+    C9:
+      result: VIOLATED
+      reason: Eight concrete bodies changed, while 411 other semantic references have unchanged bodies. HashingTF.indexOf
+        (bc3b22c851), _BucketedRandomProjectionLSHParams.getBucketLength (bc3b22c851, 69834d2098), and ChiSqSelector.setParams
+        (cb28f909e8) illustrate the failed touching-commit key condition. All six keyed merges have zero qualifying
+        first-parent body changes. Full eight-entity attribution is in the AC1 reason.
+  overall_verdict:
+    verdict: REVIEW
+    reason: REVIEW because C9 is VIOLATED.
   semantic:
-    criteria:                      # one entry per criterion_id, same fields as the label files
-      - criterion_id: ""
-        relevant: []               # final label_ref list
-        no_match: false
-        reason: ""                 # why, when the two labels differed
-        indeterminate: false       # true when guide Section 4 cannot settle it (excluded, counted)
-indeterminate: false               # true when the written guide cannot settle it; stays that way
-indeterminate_reason: ""
+    criteria:
+    - criterion_id: SPARK-37405:v1:ac1
+      relevant:
+      - python/pyspark/ml/feature.py::Binarizer.__init__
+      - python/pyspark/ml/feature.py::Binarizer.setParams
+      - python/pyspark/ml/feature.py::Binarizer.setThreshold
+      - python/pyspark/ml/feature.py::Binarizer.setThresholds
+      - python/pyspark/ml/feature.py::Binarizer.setInputCol
+      - python/pyspark/ml/feature.py::Binarizer.setInputCols
+      - python/pyspark/ml/feature.py::Binarizer.setOutputCol
+      - python/pyspark/ml/feature.py::Binarizer.setOutputCols
+      - python/pyspark/ml/feature.py::_LSHParams.__init__
+      - python/pyspark/ml/feature.py::_LSHParams.getNumHashTables
+      - python/pyspark/ml/feature.py::_LSH.setNumHashTables
+      - python/pyspark/ml/feature.py::_LSH.setInputCol
+      - python/pyspark/ml/feature.py::_LSH.setOutputCol
+      - python/pyspark/ml/feature.py::_LSHModel.setInputCol
+      - python/pyspark/ml/feature.py::_LSHModel.setOutputCol
+      - python/pyspark/ml/feature.py::_LSHModel.approxNearestNeighbors
+      - python/pyspark/ml/feature.py::_LSHModel.approxSimilarityJoin
+      - python/pyspark/ml/feature.py::_BucketedRandomProjectionLSHParams.getBucketLength
+      - python/pyspark/ml/feature.py::BucketedRandomProjectionLSH.__init__
+      - python/pyspark/ml/feature.py::BucketedRandomProjectionLSH.setParams
+      - python/pyspark/ml/feature.py::BucketedRandomProjectionLSH.setBucketLength
+      - python/pyspark/ml/feature.py::BucketedRandomProjectionLSH.setSeed
+      - python/pyspark/ml/feature.py::BucketedRandomProjectionLSH._create_model
+      - python/pyspark/ml/feature.py::Bucketizer.__init__
+      - python/pyspark/ml/feature.py::Bucketizer.setParams
+      - python/pyspark/ml/feature.py::Bucketizer.setSplits
+      - python/pyspark/ml/feature.py::Bucketizer.getSplits
+      - python/pyspark/ml/feature.py::Bucketizer.setSplitsArray
+      - python/pyspark/ml/feature.py::Bucketizer.getSplitsArray
+      - python/pyspark/ml/feature.py::Bucketizer.setInputCol
+      - python/pyspark/ml/feature.py::Bucketizer.setInputCols
+      - python/pyspark/ml/feature.py::Bucketizer.setOutputCol
+      - python/pyspark/ml/feature.py::Bucketizer.setOutputCols
+      - python/pyspark/ml/feature.py::Bucketizer.setHandleInvalid
+      - python/pyspark/ml/feature.py::_CountVectorizerParams.__init__
+      - python/pyspark/ml/feature.py::_CountVectorizerParams.getMinTF
+      - python/pyspark/ml/feature.py::_CountVectorizerParams.getMinDF
+      - python/pyspark/ml/feature.py::_CountVectorizerParams.getMaxDF
+      - python/pyspark/ml/feature.py::_CountVectorizerParams.getVocabSize
+      - python/pyspark/ml/feature.py::_CountVectorizerParams.getBinary
+      - python/pyspark/ml/feature.py::CountVectorizer.__init__
+      - python/pyspark/ml/feature.py::CountVectorizer.setParams
+      - python/pyspark/ml/feature.py::CountVectorizer.setMinTF
+      - python/pyspark/ml/feature.py::CountVectorizer.setMinDF
+      - python/pyspark/ml/feature.py::CountVectorizer.setMaxDF
+      - python/pyspark/ml/feature.py::CountVectorizer.setVocabSize
+      - python/pyspark/ml/feature.py::CountVectorizer.setBinary
+      - python/pyspark/ml/feature.py::CountVectorizer.setInputCol
+      - python/pyspark/ml/feature.py::CountVectorizer.setOutputCol
+      - python/pyspark/ml/feature.py::CountVectorizer._create_model
+      - python/pyspark/ml/feature.py::CountVectorizerModel.setInputCol
+      - python/pyspark/ml/feature.py::CountVectorizerModel.setOutputCol
+      - python/pyspark/ml/feature.py::CountVectorizerModel.from_vocabulary
+      - python/pyspark/ml/feature.py::CountVectorizerModel.vocabulary
+      - python/pyspark/ml/feature.py::CountVectorizerModel.setMinTF
+      - python/pyspark/ml/feature.py::CountVectorizerModel.setBinary
+      - python/pyspark/ml/feature.py::DCT.__init__
+      - python/pyspark/ml/feature.py::DCT.setParams
+      - python/pyspark/ml/feature.py::DCT.setInverse
+      - python/pyspark/ml/feature.py::DCT.getInverse
+      - python/pyspark/ml/feature.py::DCT.setInputCol
+      - python/pyspark/ml/feature.py::DCT.setOutputCol
+      - python/pyspark/ml/feature.py::ElementwiseProduct.__init__
+      - python/pyspark/ml/feature.py::ElementwiseProduct.setParams
+      - python/pyspark/ml/feature.py::ElementwiseProduct.setScalingVec
+      - python/pyspark/ml/feature.py::ElementwiseProduct.getScalingVec
+      - python/pyspark/ml/feature.py::ElementwiseProduct.setInputCol
+      - python/pyspark/ml/feature.py::ElementwiseProduct.setOutputCol
+      - python/pyspark/ml/feature.py::FeatureHasher.__init__
+      - python/pyspark/ml/feature.py::FeatureHasher.setParams
+      - python/pyspark/ml/feature.py::FeatureHasher.setCategoricalCols
+      - python/pyspark/ml/feature.py::FeatureHasher.getCategoricalCols
+      - python/pyspark/ml/feature.py::FeatureHasher.setInputCols
+      - python/pyspark/ml/feature.py::FeatureHasher.setOutputCol
+      - python/pyspark/ml/feature.py::FeatureHasher.setNumFeatures
+      - python/pyspark/ml/feature.py::HashingTF.__init__
+      - python/pyspark/ml/feature.py::HashingTF.setParams
+      - python/pyspark/ml/feature.py::HashingTF.setBinary
+      - python/pyspark/ml/feature.py::HashingTF.getBinary
+      - python/pyspark/ml/feature.py::HashingTF.setInputCol
+      - python/pyspark/ml/feature.py::HashingTF.setOutputCol
+      - python/pyspark/ml/feature.py::HashingTF.setNumFeatures
+      - python/pyspark/ml/feature.py::HashingTF.indexOf
+      - python/pyspark/ml/feature.py::_IDFParams.getMinDocFreq
+      - python/pyspark/ml/feature.py::_IDFParams.__init__
+      - python/pyspark/ml/feature.py::IDF.__init__
+      - python/pyspark/ml/feature.py::IDF.setParams
+      - python/pyspark/ml/feature.py::IDF.setMinDocFreq
+      - python/pyspark/ml/feature.py::IDF.setInputCol
+      - python/pyspark/ml/feature.py::IDF.setOutputCol
+      - python/pyspark/ml/feature.py::IDF._create_model
+      - python/pyspark/ml/feature.py::IDFModel.setInputCol
+      - python/pyspark/ml/feature.py::IDFModel.setOutputCol
+      - python/pyspark/ml/feature.py::IDFModel.idf
+      - python/pyspark/ml/feature.py::IDFModel.docFreq
+      - python/pyspark/ml/feature.py::IDFModel.numDocs
+      - python/pyspark/ml/feature.py::_ImputerParams.__init__
+      - python/pyspark/ml/feature.py::_ImputerParams.getStrategy
+      - python/pyspark/ml/feature.py::_ImputerParams.getMissingValue
+      - python/pyspark/ml/feature.py::Imputer.__init__
+      - python/pyspark/ml/feature.py::Imputer.setParams
+      - python/pyspark/ml/feature.py::Imputer.setStrategy
+      - python/pyspark/ml/feature.py::Imputer.setMissingValue
+      - python/pyspark/ml/feature.py::Imputer.setInputCols
+      - python/pyspark/ml/feature.py::Imputer.setOutputCols
+      - python/pyspark/ml/feature.py::Imputer.setInputCol
+      - python/pyspark/ml/feature.py::Imputer.setOutputCol
+      - python/pyspark/ml/feature.py::Imputer.setRelativeError
+      - python/pyspark/ml/feature.py::Imputer._create_model
+      - python/pyspark/ml/feature.py::ImputerModel.setInputCols
+      - python/pyspark/ml/feature.py::ImputerModel.setOutputCols
+      - python/pyspark/ml/feature.py::ImputerModel.setInputCol
+      - python/pyspark/ml/feature.py::ImputerModel.setOutputCol
+      - python/pyspark/ml/feature.py::ImputerModel.surrogateDF
+      - python/pyspark/ml/feature.py::Interaction.__init__
+      - python/pyspark/ml/feature.py::Interaction.setParams
+      - python/pyspark/ml/feature.py::Interaction.setInputCols
+      - python/pyspark/ml/feature.py::Interaction.setOutputCol
+      - python/pyspark/ml/feature.py::MaxAbsScaler.__init__
+      - python/pyspark/ml/feature.py::MaxAbsScaler.setParams
+      - python/pyspark/ml/feature.py::MaxAbsScaler.setInputCol
+      - python/pyspark/ml/feature.py::MaxAbsScaler.setOutputCol
+      - python/pyspark/ml/feature.py::MaxAbsScaler._create_model
+      - python/pyspark/ml/feature.py::MaxAbsScalerModel.setInputCol
+      - python/pyspark/ml/feature.py::MaxAbsScalerModel.setOutputCol
+      - python/pyspark/ml/feature.py::MaxAbsScalerModel.maxAbs
+      - python/pyspark/ml/feature.py::MinHashLSH.__init__
+      - python/pyspark/ml/feature.py::MinHashLSH.setParams
+      - python/pyspark/ml/feature.py::MinHashLSH.setSeed
+      - python/pyspark/ml/feature.py::MinHashLSH._create_model
+      - python/pyspark/ml/feature.py::_MinMaxScalerParams.__init__
+      - python/pyspark/ml/feature.py::_MinMaxScalerParams.getMin
+      - python/pyspark/ml/feature.py::_MinMaxScalerParams.getMax
+      - python/pyspark/ml/feature.py::MinMaxScaler.__init__
+      - python/pyspark/ml/feature.py::MinMaxScaler.setParams
+      - python/pyspark/ml/feature.py::MinMaxScaler.setMin
+      - python/pyspark/ml/feature.py::MinMaxScaler.setMax
+      - python/pyspark/ml/feature.py::MinMaxScaler.setInputCol
+      - python/pyspark/ml/feature.py::MinMaxScaler.setOutputCol
+      - python/pyspark/ml/feature.py::MinMaxScaler._create_model
+      - python/pyspark/ml/feature.py::MinMaxScalerModel.setInputCol
+      - python/pyspark/ml/feature.py::MinMaxScalerModel.setOutputCol
+      - python/pyspark/ml/feature.py::MinMaxScalerModel.setMin
+      - python/pyspark/ml/feature.py::MinMaxScalerModel.setMax
+      - python/pyspark/ml/feature.py::MinMaxScalerModel.originalMin
+      - python/pyspark/ml/feature.py::MinMaxScalerModel.originalMax
+      - python/pyspark/ml/feature.py::NGram.__init__
+      - python/pyspark/ml/feature.py::NGram.setParams
+      - python/pyspark/ml/feature.py::NGram.setN
+      - python/pyspark/ml/feature.py::NGram.getN
+      - python/pyspark/ml/feature.py::NGram.setInputCol
+      - python/pyspark/ml/feature.py::NGram.setOutputCol
+      - python/pyspark/ml/feature.py::Normalizer.__init__
+      - python/pyspark/ml/feature.py::Normalizer.setParams
+      - python/pyspark/ml/feature.py::Normalizer.setP
+      - python/pyspark/ml/feature.py::Normalizer.getP
+      - python/pyspark/ml/feature.py::Normalizer.setInputCol
+      - python/pyspark/ml/feature.py::Normalizer.setOutputCol
+      - python/pyspark/ml/feature.py::_OneHotEncoderParams.__init__
+      - python/pyspark/ml/feature.py::_OneHotEncoderParams.getDropLast
+      - python/pyspark/ml/feature.py::OneHotEncoder.__init__
+      - python/pyspark/ml/feature.py::OneHotEncoder.setParams
+      - python/pyspark/ml/feature.py::OneHotEncoder.setDropLast
+      - python/pyspark/ml/feature.py::OneHotEncoder.setInputCols
+      - python/pyspark/ml/feature.py::OneHotEncoder.setOutputCols
+      - python/pyspark/ml/feature.py::OneHotEncoder.setHandleInvalid
+      - python/pyspark/ml/feature.py::OneHotEncoder.setInputCol
+      - python/pyspark/ml/feature.py::OneHotEncoder.setOutputCol
+      - python/pyspark/ml/feature.py::OneHotEncoder._create_model
+      - python/pyspark/ml/feature.py::OneHotEncoderModel.setDropLast
+      - python/pyspark/ml/feature.py::OneHotEncoderModel.setInputCols
+      - python/pyspark/ml/feature.py::OneHotEncoderModel.setOutputCols
+      - python/pyspark/ml/feature.py::OneHotEncoderModel.setInputCol
+      - python/pyspark/ml/feature.py::OneHotEncoderModel.setOutputCol
+      - python/pyspark/ml/feature.py::OneHotEncoderModel.setHandleInvalid
+      - python/pyspark/ml/feature.py::OneHotEncoderModel.categorySizes
+      - python/pyspark/ml/feature.py::PolynomialExpansion.__init__
+      - python/pyspark/ml/feature.py::PolynomialExpansion.setParams
+      - python/pyspark/ml/feature.py::PolynomialExpansion.setDegree
+      - python/pyspark/ml/feature.py::PolynomialExpansion.getDegree
+      - python/pyspark/ml/feature.py::PolynomialExpansion.setInputCol
+      - python/pyspark/ml/feature.py::PolynomialExpansion.setOutputCol
+      - python/pyspark/ml/feature.py::QuantileDiscretizer.__init__
+      - python/pyspark/ml/feature.py::QuantileDiscretizer.setParams
+      - python/pyspark/ml/feature.py::QuantileDiscretizer.setNumBuckets
+      - python/pyspark/ml/feature.py::QuantileDiscretizer.getNumBuckets
+      - python/pyspark/ml/feature.py::QuantileDiscretizer.setNumBucketsArray
+      - python/pyspark/ml/feature.py::QuantileDiscretizer.getNumBucketsArray
+      - python/pyspark/ml/feature.py::QuantileDiscretizer.setRelativeError
+      - python/pyspark/ml/feature.py::QuantileDiscretizer.setInputCol
+      - python/pyspark/ml/feature.py::QuantileDiscretizer.setInputCols
+      - python/pyspark/ml/feature.py::QuantileDiscretizer.setOutputCol
+      - python/pyspark/ml/feature.py::QuantileDiscretizer.setOutputCols
+      - python/pyspark/ml/feature.py::QuantileDiscretizer.setHandleInvalid
+      - python/pyspark/ml/feature.py::QuantileDiscretizer._create_model
+      - python/pyspark/ml/feature.py::_RobustScalerParams.__init__
+      - python/pyspark/ml/feature.py::_RobustScalerParams.getLower
+      - python/pyspark/ml/feature.py::_RobustScalerParams.getUpper
+      - python/pyspark/ml/feature.py::_RobustScalerParams.getWithCentering
+      - python/pyspark/ml/feature.py::_RobustScalerParams.getWithScaling
+      - python/pyspark/ml/feature.py::RobustScaler.__init__
+      - python/pyspark/ml/feature.py::RobustScaler.setParams
+      - python/pyspark/ml/feature.py::RobustScaler.setLower
+      - python/pyspark/ml/feature.py::RobustScaler.setUpper
+      - python/pyspark/ml/feature.py::RobustScaler.setWithCentering
+      - python/pyspark/ml/feature.py::RobustScaler.setWithScaling
+      - python/pyspark/ml/feature.py::RobustScaler.setInputCol
+      - python/pyspark/ml/feature.py::RobustScaler.setOutputCol
+      - python/pyspark/ml/feature.py::RobustScaler.setRelativeError
+      - python/pyspark/ml/feature.py::RobustScaler._create_model
+      - python/pyspark/ml/feature.py::RobustScalerModel.setInputCol
+      - python/pyspark/ml/feature.py::RobustScalerModel.setOutputCol
+      - python/pyspark/ml/feature.py::RobustScalerModel.median
+      - python/pyspark/ml/feature.py::RobustScalerModel.range
+      - python/pyspark/ml/feature.py::RegexTokenizer.__init__
+      - python/pyspark/ml/feature.py::RegexTokenizer.setParams
+      - python/pyspark/ml/feature.py::RegexTokenizer.setMinTokenLength
+      - python/pyspark/ml/feature.py::RegexTokenizer.getMinTokenLength
+      - python/pyspark/ml/feature.py::RegexTokenizer.setGaps
+      - python/pyspark/ml/feature.py::RegexTokenizer.getGaps
+      - python/pyspark/ml/feature.py::RegexTokenizer.setPattern
+      - python/pyspark/ml/feature.py::RegexTokenizer.getPattern
+      - python/pyspark/ml/feature.py::RegexTokenizer.setToLowercase
+      - python/pyspark/ml/feature.py::RegexTokenizer.getToLowercase
+      - python/pyspark/ml/feature.py::RegexTokenizer.setInputCol
+      - python/pyspark/ml/feature.py::RegexTokenizer.setOutputCol
+      - python/pyspark/ml/feature.py::SQLTransformer.__init__
+      - python/pyspark/ml/feature.py::SQLTransformer.setParams
+      - python/pyspark/ml/feature.py::SQLTransformer.setStatement
+      - python/pyspark/ml/feature.py::SQLTransformer.getStatement
+      - python/pyspark/ml/feature.py::_StandardScalerParams.__init__
+      - python/pyspark/ml/feature.py::_StandardScalerParams.getWithMean
+      - python/pyspark/ml/feature.py::_StandardScalerParams.getWithStd
+      - python/pyspark/ml/feature.py::StandardScaler.__init__
+      - python/pyspark/ml/feature.py::StandardScaler.setParams
+      - python/pyspark/ml/feature.py::StandardScaler.setWithMean
+      - python/pyspark/ml/feature.py::StandardScaler.setWithStd
+      - python/pyspark/ml/feature.py::StandardScaler.setInputCol
+      - python/pyspark/ml/feature.py::StandardScaler.setOutputCol
+      - python/pyspark/ml/feature.py::StandardScaler._create_model
+      - python/pyspark/ml/feature.py::StandardScalerModel.setInputCol
+      - python/pyspark/ml/feature.py::StandardScalerModel.setOutputCol
+      - python/pyspark/ml/feature.py::StandardScalerModel.std
+      - python/pyspark/ml/feature.py::StandardScalerModel.mean
+      - python/pyspark/ml/feature.py::_StringIndexerParams.__init__
+      - python/pyspark/ml/feature.py::_StringIndexerParams.getStringOrderType
+      - python/pyspark/ml/feature.py::StringIndexer.__init__
+      - python/pyspark/ml/feature.py::StringIndexer.setParams
+      - python/pyspark/ml/feature.py::StringIndexer._create_model
+      - python/pyspark/ml/feature.py::StringIndexer.setStringOrderType
+      - python/pyspark/ml/feature.py::StringIndexer.setInputCol
+      - python/pyspark/ml/feature.py::StringIndexer.setInputCols
+      - python/pyspark/ml/feature.py::StringIndexer.setOutputCol
+      - python/pyspark/ml/feature.py::StringIndexer.setOutputCols
+      - python/pyspark/ml/feature.py::StringIndexer.setHandleInvalid
+      - python/pyspark/ml/feature.py::StringIndexerModel.setInputCol
+      - python/pyspark/ml/feature.py::StringIndexerModel.setInputCols
+      - python/pyspark/ml/feature.py::StringIndexerModel.setOutputCol
+      - python/pyspark/ml/feature.py::StringIndexerModel.setOutputCols
+      - python/pyspark/ml/feature.py::StringIndexerModel.setHandleInvalid
+      - python/pyspark/ml/feature.py::StringIndexerModel.from_labels
+      - python/pyspark/ml/feature.py::StringIndexerModel.from_arrays_of_labels
+      - python/pyspark/ml/feature.py::StringIndexerModel.labels
+      - python/pyspark/ml/feature.py::StringIndexerModel.labelsArray
+      - python/pyspark/ml/feature.py::IndexToString.__init__
+      - python/pyspark/ml/feature.py::IndexToString.setParams
+      - python/pyspark/ml/feature.py::IndexToString.setLabels
+      - python/pyspark/ml/feature.py::IndexToString.getLabels
+      - python/pyspark/ml/feature.py::IndexToString.setInputCol
+      - python/pyspark/ml/feature.py::IndexToString.setOutputCol
+      - python/pyspark/ml/feature.py::StopWordsRemover.__init__
+      - python/pyspark/ml/feature.py::StopWordsRemover.setParams
+      - python/pyspark/ml/feature.py::StopWordsRemover.setStopWords
+      - python/pyspark/ml/feature.py::StopWordsRemover.getStopWords
+      - python/pyspark/ml/feature.py::StopWordsRemover.setCaseSensitive
+      - python/pyspark/ml/feature.py::StopWordsRemover.getCaseSensitive
+      - python/pyspark/ml/feature.py::StopWordsRemover.setLocale
+      - python/pyspark/ml/feature.py::StopWordsRemover.getLocale
+      - python/pyspark/ml/feature.py::StopWordsRemover.setInputCol
+      - python/pyspark/ml/feature.py::StopWordsRemover.setOutputCol
+      - python/pyspark/ml/feature.py::StopWordsRemover.setInputCols
+      - python/pyspark/ml/feature.py::StopWordsRemover.setOutputCols
+      - python/pyspark/ml/feature.py::StopWordsRemover.loadDefaultStopWords
+      - python/pyspark/ml/feature.py::Tokenizer.__init__
+      - python/pyspark/ml/feature.py::Tokenizer.setParams
+      - python/pyspark/ml/feature.py::Tokenizer.setInputCol
+      - python/pyspark/ml/feature.py::Tokenizer.setOutputCol
+      - python/pyspark/ml/feature.py::VectorAssembler.__init__
+      - python/pyspark/ml/feature.py::VectorAssembler.setParams
+      - python/pyspark/ml/feature.py::VectorAssembler.setInputCols
+      - python/pyspark/ml/feature.py::VectorAssembler.setOutputCol
+      - python/pyspark/ml/feature.py::VectorAssembler.setHandleInvalid
+      - python/pyspark/ml/feature.py::_VectorIndexerParams.__init__
+      - python/pyspark/ml/feature.py::_VectorIndexerParams.getMaxCategories
+      - python/pyspark/ml/feature.py::VectorIndexer.__init__
+      - python/pyspark/ml/feature.py::VectorIndexer.setParams
+      - python/pyspark/ml/feature.py::VectorIndexer.setMaxCategories
+      - python/pyspark/ml/feature.py::VectorIndexer.setInputCol
+      - python/pyspark/ml/feature.py::VectorIndexer.setOutputCol
+      - python/pyspark/ml/feature.py::VectorIndexer.setHandleInvalid
+      - python/pyspark/ml/feature.py::VectorIndexer._create_model
+      - python/pyspark/ml/feature.py::VectorIndexerModel.setInputCol
+      - python/pyspark/ml/feature.py::VectorIndexerModel.setOutputCol
+      - python/pyspark/ml/feature.py::VectorIndexerModel.numFeatures
+      - python/pyspark/ml/feature.py::VectorIndexerModel.categoryMaps
+      - python/pyspark/ml/feature.py::VectorSlicer.__init__
+      - python/pyspark/ml/feature.py::VectorSlicer.setParams
+      - python/pyspark/ml/feature.py::VectorSlicer.setIndices
+      - python/pyspark/ml/feature.py::VectorSlicer.getIndices
+      - python/pyspark/ml/feature.py::VectorSlicer.setNames
+      - python/pyspark/ml/feature.py::VectorSlicer.getNames
+      - python/pyspark/ml/feature.py::VectorSlicer.setInputCol
+      - python/pyspark/ml/feature.py::VectorSlicer.setOutputCol
+      - python/pyspark/ml/feature.py::_Word2VecParams.__init__
+      - python/pyspark/ml/feature.py::_Word2VecParams.getVectorSize
+      - python/pyspark/ml/feature.py::_Word2VecParams.getNumPartitions
+      - python/pyspark/ml/feature.py::_Word2VecParams.getMinCount
+      - python/pyspark/ml/feature.py::_Word2VecParams.getWindowSize
+      - python/pyspark/ml/feature.py::_Word2VecParams.getMaxSentenceLength
+      - python/pyspark/ml/feature.py::Word2Vec.__init__
+      - python/pyspark/ml/feature.py::Word2Vec.setParams
+      - python/pyspark/ml/feature.py::Word2Vec.setVectorSize
+      - python/pyspark/ml/feature.py::Word2Vec.setNumPartitions
+      - python/pyspark/ml/feature.py::Word2Vec.setMinCount
+      - python/pyspark/ml/feature.py::Word2Vec.setWindowSize
+      - python/pyspark/ml/feature.py::Word2Vec.setMaxSentenceLength
+      - python/pyspark/ml/feature.py::Word2Vec.setMaxIter
+      - python/pyspark/ml/feature.py::Word2Vec.setInputCol
+      - python/pyspark/ml/feature.py::Word2Vec.setOutputCol
+      - python/pyspark/ml/feature.py::Word2Vec.setSeed
+      - python/pyspark/ml/feature.py::Word2Vec.setStepSize
+      - python/pyspark/ml/feature.py::Word2Vec._create_model
+      - python/pyspark/ml/feature.py::Word2VecModel.getVectors
+      - python/pyspark/ml/feature.py::Word2VecModel.setInputCol
+      - python/pyspark/ml/feature.py::Word2VecModel.setOutputCol
+      - python/pyspark/ml/feature.py::Word2VecModel.findSynonyms
+      - python/pyspark/ml/feature.py::Word2VecModel.findSynonymsArray
+      - python/pyspark/ml/feature.py::_PCAParams.getK
+      - python/pyspark/ml/feature.py::PCA.__init__
+      - python/pyspark/ml/feature.py::PCA.setParams
+      - python/pyspark/ml/feature.py::PCA.setK
+      - python/pyspark/ml/feature.py::PCA.setInputCol
+      - python/pyspark/ml/feature.py::PCA.setOutputCol
+      - python/pyspark/ml/feature.py::PCA._create_model
+      - python/pyspark/ml/feature.py::PCAModel.setInputCol
+      - python/pyspark/ml/feature.py::PCAModel.setOutputCol
+      - python/pyspark/ml/feature.py::PCAModel.pc
+      - python/pyspark/ml/feature.py::PCAModel.explainedVariance
+      - python/pyspark/ml/feature.py::_RFormulaParams.__init__
+      - python/pyspark/ml/feature.py::_RFormulaParams.getFormula
+      - python/pyspark/ml/feature.py::_RFormulaParams.getForceIndexLabel
+      - python/pyspark/ml/feature.py::_RFormulaParams.getStringIndexerOrderType
+      - python/pyspark/ml/feature.py::RFormula.__init__
+      - python/pyspark/ml/feature.py::RFormula.setParams
+      - python/pyspark/ml/feature.py::RFormula.setFormula
+      - python/pyspark/ml/feature.py::RFormula.setForceIndexLabel
+      - python/pyspark/ml/feature.py::RFormula.setStringIndexerOrderType
+      - python/pyspark/ml/feature.py::RFormula.setFeaturesCol
+      - python/pyspark/ml/feature.py::RFormula.setLabelCol
+      - python/pyspark/ml/feature.py::RFormula.setHandleInvalid
+      - python/pyspark/ml/feature.py::RFormula._create_model
+      - python/pyspark/ml/feature.py::RFormula.__str__
+      - python/pyspark/ml/feature.py::RFormulaModel.__str__
+      - python/pyspark/ml/feature.py::_SelectorParams.__init__
+      - python/pyspark/ml/feature.py::_SelectorParams.getSelectorType
+      - python/pyspark/ml/feature.py::_SelectorParams.getNumTopFeatures
+      - python/pyspark/ml/feature.py::_SelectorParams.getPercentile
+      - python/pyspark/ml/feature.py::_SelectorParams.getFpr
+      - python/pyspark/ml/feature.py::_SelectorParams.getFdr
+      - python/pyspark/ml/feature.py::_SelectorParams.getFwe
+      - python/pyspark/ml/feature.py::_Selector.setSelectorType
+      - python/pyspark/ml/feature.py::_Selector.setNumTopFeatures
+      - python/pyspark/ml/feature.py::_Selector.setPercentile
+      - python/pyspark/ml/feature.py::_Selector.setFpr
+      - python/pyspark/ml/feature.py::_Selector.setFdr
+      - python/pyspark/ml/feature.py::_Selector.setFwe
+      - python/pyspark/ml/feature.py::_Selector.setFeaturesCol
+      - python/pyspark/ml/feature.py::_Selector.setOutputCol
+      - python/pyspark/ml/feature.py::_Selector.setLabelCol
+      - python/pyspark/ml/feature.py::_SelectorModel.setFeaturesCol
+      - python/pyspark/ml/feature.py::_SelectorModel.setOutputCol
+      - python/pyspark/ml/feature.py::_SelectorModel.selectedFeatures
+      - python/pyspark/ml/feature.py::ChiSqSelector.__init__
+      - python/pyspark/ml/feature.py::ChiSqSelector.setParams
+      - python/pyspark/ml/feature.py::ChiSqSelector._create_model
+      - python/pyspark/ml/feature.py::VectorSizeHint.__init__
+      - python/pyspark/ml/feature.py::VectorSizeHint.setParams
+      - python/pyspark/ml/feature.py::VectorSizeHint.getSize
+      - python/pyspark/ml/feature.py::VectorSizeHint.setSize
+      - python/pyspark/ml/feature.py::VectorSizeHint.setInputCol
+      - python/pyspark/ml/feature.py::VectorSizeHint.setHandleInvalid
+      - python/pyspark/ml/feature.py::_VarianceThresholdSelectorParams.getVarianceThreshold
+      - python/pyspark/ml/feature.py::VarianceThresholdSelector.__init__
+      - python/pyspark/ml/feature.py::VarianceThresholdSelector.setParams
+      - python/pyspark/ml/feature.py::VarianceThresholdSelector.setVarianceThreshold
+      - python/pyspark/ml/feature.py::VarianceThresholdSelector.setFeaturesCol
+      - python/pyspark/ml/feature.py::VarianceThresholdSelector.setOutputCol
+      - python/pyspark/ml/feature.py::VarianceThresholdSelector._create_model
+      - python/pyspark/ml/feature.py::VarianceThresholdSelectorModel.setFeaturesCol
+      - python/pyspark/ml/feature.py::VarianceThresholdSelectorModel.setOutputCol
+      - python/pyspark/ml/feature.py::VarianceThresholdSelectorModel.selectedFeatures
+      - python/pyspark/ml/feature.py::_UnivariateFeatureSelectorParams.__init__
+      - python/pyspark/ml/feature.py::_UnivariateFeatureSelectorParams.getFeatureType
+      - python/pyspark/ml/feature.py::_UnivariateFeatureSelectorParams.getLabelType
+      - python/pyspark/ml/feature.py::_UnivariateFeatureSelectorParams.getSelectionMode
+      - python/pyspark/ml/feature.py::_UnivariateFeatureSelectorParams.getSelectionThreshold
+      - python/pyspark/ml/feature.py::UnivariateFeatureSelector.__init__
+      - python/pyspark/ml/feature.py::UnivariateFeatureSelector.setParams
+      - python/pyspark/ml/feature.py::UnivariateFeatureSelector.setFeatureType
+      - python/pyspark/ml/feature.py::UnivariateFeatureSelector.setLabelType
+      - python/pyspark/ml/feature.py::UnivariateFeatureSelector.setSelectionMode
+      - python/pyspark/ml/feature.py::UnivariateFeatureSelector.setSelectionThreshold
+      - python/pyspark/ml/feature.py::UnivariateFeatureSelector.setFeaturesCol
+      - python/pyspark/ml/feature.py::UnivariateFeatureSelector.setOutputCol
+      - python/pyspark/ml/feature.py::UnivariateFeatureSelector.setLabelCol
+      - python/pyspark/ml/feature.py::UnivariateFeatureSelector._create_model
+      - python/pyspark/ml/feature.py::UnivariateFeatureSelectorModel.setFeaturesCol
+      - python/pyspark/ml/feature.py::UnivariateFeatureSelectorModel.setOutputCol
+      - python/pyspark/ml/feature.py::UnivariateFeatureSelectorModel.selectedFeatures
+      no_match: false
+      reason: "Confidence: unsure. Both reviewed labels selected these 419 AST-verified inline typing references.\
+        \ Of these, 413 have same-name declarations in the deleted base stub. Six without a same-name stub are retained\
+        \ under the module-wide inline-typing interpretation: python/pyspark/ml/feature.py::BucketedRandomProjectionLSH._create_model,\
+        \ python/pyspark/ml/feature.py::_ImputerParams.__init__, python/pyspark/ml/feature.py::MinHashLSH._create_model,\
+        \ python/pyspark/ml/feature.py::StringIndexerModel.labelsArray, python/pyspark/ml/feature.py::RFormula.__str__,\
+        \ python/pyspark/ml/feature.py::RFormulaModel.__str__. A strict stub-member reading would retain 413.\n\n\
+        C9 evidence: 411 of the 419 have unchanged concrete bodies. The eight actual body changes include one cast,\
+        \ five assertions and two selector docstring edits. The selectors are semantically relevant for their inline\
+        \ annotations. Actual touching commits by reference:\n- python/pyspark/ml/feature.py::_BucketedRandomProjectionLSHParams.getBucketLength:\
+        \ bc3b22c851b6a744aa3976c257b1542a80a19794, 69834d20981b76f5dead3349d478cdcf9da06ae8\n- python/pyspark/ml/feature.py::CountVectorizerModel.from_vocabulary:\
+        \ bc3b22c851b6a744aa3976c257b1542a80a19794\n- python/pyspark/ml/feature.py::HashingTF.indexOf: bc3b22c851b6a744aa3976c257b1542a80a19794\n\
+        - python/pyspark/ml/feature.py::StringIndexerModel.from_labels: bc3b22c851b6a744aa3976c257b1542a80a19794\n\
+        - python/pyspark/ml/feature.py::StringIndexerModel.from_arrays_of_labels: bc3b22c851b6a744aa3976c257b1542a80a19794\n\
+        - python/pyspark/ml/feature.py::Word2VecModel.findSynonymsArray: bc3b22c851b6a744aa3976c257b1542a80a19794\n\
+        - python/pyspark/ml/feature.py::ChiSqSelector.setParams: cb28f909e8b34f452ce84b2c9489d5ec4ed0523d\n- python/pyspark/ml/feature.py::UnivariateFeatureSelector.setParams:\
+        \ cb28f909e8b34f452ce84b2c9489d5ec4ed0523d\n\nNone of those commits contains a matching Jira key. The six\
+        \ keyed merges (0dbc21586e741b04b1f69ac8ab22e6237de68f0f, a442046a138d65026aead5ad57915e579951a3f4, 6149e86be874f26dbb3c2e56344a3692965e2e52,\
+        \ 7ee23b219482e1c17a9f187a5052ccbebac914de, 0ac556abf3b24562d8c875d2926cb001b86c2bf6, 76051887109fe4ce4d4053ae27aeb9f259b6cfca)\
+        \ have zero qualifying first-parent body changes. Second-parent differences reflect changes already present\
+        \ in the feature branch.\n\nFrozen criterion text:\nInline type hints for python/pyspark/ml/feature.py\r\
+        \n\r\nInline type hints from python/pyspark/ml/feature.pyi to python/pyspark/ml/feature.py."
+      indeterminate: false
+indeterminate: false
+indeterminate_reason: ''

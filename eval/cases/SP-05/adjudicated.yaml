@@ -1,35 +1,76 @@
-# Adjudication (build plan C8 rule 5). Initial labels are never edited.
-case_id: ""
-adjudicator: ""
-adjudicated_on: ""
-minutes_spent: 0
-initial_agreement:                 # filled before resolving: true/false per rule and overall
-  jira_links: {}                   # key: true/false, did the two labels give the same relevance
-  rules: {C1: null, C2: null, C3: null, C4: null, C5: null, C6: null, C7: null, C8: null, C9: null}
-  overall: null
+# Adjudication. Original silver labels are preserved.
+case_id: SP-05
+adjudicator: Areej
+adjudicated_on: '2026-12-01'
+minutes_spent: 15
+initial_agreement:
+  jira_links:
+    SPARK-38854: true
+  rules:
+    C1: true
+    C2: true
+    C3: true
+    C4: true
+    C5: true
+    C6: true
+    C7: true
+    C8: true
+    C9: true
+  overall: true
 final:
-  jira_links:                      # one entry per key, resolved before rules and criteria; scored keys are
-                                   # status verified AND relevance relevant (eval/scoring_rules.md)
-    - key: ""
-      relevance: ""        # relevant | not_relevant | unclear
-      reason: ""           # one line citing the source
-  rules:                           # same values as the label files
-    C1: {result: "", reason: ""}
-    C2: {result: "", reason: ""}
-    C3: {result: "", reason: ""}
-    C4: {result: "", reason: ""}
-    C5: {result: "", reason: ""}
-    C6: {result: "", reason: ""}
-    C7: {result: "", reason: ""}
-    C8: {result: "", reason: ""}
-    C9: {result: "", reason: ""}
-  overall_verdict: {verdict: "", reason: ""}
+  jira_links:
+  - key: SPARK-38854
+    relevance: relevant
+    reason: Verified Jira SPARK-38854 requests StatCounter test coverage, matching the frozen test-only diff.
+  rules:
+    C1:
+      result: SATISFIED
+      reason: 'Reconstructed frozen Jira history through 2022-04-12T11:41:11+00:00 records no edit after first committer
+        time 2022-04-11T14:42:02+00:00. Earlier recorded edits: [(datetime.datetime(2022, 4, 11, 7, 39, 44, 706000,
+        tzinfo=datetime.timezone.utc), ''description'')].'
+    C2:
+      result: SATISFIED
+      reason: Frozen files.json paths (M python/pyspark/tests/test_statcounter.py) match none of the effective_policy.yaml
+        governance paths.
+    C3:
+      result: ''
+      reason: ''
+    C4:
+      result: ''
+      reason: ''
+    C5:
+      result: NOT_APPLICABLE
+      reason: Frozen CODEOWNERS_at_base.txt records NO CODEOWNERS FILE AT BASE.
+    C6:
+      result: SATISFIED
+      reason: Reconstructed frozen Jira history through 2022-04-12T11:41:11+00:00 records no edit after last committer
+        time 2022-04-12T09:02:23+00:00.
+    C7:
+      result: NOT_APPLICABLE
+      reason: The frozen Jira requirement does not require evidence of a test run.
+    C8:
+      result: ''
+      reason: ''
+    C9:
+      result: NOT_APPLICABLE
+      reason: All 4 actual PR commits and the net/landed changes touch only python/pyspark/tests/test_statcounter.py;
+        zero eligible production functions changed.
+  overall_verdict:
+    verdict: PASS
+    reason: PASS because C1, C2 and C6 are satisfied, and C5 and C9 are satisfied or not applicable.
   semantic:
-    criteria:                      # one entry per criterion_id, same fields as the label files
-      - criterion_id: ""
-        relevant: []               # final label_ref list
-        no_match: false
-        reason: ""                 # why, when the two labels differed
-        indeterminate: false       # true when guide Section 4 cannot settle it (excluded, counted)
-indeterminate: false               # true when the written guide cannot settle it; stays that way
-indeterminate_reason: ""
+    criteria:
+    - criterion_id: SPARK-38854:v1:ac1
+      relevant: []
+      no_match: true
+      reason: "Confidence: sure. Whole-root search at 4d9a79a90645af3175292094f0788b303cd18f57 for StatCounter,\
+        \ mergeStats, sampleVariance and statcounter and pinned production/test bodies confirm the only changed\
+        \ implementation is python/pyspark/tests/test_statcounter.py. The tests add both unbalanced merge orders\
+        \ and empty/None variance checks. The StatCounter methods already perform the accumulator behavior. Related\
+        \ only: python/pyspark/statcounter.py::StatCounter.__init__, python/pyspark/statcounter.py::StatCounter.merge,\
+        \ python/pyspark/statcounter.py::StatCounter.mergeStats, python/pyspark/statcounter.py::StatCounter.sampleVariance,\
+        \ python/pyspark/statcounter.py::StatCounter.variance.\n\nFrozen criterion text:\nImprove the test coverage\
+        \ for pyspark/statcounter.py\r\n\r\nImprove the test coverage of statcounter.py."
+      indeterminate: false
+indeterminate: false
+indeterminate_reason: ''

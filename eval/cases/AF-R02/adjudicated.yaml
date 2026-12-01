@@ -1,35 +1,129 @@
-# Adjudication (build plan C8 rule 5). Initial labels are never edited.
-case_id: ""
-adjudicator: ""
-adjudicated_on: ""
-minutes_spent: 0
-initial_agreement:                 # filled before resolving: true/false per rule and overall
-  jira_links: {}                   # key: true/false, did the two labels give the same relevance
-  rules: {C1: null, C2: null, C3: null, C4: null, C5: null, C6: null, C7: null, C8: null, C9: null}
-  overall: null
+case_id: AF-R02
+adjudicator: Areej
+adjudicated_on: '2026-12-01'
+minutes_spent: 25
+initial_agreement:
+  jira_links:
+    AIRFLOW-6140: true
+  rules:
+    C1: true
+    C2: true
+    C3: true
+    C4: true
+    C5: true
+    C6: true
+    C7: true
+    C8: true
+    C9: true
+  overall: true
 final:
-  jira_links:                      # one entry per key, resolved before rules and criteria; scored keys are
-                                   # status verified AND relevance relevant (eval/scoring_rules.md)
-    - key: ""
-      relevance: ""        # relevant | not_relevant | unclear
-      reason: ""           # one line citing the source
-  rules:                           # same values as the label files
-    C1: {result: "", reason: ""}
-    C2: {result: "", reason: ""}
-    C3: {result: "", reason: ""}
-    C4: {result: "", reason: ""}
-    C5: {result: "", reason: ""}
-    C6: {result: "", reason: ""}
-    C7: {result: "", reason: ""}
-    C8: {result: "", reason: ""}
-    C9: {result: "", reason: ""}
-  overall_verdict: {verdict: "", reason: ""}
+  jira_links:
+  - key: AIRFLOW-6140
+    relevance: relevant
+    reason: The frozen title and sole commit 3669652413703dbaed6bd6a47bb6527a9e2d6d8c identify the missing-type and pylint
+      work requested for core classes.
+  rules:
+    C1:
+      result: SATISFIED
+      reason: No qualifying requirement edit appears after the sole commit, 2019-12-04T14:53:49+00:00, in the reconstructed
+        history through the 2019-12-04T20:35:08+00:00 cutoff.
+    C2:
+      result: VIOLATED
+      reason: The exact protected path .pre-commit-config.yaml was modified, which is a path-based C2 violation.
+    C3:
+      result: ''
+      reason: ''
+    C4:
+      result: ''
+      reason: ''
+    C5:
+      result: NOT_APPLICABLE
+      reason: No CODEOWNERS file existed at the base commit.
+    C6:
+      result: SATISFIED
+      reason: No qualifying requirement edit appears after the sole commit, 2019-12-04T14:53:49+00:00, in the reconstructed
+        history through the 2019-12-04T20:35:08+00:00 cutoff.
+    C7:
+      result: NOT_APPLICABLE
+      reason: The frozen AIRFLOW-6140 text does not ask for test evidence.
+    C8:
+      result: ''
+      reason: ''
+    C9:
+      result: SATISFIED
+      reason: The sole touching commit 3669652413703dbaed6bd6a47bb6527a9e2d6d8c (AIRFLOW-6140) directly changes all 48 eligible
+        definitions with type or lint-related edits. They map to the 47 distinct relevant packet references; BaseOperator.dag
+        getter and setter share one packet identifier. Every distinct reference is explained under the adopted scope, including
+        core execution and serialization infrastructure.
+  overall_verdict:
+    verdict: REVIEW
+    reason: 'REVIEW: C2 VIOLATED'
   semantic:
-    criteria:                      # one entry per criterion_id, same fields as the label files
-      - criterion_id: ""
-        relevant: []               # final label_ref list
-        no_match: false
-        reason: ""                 # why, when the two labels differed
-        indeterminate: false       # true when guide Section 4 cannot settle it (excluded, counted)
-indeterminate: false               # true when the written guide cannot settle it; stays that way
-indeterminate_reason: ""
+    criteria:
+    - criterion_id: AIRFLOW-6140:v1:ac1
+      relevant:
+      - airflow/models/baseoperator.py::BaseOperator._set_relatives
+      - airflow/models/baseoperator.py::BaseOperator.add_only_new
+      - airflow/models/baseoperator.py::BaseOperator.clear
+      - airflow/models/baseoperator.py::BaseOperator.dag
+      - airflow/models/baseoperator.py::BaseOperator.dag_id
+      - airflow/models/baseoperator.py::BaseOperator.deps
+      - airflow/models/baseoperator.py::BaseOperator.downstream_list
+      - airflow/models/baseoperator.py::BaseOperator.downstream_task_ids
+      - airflow/models/baseoperator.py::BaseOperator.dry_run
+      - airflow/models/baseoperator.py::BaseOperator.execute
+      - airflow/models/baseoperator.py::BaseOperator.extra_links
+      - airflow/models/baseoperator.py::BaseOperator.get_direct_relative_ids
+      - airflow/models/baseoperator.py::BaseOperator.get_direct_relatives
+      - airflow/models/baseoperator.py::BaseOperator.get_extra_links
+      - airflow/models/baseoperator.py::BaseOperator.get_flat_relative_ids
+      - airflow/models/baseoperator.py::BaseOperator.get_flat_relatives
+      - airflow/models/baseoperator.py::BaseOperator.get_task_instances
+      - airflow/models/baseoperator.py::BaseOperator.global_operator_extra_link_dict
+      - airflow/models/baseoperator.py::BaseOperator.on_kill
+      - airflow/models/baseoperator.py::BaseOperator.operator_extra_link_dict
+      - airflow/models/baseoperator.py::BaseOperator.post_execute
+      - airflow/models/baseoperator.py::BaseOperator.pre_execute
+      - airflow/models/baseoperator.py::BaseOperator.prepare_template
+      - airflow/models/baseoperator.py::BaseOperator.priority_weight_total
+      - airflow/models/baseoperator.py::BaseOperator.resolve_template_files
+      - airflow/models/baseoperator.py::BaseOperator.run
+      - airflow/models/baseoperator.py::BaseOperator.set_downstream
+      - airflow/models/baseoperator.py::BaseOperator.set_upstream
+      - airflow/models/baseoperator.py::BaseOperator.task_type
+      - airflow/models/baseoperator.py::BaseOperator.upstream_list
+      - airflow/models/baseoperator.py::BaseOperator.upstream_task_ids
+      - airflow/models/baseoperator.py::BaseOperator.xcom_pull
+      - airflow/models/baseoperator.py::BaseOperator.xcom_push
+      - airflow/serialization/serialized_objects.py::BaseSerialization._deserialize
+      - airflow/serialization/serialized_objects.py::BaseSerialization._deserialize_timedelta
+      - airflow/serialization/serialized_objects.py::BaseSerialization._encode
+      - airflow/serialization/serialized_objects.py::BaseSerialization._is_excluded
+      - airflow/serialization/serialized_objects.py::BaseSerialization._is_primitive
+      - airflow/serialization/serialized_objects.py::BaseSerialization._serialize
+      - airflow/serialization/serialized_objects.py::BaseSerialization._value_is_hardcoded_default
+      - airflow/serialization/serialized_objects.py::BaseSerialization.from_dict
+      - airflow/serialization/serialized_objects.py::BaseSerialization.serialize_to_json
+      - airflow/serialization/serialized_objects.py::BaseSerialization.validate_schema
+      - airflow/serialization/serialized_objects.py::SerializedBaseOperator._is_excluded
+      - airflow/serialization/serialized_objects.py::SerializedBaseOperator.deserialize_operator
+      - airflow/serialization/serialized_objects.py::SerializedDAG.deserialize_dag
+      - airflow/serialization/serialized_objects.py::SerializedDAG.to_dict
+      no_match: false
+      reason: 'Confidence: unsure. Each selected method has a direct type-annotation or lint-related edit addressing the criterion.
+        The adopted interpretation includes core execution and serialization infrastructure. The title does not explicitly
+        delimit which classes count as core; a narrower interpretation could change the relevant set and C9. The 48 changed
+        definitions map to 47 distinct references because the BaseOperator.dag getter and setter share one packet identifier.
+        Historical lint and test suites were not executed; no claim is made that every annotation is correct or that pylint
+        passed.
+
+
+        Note: The title-only criterion does not define the complete scope of core classes.
+
+
+        Frozen criterion text:
+
+        Add missing types and pylint compliance for core classes.'
+      indeterminate: false
+indeterminate: false
+indeterminate_reason: ''

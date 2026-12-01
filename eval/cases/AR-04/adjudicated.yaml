@@ -1,35 +1,104 @@
-# Adjudication (build plan C8 rule 5). Initial labels are never edited.
-case_id: ""
-adjudicator: ""
-adjudicated_on: ""
-minutes_spent: 0
-initial_agreement:                 # filled before resolving: true/false per rule and overall
-  jira_links: {}                   # key: true/false, did the two labels give the same relevance
-  rules: {C1: null, C2: null, C3: null, C4: null, C5: null, C6: null, C7: null, C8: null, C9: null}
-  overall: null
+case_id: AR-04
+adjudicator: Areej
+adjudicated_on: '2026-12-01'
+minutes_spent: 15
+initial_agreement:
+  jira_links:
+    ARROW-15824: true
+  rules:
+    C1: true
+    C2: true
+    C3: true
+    C4: true
+    C5: true
+    C6: true
+    C7: true
+    C8: true
+    C9: true
+  overall: true
 final:
-  jira_links:                      # one entry per key, resolved before rules and criteria; scored keys are
-                                   # status verified AND relevance relevant (eval/scoring_rules.md)
-    - key: ""
-      relevance: ""        # relevant | not_relevant | unclear
-      reason: ""           # one line citing the source
-  rules:                           # same values as the label files
-    C1: {result: "", reason: ""}
-    C2: {result: "", reason: ""}
-    C3: {result: "", reason: ""}
-    C4: {result: "", reason: ""}
-    C5: {result: "", reason: ""}
-    C6: {result: "", reason: ""}
-    C7: {result: "", reason: ""}
-    C8: {result: "", reason: ""}
-    C9: {result: "", reason: ""}
-  overall_verdict: {verdict: "", reason: ""}
+  jira_links:
+  - key: ARROW-15824
+    relevance: relevant
+    reason: Verified Jira issue; frozen title '[Python] Make pyarrow.parquet a package' is implemented by the package-path
+      moves in commit bb18608d834989c8508257a90d5c276a9ceffa03.
+  rules:
+    C1:
+      result: SATISFIED
+      reason: Scored key(s) ARROW-15824 have reconstructed summary/description histories with no edit after the first committer
+        timestamp 2022-04-13T10:29:59Z and by cutoff 2022-04-13T13:25:19Z; the frozen commit records give first 2022-04-13T10:29:59Z
+        and last 2022-04-13T10:29:59Z.
+    C2:
+      result: SATISFIED
+      reason: Frozen files.json paths (including previous_filename on renames) are docs/source/python/api/formats.rst; docs/source/python/parquet.rst;
+        python/examples/parquet_encryption/sample_vault_kms_client.py; python/pyarrow/parquet.py; python/pyarrow/parquet/__init__.py;
+        python/pyarrow/parquet/encryption.py; python/pyarrow/parquet_encryption.py; python/pyarrow/tests/conftest.py; python/pyarrow/tests/parquet/encryption.py;
+        python/pyarrow/tests/parquet/test_encryption.py. None matches the exact or /** governance_paths in sources/effective_policy.yaml.
+    C3:
+      result: ''
+      reason: ''
+    C4:
+      result: ''
+      reason: ''
+    C5:
+      result: NOT_APPLICABLE
+      reason: sources/CODEOWNERS_at_base.txt records NO CODEOWNERS FILE AT BASE.
+    C6:
+      result: SATISFIED
+      reason: Scored key(s) ARROW-15824 have reconstructed summary/description histories with no edit after the last committer
+        timestamp 2022-04-13T10:29:59Z and by cutoff 2022-04-13T13:25:19Z; the frozen commit records give first 2022-04-13T10:29:59Z
+        and last 2022-04-13T10:29:59Z.
+    C7:
+      result: NOT_APPLICABLE
+      reason: Neither frozen criterion asks for test evidence; the criteria concern package layout and release timing.
+    C8:
+      result: ''
+      reason: ''
+    C9:
+      result: NOT_APPLICABLE
+      reason: 'NOT_APPLICABLE: there is no changed eligible production function/method. In actual PR commit bb18608d834989c8508257a90d5c276a9ceffa03,
+        python/pyarrow/parquet.py -> python/pyarrow/parquet/__init__.py and parquet_encryption.py -> parquet/encryption.py
+        are R100 pure renames with zero changed lines and identical blobs 33094dabe6878b6c4c4aaa799b68da04e4e2dfc4 and df6eed913fa52da8c8c9f497f12953b6178439b6.
+        Commit dcd6efb924c5464af403021cf932d143785c4f59 changes documentation only. This manually resolves the frozen missing-patch
+        warning; no function body implements package restructuring.'
+  overall_verdict:
+    verdict: PASS
+    reason: 'PASS: no verdict-driving rule is violated or insufficiently evidenced.'
   semantic:
-    criteria:                      # one entry per criterion_id, same fields as the label files
-      - criterion_id: ""
-        relevant: []               # final label_ref list
-        no_match: false
-        reason: ""                 # why, when the two labels differed
-        indeterminate: false       # true when guide Section 4 cannot settle it (excluded, counted)
-indeterminate: false               # true when the written guide cannot settle it; stays that way
-indeterminate_reason: ""
+    criteria:
+    - criterion_id: ARROW-15824:v1:ac1
+      relevant: []
+      no_match: true
+      reason: "Confidence: sure. The package restructuring is accomplished by pure R100 moves, not function bodies: python/pyarrow/parquet.py\
+        \ -> python/pyarrow/parquet/__init__.py has identical blob 33094dabe6878b6c4c4aaa799b68da04e4e2dfc4; python/pyarrow/parquet_encryption.py\
+        \ -> python/pyarrow/parquet/encryption.py has identical blob df6eed913fa52da8c8c9f497f12953b6178439b6. The encryption\
+        \ module contains module-level re-exports; unchanged functions in parquet/__init__.py do not implement package restructuring.\
+        \ The whole-root search found no eligible method implementing the move. S and Y agree on determinate no-match.\n\n\
+        Initial reviewed labels:\nS: relevant=[]; no_match=True; confidence=sure; indeterminate=False; related=[]\nY: relevant=[];\
+        \ no_match=True; confidence=sure; indeterminate=False; related=[]\n\nFrozen criterion text:\n[Python] Make pyarrow.parquet\
+        \ a package\r\n\r\nWe should probably make {{pyarrow.parquet}} a package and move {{pyarrow.parquet_encryption}} to\
+        \ {{pyarrow.parquet.encryption}}."
+      indeterminate: false
+    - criterion_id: ARROW-15824:v1:ac2
+      relevant: []
+      no_match: true
+      reason: 'Confidence: sure. The frozen sentence is an understandable release-timing constraint (complete the package
+        move before 8.0.0), but no eligible function or method can implement release scheduling. Whole-root searches for parquet
+        paths, package configuration, and 8.0.0 found no function-level implementation; setup.py is unchanged. Reject S''s
+        indeterminate classification and retain Y''s determinate no-match; the target and timing are clear, and absence of
+        an eligible operation is determinate.
+
+
+        Initial reviewed labels:
+
+        S: relevant=[]; no_match=False; confidence=unsure; indeterminate=True; related=[]
+
+        Y: relevant=[]; no_match=True; confidence=sure; indeterminate=False; related=[]
+
+
+        Frozen criterion text:
+
+        Since that would slightly break the encryption API, it would probably be better to do this before 8.0.0 is released.'
+      indeterminate: false
+indeterminate: false
+indeterminate_reason: ''
