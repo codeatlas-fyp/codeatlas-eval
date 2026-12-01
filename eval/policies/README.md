@@ -42,7 +42,7 @@ against the rules in `src/codeatlas/evaluate/rules/`:
 
 | Repository | Setting | Difference | Reason | Agreed on |
 |---|---|---|---|---|
-| (none) | | | | |
+| sandbox | `workitem_key_pattern`; `approval.approver_account_ids` | SBX key pattern; real SBX approver account ID (C3 testable in the sandbox) | The challenge set is built in the SBX Jira project, and the `user-01` placeholder can never match a real approver there, so C3 would fire on every challenge case | agreed by Saleha, Yusra, Areej on ____ |
 
 ## Sign-off
 
