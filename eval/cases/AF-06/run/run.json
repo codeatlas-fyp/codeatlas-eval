@@ -1,0 +1,361 @@
+{
+  "case_id": "AF-06",
+  "set": "scored",
+  "status": "ok",
+  "exit_code": 2,
+  "command": "codeatlas collect-frozen --case eval/cases/AF-06 --repo-path eval/repos/airflow --store <store>",
+  "codeatlas_sha": "bd137772c1a682c3d917a8dd431364acb67fa4e8",
+  "python": "3.12.12",
+  "os": "Windows-11-10.0.26100-SP0",
+  "policy_file": "eval/policies/airflow.yaml",
+  "policy_sha256": "b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55",
+  "decision_cutoff_utc": "2019-12-13T11:01:37Z",
+  "started_at_utc": "2026-12-02T08:52:32Z",
+  "finished_at_utc": "2026-12-02T08:52:46Z",
+  "wall_ms": 14535,
+  "stage_timings_ms": {
+    "resolve_change": 1,
+    "collect_requirements": 0,
+    "diff": 56,
+    "governance": 1,
+    "code": 7603,
+    "criteria": 0,
+    "semantic": 4289,
+    "freeze": 2,
+    "store": 1210,
+    "evaluate": 6
+  },
+  "bundle_hash": "42d5313ea648ab307e5227c04a2e95b53ad3804c8b7bb877351b4005e6a3ffe5",
+  "verdict": {
+    "value": "REVIEW",
+    "ruleset_version": "C1@1-frozen4,C2@1,C3@1-frozen4,C4@1-frozen4,C5@3,C6@1-frozen4,C7@0-stub-frozen4,C8@1-frozen4,C9@3",
+    "verdict_hash": "423bc5b72272b946d42fdd007635d16b49a101e8f0c590b297e3bbc42d52fb31"
+  },
+  "results": [
+    {
+      "case": "C1",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-6122: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C2",
+      "outcome": "SATISFIED",
+      "severity": "none",
+      "required": false,
+      "message": "No governance files were modified by this PR.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C3",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "block",
+      "required": true,
+      "message": "AIRFLOW-6122: historical workflow categories and approval identity are unavailable; status: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C4",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-6122: historical assignee transitions do not establish stable Jira account identities; assignee: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C5",
+      "outcome": "NOT_APPLICABLE",
+      "severity": "none",
+      "required": false,
+      "message": "No CODEOWNERS file at the base commit.",
+      "evidence_ids": [
+        "governance:bdcd7cd9d4e7896112462c3e1be906c50fe21940"
+      ]
+    },
+    {
+      "case": "C6",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-6122: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C7",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "Historical requirement labels are unavailable in the frozen case.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C8",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-6122: historical workflow categories and approval identity are unavailable; priority: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C9",
+      "outcome": "VIOLATED",
+      "severity": "review",
+      "required": false,
+      "message": "2 changed entity(ies) flagged by the advisory traceability heuristic: airflow.contrib.hooks.gcp_kms_hook.GoogleCloudKMSHook (entity not in top-5 semantic candidates …), airflow.gcp.hooks.kms.CloudKMSHook (entity not in top-5 semantic candidates …)",
+      "evidence_ids": [
+        "changed:airflow/contrib/hooks/gcp_kms_hook.py:31-41:airflow.contrib.hooks.gcp_kms_hook.GoogleCloudKMSHook",
+        "changed:airflow/gcp/hooks/kms.py:45-45:airflow.gcp.hooks.kms.CloudKMSHook"
+      ]
+    }
+  ],
+  "evidence": {
+    "cited": [
+      {
+        "evidence_id": "changed:airflow/contrib/hooks/gcp_kms_hook.py:31-41:airflow.contrib.hooks.gcp_kms_hook.GoogleCloudKMSHook",
+        "source": "analysis",
+        "source_ref": "diff:airflow/contrib/hooks/gcp_kms_hook.py:31-41"
+      },
+      {
+        "evidence_id": "changed:airflow/gcp/hooks/kms.py:45-45:airflow.gcp.hooks.kms.CloudKMSHook",
+        "source": "analysis",
+        "source_ref": "diff:airflow/gcp/hooks/kms.py:45-45"
+      },
+      {
+        "evidence_id": "governance:bdcd7cd9d4e7896112462c3e1be906c50fe21940",
+        "source": null,
+        "source_ref": null
+      }
+    ],
+    "change": {
+      "base_sha": "bdcd7cd9d4e7896112462c3e1be906c50fe21940",
+      "head_sha": "16a9ae22920b566cc4780c6ab963ef8777635ec4",
+      "merge_base_sha": "1a58880626e0eba5dd19167e159634797f792711",
+      "pr_number": 6798,
+      "repo": "apache/airflow"
+    },
+    "collected_at": "2019-12-13T11:01:37Z",
+    "codeatlas_version": "0.1.0",
+    "model_ids": [],
+    "extractor_versions": {
+      "calls": "calls@0.3.0",
+      "code": "code@0.1.0",
+      "criteria": "criteria@0.1.0",
+      "github": "0.1.0",
+      "governance": "governance@0.1.0",
+      "jira": "0.1.0",
+      "keys": "keys@0.1.0",
+      "lifecycle": "0.1.0",
+      "semantic": "semantic-run@1"
+    },
+    "effective_policy_hash": "b1fb0daaffd98a2b3a8949fb92f4e537a9b912ffa5bae3177f45d7225e7c85aa",
+    "policy_source": "frozen manifest sha256:78f2588ba93c4b60a084219bf569752dbc1c2a311ded78b2d4c9b6658639db6a",
+    "work_items": [
+      {
+        "key": "AIRFLOW-6122",
+        "found_in": "branch",
+        "commit_sha": null,
+        "evidence_id": "keys:branch:-:AIRFLOW-6122"
+      },
+      {
+        "key": "AIRFLOW-6122",
+        "found_in": "commit",
+        "commit_sha": "16a9ae22920b566cc4780c6ab963ef8777635ec4",
+        "evidence_id": "keys:commit:16a9ae22920b566cc4780c6ab963ef8777635ec4:AIRFLOW-6122"
+      },
+      {
+        "key": "AIRFLOW-6122",
+        "found_in": "pr_title",
+        "commit_sha": null,
+        "evidence_id": "keys:pr_title:-:AIRFLOW-6122"
+      }
+    ],
+    "changed": [
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/contrib/hooks/gcp_kms_hook.py",
+        "hunk_lines": [
+          23,
+          23
+        ],
+        "commit_shas": [
+          "16a9ae22920b566cc4780c6ab963ef8777635ec4"
+        ],
+        "evidence_id": "changed:airflow/contrib/hooks/gcp_kms_hook.py:23-23:unresolved"
+      },
+      {
+        "entity_id": "airflow.contrib.hooks.gcp_kms_hook.GoogleCloudKMSHook",
+        "change": "modified",
+        "file": "airflow/contrib/hooks/gcp_kms_hook.py",
+        "hunk_lines": [
+          31,
+          41
+        ],
+        "commit_shas": [
+          "16a9ae22920b566cc4780c6ab963ef8777635ec4"
+        ],
+        "evidence_id": "changed:airflow/contrib/hooks/gcp_kms_hook.py:31-41:airflow.contrib.hooks.gcp_kms_hook.GoogleCloudKMSHook"
+      },
+      {
+        "entity_id": "airflow.gcp.hooks.kms.CloudKMSHook",
+        "change": "modified",
+        "file": "airflow/gcp/hooks/kms.py",
+        "hunk_lines": [
+          45,
+          45
+        ],
+        "commit_shas": [
+          "16a9ae22920b566cc4780c6ab963ef8777635ec4"
+        ],
+        "evidence_id": "changed:airflow/gcp/hooks/kms.py:45-45:airflow.gcp.hooks.kms.CloudKMSHook"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_kms.TestCloudKMSHook",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_kms.py",
+        "hunk_lines": [
+          105,
+          105
+        ],
+        "commit_shas": [
+          "16a9ae22920b566cc4780c6ab963ef8777635ec4"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_kms.py:105-105:tests.gcp.hooks.test_kms.TestCloudKMSHook"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_kms.TestCloudKMSHook",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_kms.py",
+        "hunk_lines": [
+          120,
+          120
+        ],
+        "commit_shas": [
+          "16a9ae22920b566cc4780c6ab963ef8777635ec4"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_kms.py:120-120:tests.gcp.hooks.test_kms.TestCloudKMSHook"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "tests/gcp/hooks/test_kms.py",
+        "hunk_lines": [
+          24,
+          24
+        ],
+        "commit_shas": [
+          "16a9ae22920b566cc4780c6ab963ef8777635ec4"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_kms.py:24-24:unresolved"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_kms.TestCloudKMSHook",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_kms.py",
+        "hunk_lines": [
+          52,
+          52
+        ],
+        "commit_shas": [
+          "16a9ae22920b566cc4780c6ab963ef8777635ec4"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_kms.py:52-52:tests.gcp.hooks.test_kms.TestCloudKMSHook"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_kms.TestCloudKMSHook.setUp",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_kms.py",
+        "hunk_lines": [
+          58,
+          58
+        ],
+        "commit_shas": [
+          "16a9ae22920b566cc4780c6ab963ef8777635ec4"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_kms.py:58-58:tests.gcp.hooks.test_kms.TestCloudKMSHook.setUp"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_kms.TestCloudKMSHook",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_kms.py",
+        "hunk_lines": [
+          61,
+          61
+        ],
+        "commit_shas": [
+          "16a9ae22920b566cc4780c6ab963ef8777635ec4"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_kms.py:61-61:tests.gcp.hooks.test_kms.TestCloudKMSHook"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_kms.TestCloudKMSHook",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_kms.py",
+        "hunk_lines": [
+          64,
+          64
+        ],
+        "commit_shas": [
+          "16a9ae22920b566cc4780c6ab963ef8777635ec4"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_kms.py:64-64:tests.gcp.hooks.test_kms.TestCloudKMSHook"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_kms.TestCloudKMSHook",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_kms.py",
+        "hunk_lines": [
+          75,
+          75
+        ],
+        "commit_shas": [
+          "16a9ae22920b566cc4780c6ab963ef8777635ec4"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_kms.py:75-75:tests.gcp.hooks.test_kms.TestCloudKMSHook"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_kms.TestCloudKMSHook",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_kms.py",
+        "hunk_lines": [
+          90,
+          90
+        ],
+        "commit_shas": [
+          "16a9ae22920b566cc4780c6ab963ef8777635ec4"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_kms.py:90-90:tests.gcp.hooks.test_kms.TestCloudKMSHook"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "tests/test_core_to_contrib.py",
+        "hunk_lines": [
+          52,
+          52
+        ],
+        "commit_shas": [
+          "16a9ae22920b566cc4780c6ab963ef8777635ec4"
+        ],
+        "evidence_id": "changed:tests/test_core_to_contrib.py:52-52:unresolved"
+      }
+    ],
+    "criteria": [],
+    "candidates_top5": [],
+    "semantic_run": null,
+    "frozen_jira_cutoff_keys": [
+      "AIRFLOW-6122"
+    ],
+    "collection_notes": [
+      "AIRFLOW-6122: cutoff text and state are snapshots; lifecycle history is incomplete",
+      "AIRFLOW-6122: semantic ranking unavailable without a historical version identity",
+      "Offline frozen evidence; status and membership depend on recorded sources.",
+      "no CODEOWNERS at base bdcd7cd9d4e7",
+      "no acceptance criteria found in the linked requirements",
+      "semantic ranker codet5p unavailable: disabled (bm25_only)",
+      "semantic ranker minilm unavailable: disabled (bm25_only)"
+    ]
+  }
+}

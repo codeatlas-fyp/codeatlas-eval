@@ -1,0 +1,35 @@
+# exit code 2
+# --- stderr ---
+{"ts": "2026-12-02T08:51:52.421602Z", "level": "INFO", "event": "stage_start", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "resolve_change"}
+{"ts": "2026-12-02T08:51:52.421602Z", "level": "INFO", "event": "stage_end", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "resolve_change", "duration_ms": 1}
+{"ts": "2026-12-02T08:51:52.421602Z", "level": "INFO", "event": "stage_start", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "collect_requirements"}
+{"ts": "2026-12-02T08:51:52.423130Z", "level": "INFO", "event": "stage_end", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "collect_requirements", "duration_ms": 1}
+{"ts": "2026-12-02T08:51:52.423130Z", "level": "INFO", "event": "stage_start", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "diff"}
+{"ts": "2026-12-02T08:51:52.486759Z", "level": "INFO", "event": "stage_end", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "diff", "duration_ms": 63}
+{"ts": "2026-12-02T08:51:52.486759Z", "level": "INFO", "event": "stage_start", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "governance"}
+{"ts": "2026-12-02T08:51:52.486759Z", "level": "INFO", "event": "stage_end", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "governance", "duration_ms": 1}
+{"ts": "2026-12-02T08:51:52.486759Z", "level": "INFO", "event": "stage_start", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "code"}
+{"ts": "2026-12-02T08:52:02.644560Z", "level": "INFO", "event": "stage_end", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "code", "duration_ms": 10158}
+{"ts": "2026-12-02T08:52:02.644560Z", "level": "INFO", "event": "stage_start", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "criteria"}
+{"ts": "2026-12-02T08:52:02.644560Z", "level": "INFO", "event": "stage_end", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "criteria", "duration_ms": 0}
+{"ts": "2026-12-02T08:52:02.644560Z", "level": "INFO", "event": "stage_start", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "semantic"}
+{"ts": "2026-12-02T08:52:06.637247Z", "level": "INFO", "event": "stage_end", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "semantic", "duration_ms": 3992}
+{"ts": "2026-12-02T08:52:06.637247Z", "level": "INFO", "event": "stage_start", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "freeze"}
+{"ts": "2026-12-02T08:52:06.639158Z", "level": "INFO", "event": "stage_end", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "freeze", "duration_ms": 1}
+{"ts": "2026-12-02T08:52:06.653099Z", "level": "INFO", "event": "stage_start", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "store"}
+{"ts": "2026-12-02T08:52:08.071812Z", "level": "INFO", "event": "stage_end", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "store", "duration_ms": 1419}
+{"ts": "2026-12-02T08:52:08.071812Z", "level": "INFO", "event": "stage_start", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "evaluate"}
+{"ts": "2026-12-02T08:52:08.085654Z", "level": "INFO", "event": "stage_end", "run_id": "a945ac296c8b44f5a72670defae0bb1b", "stage": "evaluate", "duration_ms": 13}
+
+# --- stdout ---
+bundle  e9d75eed53b3d1b812368dd23d110c5dadcabddb156f7c76586ea8d2e138a712
+verdict REVIEW  (verdict_hash a16fe0822134acc09bea8c312dbeb4b74e6e1b94224da70bf2cb234b5f111b4c)
+  C1  INSUFFICIENT_EVIDENCE  review AIRFLOW-5744: the cutoff snapshot does not establish the requirement's complete edit timeline
+  C2  SATISFIED              none   No governance files were modified by this PR.
+  C3  INSUFFICIENT_EVIDENCE  block  AIRFLOW-5744: historical workflow categories and approval identity are unavailable; status: source apache_mail_archive carries no history of this field; not taken from the issue as fetched
+  C4  INSUFFICIENT_EVIDENCE  review AIRFLOW-5744: historical assignee transitions do not establish stable Jira account identities; assignee: source apache_mail_archive carries no history of this field; not taken from the issue as fetched
+  C5  NOT_APPLICABLE         none   No CODEOWNERS file at the base commit.
+  C6  INSUFFICIENT_EVIDENCE  review AIRFLOW-5744: the cutoff snapshot does not establish the requirement's complete edit timeline
+  C7  INSUFFICIENT_EVIDENCE  review Historical requirement labels are unavailable in the frozen case.
+  C8  INSUFFICIENT_EVIDENCE  review AIRFLOW-5744: historical workflow categories and approval identity are unavailable; priority: source apache_mail_archive carries no history of this field; not taken from the issue as fetched
+  C9  VIOLATED               review 2 changed entity(ies) flagged by the advisory traceability heuristic: airflow.contrib.hooks.spark_submit_hook.SparkSubmitHook._build_spark_submit_command (entity not in top-5 semantic candidates �), airflow.contrib.hooks.spark_submit_hook.SparkSubmitHook._build_spark_submit_command (entity not in top-5 semantic candidates �)

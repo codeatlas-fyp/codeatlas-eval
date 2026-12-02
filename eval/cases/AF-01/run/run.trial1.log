@@ -1,0 +1,63 @@
+# exit code 1
+# --- stderr ---
+{"ts": "2026-12-02T08:40:59.462929Z", "level": "INFO", "event": "stage_start", "run_id": "2699714129c547be857eae78209bda66", "stage": "resolve_change"}
+{"ts": "2026-12-02T08:40:59.462929Z", "level": "INFO", "event": "stage_end", "run_id": "2699714129c547be857eae78209bda66", "stage": "resolve_change", "duration_ms": 2}
+{"ts": "2026-12-02T08:40:59.462929Z", "level": "INFO", "event": "stage_start", "run_id": "2699714129c547be857eae78209bda66", "stage": "collect_requirements"}
+{"ts": "2026-12-02T08:40:59.462929Z", "level": "INFO", "event": "stage_end", "run_id": "2699714129c547be857eae78209bda66", "stage": "collect_requirements", "duration_ms": 1}
+{"ts": "2026-12-02T08:40:59.462929Z", "level": "INFO", "event": "stage_start", "run_id": "2699714129c547be857eae78209bda66", "stage": "diff"}
+{"ts": "2026-12-02T08:41:08.227309Z", "level": "ERROR", "event": "stage_failed", "run_id": "2699714129c547be857eae78209bda66", "stage": "diff", "error": "NotFoundError", "message": "'object not found - cannot read header for (9edb71d8e205c77856109c4637425219761f3572)'", "duration_ms": 8753}
++--------------------- Traceback (most recent call last) ---------------------+
+| <codeatlas-src>\src\codeatlas\cl |
+| i.py:179 in collect_frozen                                                  |
+|                                                                             |
+|   176             bm25_only=True,                                           |
+|   177             require_unchanged_jira=True,                              |
+|   178         )                                                             |
+| > 179         bundle_hash, verdict = collect_and_evaluate(                  |
+|   180             request,                                                  |
+|   181             frozen.jira,                                              |
+|   182             BundleStore(store),                                       |
+|                                                                             |
+| <codeatlas-src>\src\codeatlas\pi |
+| peline.py:838 in collect_and_evaluate                                       |
+|                                                                             |
+|   835     sources: ChangeSources | None = None,                             |
+|   836 ) -> tuple[str, Verdict]:                                             |
+|   837     """Collect, freeze, store, evaluate. Nothing is stored unless     |
+|       collection completed."""                                              |
+| > 838     bundle = collect_bundle(request, source, log, sources)            |
+|   839     with log.stage("store"):                                          |
+|   840         bundle_hash = store.save(bundle)                              |
+|   841         # Saving sorts every list and trims timestamps and scores.    |
+|       Replay judges the saved file,                                         |
+|                                                                             |
+| <codeatlas-src>\src\codeatlas\pi |
+| peline.py:755 in collect_bundle                                             |
+|                                                                             |
+|   752         with log.stage("diff"):                                       |
+|   753             file_deltas =                                             |
+|       sources.git.diff_files(change.ref.merge_base_sha,                     |
+|       change.ref.head_sha)                                                  |
+|   754             changed_files = [ChangedFile(**vars(delta)) for delta in  |
+|       file_deltas]                                                          |
+| > 755             hunks = sources.git.diff_hunks(                           |
+|   756                 change.ref.merge_base_sha, change.ref.head_sha,       |
+|       context_lines=0                                                       |
+|   757             )                                                         |
+|   758         with log.stage("governance"):                                 |
+|                                                                             |
+| <codeatlas-src>\src\codeatlas\co |
+| llect\git\repo.py:91 in diff_hunks                                          |
+|                                                                             |
+|    88         diff.find_similar()  # populate rename info (status 'R')      |
+|    89                                                                       |
+|    90         hunks: list[DiffHunk] = []                                    |
+| >  91         for patch in diff:                                            |
+|    92             if patch is None:                                         |
+|    93                 continue                                              |
+|    94             delta = patch.delta                                       |
++-----------------------------------------------------------------------------+
+NotFoundError: 'object not found - cannot read header for 
+(9edb71d8e205c77856109c4637425219761f3572)'
+
+# --- stdout ---

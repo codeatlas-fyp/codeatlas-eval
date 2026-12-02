@@ -1,0 +1,227 @@
+{
+  "case_id": "SP-07",
+  "set": "scored",
+  "status": "ok",
+  "exit_code": 2,
+  "command": "codeatlas collect-frozen --case eval/cases/SP-07 --repo-path eval/repos/spark --store <store>",
+  "codeatlas_sha": "bd137772c1a682c3d917a8dd431364acb67fa4e8",
+  "python": "3.12.12",
+  "os": "Windows-11-10.0.26100-SP0",
+  "policy_file": "eval/policies/spark.yaml",
+  "policy_sha256": "b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55",
+  "decision_cutoff_utc": "2022-05-04T00:14:43Z",
+  "started_at_utc": "2026-12-02T08:55:13Z",
+  "finished_at_utc": "2026-12-02T08:55:26Z",
+  "wall_ms": 13158,
+  "stage_timings_ms": {
+    "resolve_change": 1,
+    "collect_requirements": 0,
+    "diff": 56,
+    "governance": 1,
+    "code": 7534,
+    "criteria": 0,
+    "semantic": 3604,
+    "freeze": 1,
+    "store": 719,
+    "evaluate": 2
+  },
+  "bundle_hash": "cff2498aaf8fd7f7ce40e9d6e5dda1ea1b4c83a4384869a749f92a498726fb0b",
+  "verdict": {
+    "value": "UNKNOWN",
+    "ruleset_version": "C1@1-frozen4,C2@1,C3@1-frozen4,C4@1-frozen4,C5@3,C6@1-frozen4,C7@0-stub-frozen4,C8@1-frozen4,C9@3",
+    "verdict_hash": "33638b4e062fec88b7690fbd6a9a3026af4f676117dbe6eb24b43102f40408fa"
+  },
+  "results": [
+    {
+      "case": "C1",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "SPARK-39029: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C2",
+      "outcome": "SATISFIED",
+      "severity": "none",
+      "required": false,
+      "message": "No governance files were modified by this PR.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C3",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "block",
+      "required": true,
+      "message": "SPARK-39029: historical workflow categories and approval identity are unavailable",
+      "evidence_ids": []
+    },
+    {
+      "case": "C4",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "SPARK-39029: historical assignee transitions do not establish stable Jira account identities",
+      "evidence_ids": []
+    },
+    {
+      "case": "C5",
+      "outcome": "NOT_APPLICABLE",
+      "severity": "none",
+      "required": false,
+      "message": "No CODEOWNERS file at the base commit.",
+      "evidence_ids": [
+        "governance:a1ac5c57c7b79fb70656638d284b77dfc4261d35"
+      ]
+    },
+    {
+      "case": "C6",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "SPARK-39029: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C7",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "Historical requirement labels are unavailable in the frozen case.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C8",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "SPARK-39029: historical workflow categories and approval identity are unavailable",
+      "evidence_ids": []
+    },
+    {
+      "case": "C9",
+      "outcome": "NOT_APPLICABLE",
+      "severity": "none",
+      "required": false,
+      "message": "No non-test code entities changed in this PR.",
+      "evidence_ids": []
+    }
+  ],
+  "evidence": {
+    "cited": [
+      {
+        "evidence_id": "governance:a1ac5c57c7b79fb70656638d284b77dfc4261d35",
+        "source": null,
+        "source_ref": null
+      }
+    ],
+    "change": {
+      "base_sha": "a1ac5c57c7b79fb70656638d284b77dfc4261d35",
+      "head_sha": "86a8d931ec64ef4a61ac6b88021e31f8733c77e5",
+      "merge_base_sha": "db7f346729d481f6ea6fcc88e381fda33de9b3f1",
+      "pr_number": 36432,
+      "repo": "apache/spark"
+    },
+    "collected_at": "2022-05-04T00:14:43Z",
+    "codeatlas_version": "0.1.0",
+    "model_ids": [],
+    "extractor_versions": {
+      "calls": "calls@0.3.0",
+      "code": "code@0.1.0",
+      "criteria": "criteria@0.1.0",
+      "github": "0.1.0",
+      "governance": "governance@0.1.0",
+      "jira": "0.1.0",
+      "keys": "keys@0.1.0",
+      "lifecycle": "0.1.0",
+      "semantic": "semantic-run@1"
+    },
+    "effective_policy_hash": "b1fb0daaffd98a2b3a8949fb92f4e537a9b912ffa5bae3177f45d7225e7c85aa",
+    "policy_source": "frozen manifest sha256:0bb87c97ea973631eea863e1acac540f6e6334b885c782d31ffecda222e686b8",
+    "work_items": [
+      {
+        "key": "SPARK-39029",
+        "found_in": "pr_title",
+        "commit_sha": null,
+        "evidence_id": "keys:pr_title:-:SPARK-39029"
+      }
+    ],
+    "changed": [
+      {
+        "entity_id": "python.pyspark.tests.test_broadcast.BroadcastTest.test_broadcast_when_sc_none",
+        "change": "modified",
+        "file": "python/pyspark/tests/test_broadcast.py",
+        "hunk_lines": [
+          105,
+          113
+        ],
+        "commit_shas": [
+          "86a8d931ec64ef4a61ac6b88021e31f8733c77e5",
+          "b97cc8c8c7e2c623bdd898dabacd88ecf947560f",
+          "d68ff24c22daef03a55e9da6b1000171223c7cab"
+        ],
+        "evidence_id": "changed:python/pyspark/tests/test_broadcast.py:105-113:python.pyspark.tests.test_broadcast.BroadcastTest.test_broadcast_when_sc_none"
+      },
+      {
+        "entity_id": "python.pyspark.tests.test_broadcast.BroadcastTest.test_broadcast_for_error_condition",
+        "change": "modified",
+        "file": "python/pyspark/tests/test_broadcast.py",
+        "hunk_lines": [
+          115,
+          127
+        ],
+        "commit_shas": [
+          "86a8d931ec64ef4a61ac6b88021e31f8733c77e5",
+          "b97cc8c8c7e2c623bdd898dabacd88ecf947560f",
+          "d68ff24c22daef03a55e9da6b1000171223c7cab"
+        ],
+        "evidence_id": "changed:python/pyspark/tests/test_broadcast.py:115-127:python.pyspark.tests.test_broadcast.BroadcastTest.test_broadcast_for_error_condition"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "python/pyspark/tests/test_broadcast.py",
+        "hunk_lines": [
+          18,
+          18
+        ],
+        "commit_shas": [
+          "86a8d931ec64ef4a61ac6b88021e31f8733c77e5",
+          "b97cc8c8c7e2c623bdd898dabacd88ecf947560f",
+          "d68ff24c22daef03a55e9da6b1000171223c7cab"
+        ],
+        "evidence_id": "changed:python/pyspark/tests/test_broadcast.py:18-18:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "python/pyspark/tests/test_broadcast.py",
+        "hunk_lines": [
+          24,
+          26
+        ],
+        "commit_shas": [
+          "86a8d931ec64ef4a61ac6b88021e31f8733c77e5",
+          "b97cc8c8c7e2c623bdd898dabacd88ecf947560f",
+          "d68ff24c22daef03a55e9da6b1000171223c7cab"
+        ],
+        "evidence_id": "changed:python/pyspark/tests/test_broadcast.py:24-26:unresolved"
+      }
+    ],
+    "criteria": [],
+    "candidates_top5": [],
+    "semantic_run": null,
+    "frozen_jira_cutoff_keys": [
+      "SPARK-39029"
+    ],
+    "collection_notes": [
+      "Offline frozen evidence; status and membership depend on recorded sources.",
+      "SPARK-39029: cutoff text and state are snapshots; lifecycle history is incomplete",
+      "SPARK-39029: semantic ranking unavailable without a historical version identity",
+      "no CODEOWNERS at base a1ac5c57c7b7",
+      "no acceptance criteria found in the linked requirements",
+      "semantic ranker codet5p unavailable: disabled (bm25_only)",
+      "semantic ranker minilm unavailable: disabled (bm25_only)"
+    ]
+  }
+}
