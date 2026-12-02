@@ -1,0 +1,1012 @@
+{
+  "case_id": "AF-R03",
+  "set": "scored",
+  "status": "ok",
+  "exit_code": 2,
+  "command": "codeatlas collect-frozen --case eval/cases/AF-R03 --repo-path eval/repos/airflow --store <store>",
+  "codeatlas_sha": "bd137772c1a682c3d917a8dd431364acb67fa4e8",
+  "python": "3.12.12",
+  "os": "Windows-11-10.0.26100-SP0",
+  "policy_file": "eval/policies/airflow.yaml",
+  "policy_sha256": "b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55",
+  "decision_cutoff_utc": "2019-12-19T14:51:51Z",
+  "started_at_utc": "2026-12-02T08:53:13Z",
+  "finished_at_utc": "2026-12-02T08:53:25Z",
+  "wall_ms": 12084,
+  "stage_timings_ms": {
+    "resolve_change": 1,
+    "collect_requirements": 0,
+    "diff": 61,
+    "governance": 1,
+    "code": 6307,
+    "criteria": 0,
+    "semantic": 3373,
+    "freeze": 1,
+    "store": 1144,
+    "evaluate": 12
+  },
+  "bundle_hash": "ff2e6f325059acdb992081b62128701568c7e0453ad552da4531298c667b248f",
+  "verdict": {
+    "value": "REVIEW",
+    "ruleset_version": "C1@1-frozen4,C2@1,C3@1-frozen4,C4@1-frozen4,C5@3,C6@1-frozen4,C7@0-stub-frozen4,C8@1-frozen4,C9@3",
+    "verdict_hash": "d7251ef3c6717e198b77654514cea33ed5251cad10fe855c4ec267145bccbed6"
+  },
+  "results": [
+    {
+      "case": "C1",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-6101: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C2",
+      "outcome": "SATISFIED",
+      "severity": "none",
+      "required": false,
+      "message": "No governance files were modified by this PR.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C3",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "block",
+      "required": true,
+      "message": "AIRFLOW-6101: historical workflow categories and approval identity are unavailable; status: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C4",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-6101: historical assignee transitions do not establish stable Jira account identities; assignee: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C5",
+      "outcome": "NOT_APPLICABLE",
+      "severity": "none",
+      "required": false,
+      "message": "No CODEOWNERS file at the base commit.",
+      "evidence_ids": [
+        "governance:9b79c3963c8e9c9d3830e64f17ec0830ea062f7a"
+      ]
+    },
+    {
+      "case": "C6",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-6101: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C7",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "Historical requirement labels are unavailable in the frozen case.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C8",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-6101: historical workflow categories and approval identity are unavailable; priority: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C9",
+      "outcome": "VIOLATED",
+      "severity": "review",
+      "required": false,
+      "message": "13 changed entity(ies) flagged by the advisory traceability heuristic: airflow.contrib.hooks.gcp_dataflow_hook.DataFlowHook (entity not in top-5 semantic candidates …), airflow.contrib.operators.dataflow_operator.DataFlowJavaOperator (entity not in top-5 semantic candidates …), airflow.contrib.operators.dataflow_operator.DataFlowPythonOperator (entity not in top-5 semantic candidates …) (+10 more)",
+      "evidence_ids": [
+        "changed:airflow/contrib/hooks/gcp_dataflow_hook.py:31-40:airflow.contrib.hooks.gcp_dataflow_hook.DataFlowHook",
+        "changed:airflow/contrib/operators/dataflow_operator.py:33-43:airflow.contrib.operators.dataflow_operator.DataFlowJavaOperator",
+        "changed:airflow/contrib/operators/dataflow_operator.py:46-56:airflow.contrib.operators.dataflow_operator.DataFlowPythonOperator",
+        "changed:airflow/contrib/operators/dataflow_operator.py:59-69:airflow.contrib.operators.dataflow_operator.DataflowTemplateOperator",
+        "changed:airflow/gcp/hooks/dataflow.py:344-344:airflow.gcp.hooks.dataflow.DataflowHook",
+        "changed:airflow/gcp/hooks/dataflow.py:59-59:airflow.gcp.hooks.dataflow._fallback_to_project_id_from_variables",
+        "changed:airflow/gcp/operators/dataflow.py:202-202:airflow.gcp.operators.dataflow.DataflowCreateJavaJobOperator.execute",
+        "changed:airflow/gcp/operators/dataflow.py:230-230:airflow.gcp.operators.dataflow.DataflowTemplatedJobStartOperator",
+        "changed:airflow/gcp/operators/dataflow.py:332-332:airflow.gcp.operators.dataflow.DataflowTemplatedJobStartOperator.execute",
+        "changed:airflow/gcp/operators/dataflow.py:344-344:airflow.gcp.operators.dataflow.DataflowCreatePythonJobOperator",
+        "changed:airflow/gcp/operators/dataflow.py:422-422:airflow.gcp.operators.dataflow.DataflowCreatePythonJobOperator.execute",
+        "changed:airflow/gcp/operators/dataflow.py:50-50:airflow.gcp.operators.dataflow.DataflowCreateJavaJobOperator",
+        "changed:airflow/gcp/utils/mlengine_operator_utils.py:226-226:airflow.gcp.utils.mlengine_operator_utils.create_evaluate_ops"
+      ]
+    }
+  ],
+  "evidence": {
+    "cited": [
+      {
+        "evidence_id": "changed:airflow/contrib/hooks/gcp_dataflow_hook.py:31-40:airflow.contrib.hooks.gcp_dataflow_hook.DataFlowHook",
+        "source": "analysis",
+        "source_ref": "diff:airflow/contrib/hooks/gcp_dataflow_hook.py:31-40"
+      },
+      {
+        "evidence_id": "changed:airflow/contrib/operators/dataflow_operator.py:33-43:airflow.contrib.operators.dataflow_operator.DataFlowJavaOperator",
+        "source": "analysis",
+        "source_ref": "diff:airflow/contrib/operators/dataflow_operator.py:33-43"
+      },
+      {
+        "evidence_id": "changed:airflow/contrib/operators/dataflow_operator.py:46-56:airflow.contrib.operators.dataflow_operator.DataFlowPythonOperator",
+        "source": "analysis",
+        "source_ref": "diff:airflow/contrib/operators/dataflow_operator.py:46-56"
+      },
+      {
+        "evidence_id": "changed:airflow/contrib/operators/dataflow_operator.py:59-69:airflow.contrib.operators.dataflow_operator.DataflowTemplateOperator",
+        "source": "analysis",
+        "source_ref": "diff:airflow/contrib/operators/dataflow_operator.py:59-69"
+      },
+      {
+        "evidence_id": "changed:airflow/gcp/hooks/dataflow.py:344-344:airflow.gcp.hooks.dataflow.DataflowHook",
+        "source": "analysis",
+        "source_ref": "diff:airflow/gcp/hooks/dataflow.py:344-344"
+      },
+      {
+        "evidence_id": "changed:airflow/gcp/hooks/dataflow.py:59-59:airflow.gcp.hooks.dataflow._fallback_to_project_id_from_variables",
+        "source": "analysis",
+        "source_ref": "diff:airflow/gcp/hooks/dataflow.py:59-59"
+      },
+      {
+        "evidence_id": "changed:airflow/gcp/operators/dataflow.py:202-202:airflow.gcp.operators.dataflow.DataflowCreateJavaJobOperator.execute",
+        "source": "analysis",
+        "source_ref": "diff:airflow/gcp/operators/dataflow.py:202-202"
+      },
+      {
+        "evidence_id": "changed:airflow/gcp/operators/dataflow.py:230-230:airflow.gcp.operators.dataflow.DataflowTemplatedJobStartOperator",
+        "source": "analysis",
+        "source_ref": "diff:airflow/gcp/operators/dataflow.py:230-230"
+      },
+      {
+        "evidence_id": "changed:airflow/gcp/operators/dataflow.py:332-332:airflow.gcp.operators.dataflow.DataflowTemplatedJobStartOperator.execute",
+        "source": "analysis",
+        "source_ref": "diff:airflow/gcp/operators/dataflow.py:332-332"
+      },
+      {
+        "evidence_id": "changed:airflow/gcp/operators/dataflow.py:344-344:airflow.gcp.operators.dataflow.DataflowCreatePythonJobOperator",
+        "source": "analysis",
+        "source_ref": "diff:airflow/gcp/operators/dataflow.py:344-344"
+      },
+      {
+        "evidence_id": "changed:airflow/gcp/operators/dataflow.py:422-422:airflow.gcp.operators.dataflow.DataflowCreatePythonJobOperator.execute",
+        "source": "analysis",
+        "source_ref": "diff:airflow/gcp/operators/dataflow.py:422-422"
+      },
+      {
+        "evidence_id": "changed:airflow/gcp/operators/dataflow.py:50-50:airflow.gcp.operators.dataflow.DataflowCreateJavaJobOperator",
+        "source": "analysis",
+        "source_ref": "diff:airflow/gcp/operators/dataflow.py:50-50"
+      },
+      {
+        "evidence_id": "changed:airflow/gcp/utils/mlengine_operator_utils.py:226-226:airflow.gcp.utils.mlengine_operator_utils.create_evaluate_ops",
+        "source": "analysis",
+        "source_ref": "diff:airflow/gcp/utils/mlengine_operator_utils.py:226-226"
+      },
+      {
+        "evidence_id": "governance:9b79c3963c8e9c9d3830e64f17ec0830ea062f7a",
+        "source": null,
+        "source_ref": null
+      }
+    ],
+    "change": {
+      "base_sha": "9b79c3963c8e9c9d3830e64f17ec0830ea062f7a",
+      "head_sha": "054d185fdf33fd6a7228dfb2d47de0c273a99c6d",
+      "merge_base_sha": "4e1b0aa7c52e79eeb99698e6190e6f39ca3cab7f",
+      "pr_number": 6852,
+      "repo": "apache/airflow"
+    },
+    "collected_at": "2019-12-19T14:51:51Z",
+    "codeatlas_version": "0.1.0",
+    "model_ids": [],
+    "extractor_versions": {
+      "calls": "calls@0.3.0",
+      "code": "code@0.1.0",
+      "criteria": "criteria@0.1.0",
+      "github": "0.1.0",
+      "governance": "governance@0.1.0",
+      "jira": "0.1.0",
+      "keys": "keys@0.1.0",
+      "lifecycle": "0.1.0",
+      "semantic": "semantic-run@1"
+    },
+    "effective_policy_hash": "b1fb0daaffd98a2b3a8949fb92f4e537a9b912ffa5bae3177f45d7225e7c85aa",
+    "policy_source": "frozen manifest sha256:a95926466b6af4d6909ff1919efd4517c7e5c56ec1079e4e432d72162a1a7829",
+    "work_items": [
+      {
+        "key": "AIRFLOW-6101",
+        "found_in": "branch",
+        "commit_sha": null,
+        "evidence_id": "keys:branch:-:AIRFLOW-6101"
+      },
+      {
+        "key": "AIRFLOW-6101",
+        "found_in": "commit",
+        "commit_sha": "054d185fdf33fd6a7228dfb2d47de0c273a99c6d",
+        "evidence_id": "keys:commit:054d185fdf33fd6a7228dfb2d47de0c273a99c6d:AIRFLOW-6101"
+      },
+      {
+        "key": "AIRFLOW-6101",
+        "found_in": "pr_title",
+        "commit_sha": null,
+        "evidence_id": "keys:pr_title:-:AIRFLOW-6101"
+      }
+    ],
+    "changed": [
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/contrib/hooks/gcp_dataflow_hook.py",
+        "hunk_lines": [
+          23,
+          23
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/contrib/hooks/gcp_dataflow_hook.py:23-23:unresolved"
+      },
+      {
+        "entity_id": "airflow.contrib.hooks.gcp_dataflow_hook.DataFlowHook",
+        "change": "modified",
+        "file": "airflow/contrib/hooks/gcp_dataflow_hook.py",
+        "hunk_lines": [
+          31,
+          40
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/contrib/hooks/gcp_dataflow_hook.py:31-40:airflow.contrib.hooks.gcp_dataflow_hook.DataFlowHook"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/contrib/operators/dataflow_operator.py",
+        "hunk_lines": [
+          23,
+          24
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/contrib/operators/dataflow_operator.py:23-24:unresolved"
+      },
+      {
+        "entity_id": "airflow.contrib.operators.dataflow_operator.DataFlowJavaOperator",
+        "change": "modified",
+        "file": "airflow/contrib/operators/dataflow_operator.py",
+        "hunk_lines": [
+          33,
+          43
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/contrib/operators/dataflow_operator.py:33-43:airflow.contrib.operators.dataflow_operator.DataFlowJavaOperator"
+      },
+      {
+        "entity_id": "airflow.contrib.operators.dataflow_operator.DataFlowPythonOperator",
+        "change": "modified",
+        "file": "airflow/contrib/operators/dataflow_operator.py",
+        "hunk_lines": [
+          46,
+          56
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/contrib/operators/dataflow_operator.py:46-56:airflow.contrib.operators.dataflow_operator.DataFlowPythonOperator"
+      },
+      {
+        "entity_id": "airflow.contrib.operators.dataflow_operator.DataflowTemplateOperator",
+        "change": "modified",
+        "file": "airflow/contrib/operators/dataflow_operator.py",
+        "hunk_lines": [
+          59,
+          69
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/contrib/operators/dataflow_operator.py:59-69:airflow.contrib.operators.dataflow_operator.DataflowTemplateOperator"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/gcp/example_dags/example_dataflow.py",
+        "hunk_lines": [
+          28,
+          29
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/gcp/example_dags/example_dataflow.py:28-29:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/gcp/example_dags/example_dataflow.py",
+        "hunk_lines": [
+          54,
+          54
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/gcp/example_dags/example_dataflow.py:54-54:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/gcp/example_dags/example_dataflow.py",
+        "hunk_lines": [
+          68,
+          68
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/gcp/example_dags/example_dataflow.py:68-68:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/gcp/example_dags/example_dataflow.py",
+        "hunk_lines": [
+          80,
+          80
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/gcp/example_dags/example_dataflow.py:80-80:unresolved"
+      },
+      {
+        "entity_id": "airflow.gcp.hooks.dataflow.DataflowHook",
+        "change": "modified",
+        "file": "airflow/gcp/hooks/dataflow.py",
+        "hunk_lines": [
+          344,
+          344
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/gcp/hooks/dataflow.py:344-344:airflow.gcp.hooks.dataflow.DataflowHook"
+      },
+      {
+        "entity_id": "airflow.gcp.hooks.dataflow._fallback_to_project_id_from_variables",
+        "change": "modified",
+        "file": "airflow/gcp/hooks/dataflow.py",
+        "hunk_lines": [
+          59,
+          59
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/gcp/hooks/dataflow.py:59-59:airflow.gcp.hooks.dataflow._fallback_to_project_id_from_variables"
+      },
+      {
+        "entity_id": "airflow.gcp.operators.dataflow.DataflowCreateJavaJobOperator.execute",
+        "change": "modified",
+        "file": "airflow/gcp/operators/dataflow.py",
+        "hunk_lines": [
+          202,
+          202
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/gcp/operators/dataflow.py:202-202:airflow.gcp.operators.dataflow.DataflowCreateJavaJobOperator.execute"
+      },
+      {
+        "entity_id": "airflow.gcp.operators.dataflow.DataflowTemplatedJobStartOperator",
+        "change": "modified",
+        "file": "airflow/gcp/operators/dataflow.py",
+        "hunk_lines": [
+          230,
+          230
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/gcp/operators/dataflow.py:230-230:airflow.gcp.operators.dataflow.DataflowTemplatedJobStartOperator"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/gcp/operators/dataflow.py",
+        "hunk_lines": [
+          31,
+          31
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/gcp/operators/dataflow.py:31-31:unresolved"
+      },
+      {
+        "entity_id": "airflow.gcp.operators.dataflow.DataflowTemplatedJobStartOperator.execute",
+        "change": "modified",
+        "file": "airflow/gcp/operators/dataflow.py",
+        "hunk_lines": [
+          332,
+          332
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/gcp/operators/dataflow.py:332-332:airflow.gcp.operators.dataflow.DataflowTemplatedJobStartOperator.execute"
+      },
+      {
+        "entity_id": "airflow.gcp.operators.dataflow.DataflowCreatePythonJobOperator",
+        "change": "modified",
+        "file": "airflow/gcp/operators/dataflow.py",
+        "hunk_lines": [
+          344,
+          344
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/gcp/operators/dataflow.py:344-344:airflow.gcp.operators.dataflow.DataflowCreatePythonJobOperator"
+      },
+      {
+        "entity_id": "airflow.gcp.operators.dataflow.DataflowCreatePythonJobOperator.execute",
+        "change": "modified",
+        "file": "airflow/gcp/operators/dataflow.py",
+        "hunk_lines": [
+          422,
+          422
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/gcp/operators/dataflow.py:422-422:airflow.gcp.operators.dataflow.DataflowCreatePythonJobOperator.execute"
+      },
+      {
+        "entity_id": "airflow.gcp.operators.dataflow.DataflowCreateJavaJobOperator",
+        "change": "modified",
+        "file": "airflow/gcp/operators/dataflow.py",
+        "hunk_lines": [
+          50,
+          50
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/gcp/operators/dataflow.py:50-50:airflow.gcp.operators.dataflow.DataflowCreateJavaJobOperator"
+      },
+      {
+        "entity_id": "airflow.gcp.utils.mlengine_operator_utils.create_evaluate_ops",
+        "change": "modified",
+        "file": "airflow/gcp/utils/mlengine_operator_utils.py",
+        "hunk_lines": [
+          226,
+          226
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/gcp/utils/mlengine_operator_utils.py:226-226:airflow.gcp.utils.mlengine_operator_utils.create_evaluate_ops"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/gcp/utils/mlengine_operator_utils.py",
+        "hunk_lines": [
+          33,
+          33
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:airflow/gcp/utils/mlengine_operator_utils.py:33-33:unresolved"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_dataflow.TestDataflowHook",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_dataflow.py",
+        "hunk_lines": [
+          145,
+          145
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_dataflow.py:145-145:tests.gcp.hooks.test_dataflow.TestDataflowHook"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_dataflow.TestDataflowHook.setUp",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_dataflow.py",
+        "hunk_lines": [
+          150,
+          150
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_dataflow.py:150-150:tests.gcp.hooks.test_dataflow.TestDataflowHook.setUp"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_dataflow.TestDataflowHook",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_dataflow.py",
+        "hunk_lines": [
+          152,
+          152
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_dataflow.py:152-152:tests.gcp.hooks.test_dataflow.TestDataflowHook"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_dataflow.TestDataflowHook",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_dataflow.py",
+        "hunk_lines": [
+          164,
+          164
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_dataflow.py:164-164:tests.gcp.hooks.test_dataflow.TestDataflowHook"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_dataflow.TestDataflowHook",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_dataflow.py",
+        "hunk_lines": [
+          195,
+          195
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_dataflow.py:195-195:tests.gcp.hooks.test_dataflow.TestDataflowHook"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_dataflow.TestDataflowHook",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_dataflow.py",
+        "hunk_lines": [
+          222,
+          222
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_dataflow.py:222-222:tests.gcp.hooks.test_dataflow.TestDataflowHook"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_dataflow.TestDataflowHook",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_dataflow.py",
+        "hunk_lines": [
+          246,
+          246
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_dataflow.py:246-246:tests.gcp.hooks.test_dataflow.TestDataflowHook"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "tests/gcp/hooks/test_dataflow.py",
+        "hunk_lines": [
+          28,
+          28
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_dataflow.py:28-28:unresolved"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_dataflow.TestDataflowTemplateHook",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_dataflow.py",
+        "hunk_lines": [
+          297,
+          297
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_dataflow.py:297-297:tests.gcp.hooks.test_dataflow.TestDataflowTemplateHook"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_dataflow.TestDataflowTemplateHook.setUp",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_dataflow.py",
+        "hunk_lines": [
+          302,
+          302
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_dataflow.py:302-302:tests.gcp.hooks.test_dataflow.TestDataflowTemplateHook.setUp"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_dataflow.TestDataflowTemplateHook",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_dataflow.py",
+        "hunk_lines": [
+          304,
+          304
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_dataflow.py:304-304:tests.gcp.hooks.test_dataflow.TestDataflowTemplateHook"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_dataflow.TestDataflowTemplateHook",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_dataflow.py",
+        "hunk_lines": [
+          320,
+          320
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_dataflow.py:320-320:tests.gcp.hooks.test_dataflow.TestDataflowTemplateHook"
+      },
+      {
+        "entity_id": "tests.gcp.hooks.test_dataflow.TestDataflowJob",
+        "change": "modified",
+        "file": "tests/gcp/hooks/test_dataflow.py",
+        "hunk_lines": [
+          363,
+          363
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/hooks/test_dataflow.py:363-363:tests.gcp.hooks.test_dataflow.TestDataflowJob"
+      },
+      {
+        "entity_id": "tests.gcp.operators.test_dataflow.TestDataflowJavaOperator",
+        "change": "modified",
+        "file": "tests/gcp/operators/test_dataflow.py",
+        "hunk_lines": [
+          118,
+          118
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_dataflow.py:118-118:tests.gcp.operators.test_dataflow.TestDataflowJavaOperator"
+      },
+      {
+        "entity_id": "tests.gcp.operators.test_dataflow.TestDataflowJavaOperator.setUp",
+        "change": "modified",
+        "file": "tests/gcp/operators/test_dataflow.py",
+        "hunk_lines": [
+          121,
+          121
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_dataflow.py:121-121:tests.gcp.operators.test_dataflow.TestDataflowJavaOperator.setUp"
+      },
+      {
+        "entity_id": "tests.gcp.operators.test_dataflow.TestDataflowJavaOperator",
+        "change": "modified",
+        "file": "tests/gcp/operators/test_dataflow.py",
+        "hunk_lines": [
+          143,
+          143
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_dataflow.py:143-143:tests.gcp.operators.test_dataflow.TestDataflowJavaOperator"
+      },
+      {
+        "entity_id": "tests.gcp.operators.test_dataflow.TestDataflowJavaOperator.test_exec",
+        "change": "modified",
+        "file": "tests/gcp/operators/test_dataflow.py",
+        "hunk_lines": [
+          146,
+          146
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_dataflow.py:146-146:tests.gcp.operators.test_dataflow.TestDataflowJavaOperator.test_exec"
+      },
+      {
+        "entity_id": "tests.gcp.operators.test_dataflow.TestDataflowJavaOperator",
+        "change": "modified",
+        "file": "tests/gcp/operators/test_dataflow.py",
+        "hunk_lines": [
+          165,
+          165
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_dataflow.py:165-165:tests.gcp.operators.test_dataflow.TestDataflowJavaOperator"
+      },
+      {
+        "entity_id": "tests.gcp.operators.test_dataflow.TestDataflowJavaOperator.test_check_job_running_exec",
+        "change": "modified",
+        "file": "tests/gcp/operators/test_dataflow.py",
+        "hunk_lines": [
+          168,
+          168
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_dataflow.py:168-168:tests.gcp.operators.test_dataflow.TestDataflowJavaOperator.test_check_job_running_exec"
+      },
+      {
+        "entity_id": "tests.gcp.operators.test_dataflow.TestDataflowJavaOperator",
+        "change": "modified",
+        "file": "tests/gcp/operators/test_dataflow.py",
+        "hunk_lines": [
+          183,
+          183
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_dataflow.py:183-183:tests.gcp.operators.test_dataflow.TestDataflowJavaOperator"
+      },
+      {
+        "entity_id": "tests.gcp.operators.test_dataflow.TestDataflowJavaOperator.test_check_job_not_running_exec",
+        "change": "modified",
+        "file": "tests/gcp/operators/test_dataflow.py",
+        "hunk_lines": [
+          186,
+          186
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_dataflow.py:186-186:tests.gcp.operators.test_dataflow.TestDataflowJavaOperator.test_check_job_not_running_exec"
+      },
+      {
+        "entity_id": "tests.gcp.operators.test_dataflow.TestDataflowJavaOperator",
+        "change": "modified",
+        "file": "tests/gcp/operators/test_dataflow.py",
+        "hunk_lines": [
+          208,
+          208
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_dataflow.py:208-208:tests.gcp.operators.test_dataflow.TestDataflowJavaOperator"
+      },
+      {
+        "entity_id": "tests.gcp.operators.test_dataflow.TestDataflowJavaOperator.test_check_multiple_job_exec",
+        "change": "modified",
+        "file": "tests/gcp/operators/test_dataflow.py",
+        "hunk_lines": [
+          211,
+          211
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_dataflow.py:211-211:tests.gcp.operators.test_dataflow.TestDataflowJavaOperator.test_check_multiple_job_exec"
+      },
+      {
+        "entity_id": "tests.gcp.operators.test_dataflow.TestDataflowTemplateOperator",
+        "change": "modified",
+        "file": "tests/gcp/operators/test_dataflow.py",
+        "hunk_lines": [
+          235,
+          235
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_dataflow.py:235-235:tests.gcp.operators.test_dataflow.TestDataflowTemplateOperator"
+      },
+      {
+        "entity_id": "tests.gcp.operators.test_dataflow.TestDataflowTemplateOperator.setUp",
+        "change": "modified",
+        "file": "tests/gcp/operators/test_dataflow.py",
+        "hunk_lines": [
+          238,
+          238
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_dataflow.py:238-238:tests.gcp.operators.test_dataflow.TestDataflowTemplateOperator.setUp"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "tests/gcp/operators/test_dataflow.py",
+        "hunk_lines": [
+          24,
+          25
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_dataflow.py:24-25:unresolved"
+      },
+      {
+        "entity_id": "tests.gcp.operators.test_dataflow.TestDataflowTemplateOperator",
+        "change": "modified",
+        "file": "tests/gcp/operators/test_dataflow.py",
+        "hunk_lines": [
+          256,
+          256
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_dataflow.py:256-256:tests.gcp.operators.test_dataflow.TestDataflowTemplateOperator"
+      },
+      {
+        "entity_id": "tests.gcp.operators.test_dataflow.TestDataflowTemplateOperator.test_exec",
+        "change": "modified",
+        "file": "tests/gcp/operators/test_dataflow.py",
+        "hunk_lines": [
+          258,
+          258
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_dataflow.py:258-258:tests.gcp.operators.test_dataflow.TestDataflowTemplateOperator.test_exec"
+      },
+      {
+        "entity_id": "tests.gcp.operators.test_dataflow.TestDataflowPythonOperator",
+        "change": "modified",
+        "file": "tests/gcp/operators/test_dataflow.py",
+        "hunk_lines": [
+          65,
+          65
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_dataflow.py:65-65:tests.gcp.operators.test_dataflow.TestDataflowPythonOperator"
+      },
+      {
+        "entity_id": "tests.gcp.operators.test_dataflow.TestDataflowPythonOperator.setUp",
+        "change": "modified",
+        "file": "tests/gcp/operators/test_dataflow.py",
+        "hunk_lines": [
+          68,
+          68
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_dataflow.py:68-68:tests.gcp.operators.test_dataflow.TestDataflowPythonOperator.setUp"
+      },
+      {
+        "entity_id": "tests.gcp.operators.test_dataflow.TestDataflowPythonOperator",
+        "change": "modified",
+        "file": "tests/gcp/operators/test_dataflow.py",
+        "hunk_lines": [
+          90,
+          90
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_dataflow.py:90-90:tests.gcp.operators.test_dataflow.TestDataflowPythonOperator"
+      },
+      {
+        "entity_id": "tests.gcp.operators.test_dataflow.TestDataflowPythonOperator.test_exec",
+        "change": "modified",
+        "file": "tests/gcp/operators/test_dataflow.py",
+        "hunk_lines": [
+          93,
+          93
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_dataflow.py:93-93:tests.gcp.operators.test_dataflow.TestDataflowPythonOperator.test_exec"
+      },
+      {
+        "entity_id": "tests.gcp.operators.test_mlengine_utils.TestCreateEvaluateOps.test_successful_run",
+        "change": "modified",
+        "file": "tests/gcp/operators/test_mlengine_utils.py",
+        "hunk_lines": [
+          99,
+          99
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/gcp/operators/test_mlengine_utils.py:99-99:tests.gcp.operators.test_mlengine_utils.TestCreateEvaluateOps.test_successful_run"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "tests/test_core_to_contrib.py",
+        "hunk_lines": [
+          162,
+          162
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/test_core_to_contrib.py:162-162:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "tests/test_core_to_contrib.py",
+        "hunk_lines": [
+          166,
+          166
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/test_core_to_contrib.py:166-166:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "tests/test_core_to_contrib.py",
+        "hunk_lines": [
+          170,
+          170
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/test_core_to_contrib.py:170-170:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "tests/test_core_to_contrib.py",
+        "hunk_lines": [
+          36,
+          36
+        ],
+        "commit_shas": [
+          "054d185fdf33fd6a7228dfb2d47de0c273a99c6d"
+        ],
+        "evidence_id": "changed:tests/test_core_to_contrib.py:36-36:unresolved"
+      }
+    ],
+    "criteria": [],
+    "candidates_top5": [],
+    "semantic_run": null,
+    "frozen_jira_cutoff_keys": [
+      "AIRFLOW-6101"
+    ],
+    "collection_notes": [
+      "AIRFLOW-6101: cutoff text and state are snapshots; lifecycle history is incomplete",
+      "AIRFLOW-6101: semantic ranking unavailable without a historical version identity",
+      "Offline frozen evidence; status and membership depend on recorded sources.",
+      "no CODEOWNERS at base 9b79c3963c8e",
+      "no acceptance criteria found in the linked requirements",
+      "semantic ranker codet5p unavailable: disabled (bm25_only)",
+      "semantic ranker minilm unavailable: disabled (bm25_only)"
+    ]
+  }
+}

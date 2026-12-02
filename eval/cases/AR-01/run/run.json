@@ -1,0 +1,219 @@
+{
+  "case_id": "AR-01",
+  "set": "scored",
+  "status": "ok",
+  "exit_code": 2,
+  "command": "codeatlas collect-frozen --case eval/cases/AR-01 --repo-path eval/repos/arrow --store <store>",
+  "codeatlas_sha": "bd137772c1a682c3d917a8dd431364acb67fa4e8",
+  "python": "3.12.12",
+  "os": "Windows-11-10.0.26100-SP0",
+  "policy_file": "eval/policies/arrow.yaml",
+  "policy_sha256": "b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55",
+  "decision_cutoff_utc": "2022-04-05T13:16:56Z",
+  "started_at_utc": "2026-12-02T08:53:25Z",
+  "finished_at_utc": "2026-12-02T08:53:36Z",
+  "wall_ms": 10375,
+  "stage_timings_ms": {
+    "resolve_change": 1,
+    "collect_requirements": 0,
+    "diff": 59,
+    "governance": 1,
+    "code": 4797,
+    "criteria": 0,
+    "semantic": 1012,
+    "freeze": 1,
+    "store": 378,
+    "evaluate": 1
+  },
+  "bundle_hash": "7019593eae1a0e5346ecefb0230d6e838b9ef68041d7ce162937bb41490b8abf",
+  "verdict": {
+    "value": "REVIEW",
+    "ruleset_version": "C1@1-frozen4,C2@1,C3@1-frozen4,C4@1-frozen4,C5@3,C6@1-frozen4,C7@0-stub-frozen4,C8@1-frozen4,C9@3",
+    "verdict_hash": "fcd25f5c21f298f2ecc8667de471e38b97b33cddff0dea4aa1b33664559e2cd9"
+  },
+  "results": [
+    {
+      "case": "C1",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "ARROW-13922: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C2",
+      "outcome": "SATISFIED",
+      "severity": "none",
+      "required": false,
+      "message": "No governance files were modified by this PR.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C3",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "block",
+      "required": true,
+      "message": "ARROW-13922: historical workflow categories and approval identity are unavailable",
+      "evidence_ids": []
+    },
+    {
+      "case": "C4",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "ARROW-13922: historical assignee transitions do not establish stable Jira account identities",
+      "evidence_ids": []
+    },
+    {
+      "case": "C5",
+      "outcome": "NOT_APPLICABLE",
+      "severity": "none",
+      "required": false,
+      "message": "No CODEOWNERS file at the base commit.",
+      "evidence_ids": [
+        "governance:e92c77564592fadc0d8e6a34964f79d26b9448d4"
+      ]
+    },
+    {
+      "case": "C6",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "ARROW-13922: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C7",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "Historical requirement labels are unavailable in the frozen case.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C8",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "ARROW-13922: historical workflow categories and approval identity are unavailable",
+      "evidence_ids": []
+    },
+    {
+      "case": "C9",
+      "outcome": "VIOLATED",
+      "severity": "review",
+      "required": false,
+      "message": "1 changed entity(ies) flagged by the advisory traceability heuristic: python.pyarrow.parquet._ParquetDatasetV2.__init__ (entity not in top-5 semantic candidates …)",
+      "evidence_ids": [
+        "changed:python/pyarrow/parquet.py:1794-1794:python.pyarrow.parquet._ParquetDatasetV2.__init__"
+      ]
+    }
+  ],
+  "evidence": {
+    "cited": [
+      {
+        "evidence_id": "changed:python/pyarrow/parquet.py:1794-1794:python.pyarrow.parquet._ParquetDatasetV2.__init__",
+        "source": "analysis",
+        "source_ref": "diff:python/pyarrow/parquet.py:1794-1794"
+      },
+      {
+        "evidence_id": "governance:e92c77564592fadc0d8e6a34964f79d26b9448d4",
+        "source": null,
+        "source_ref": null
+      }
+    ],
+    "change": {
+      "base_sha": "e92c77564592fadc0d8e6a34964f79d26b9448d4",
+      "head_sha": "b0bca6261e52b37eba05d3e411312688f2005552",
+      "merge_base_sha": "041cd7069648a16c1bb9eb1c2c1ef1cc2e9b6943",
+      "pr_number": 12797,
+      "repo": "apache/arrow"
+    },
+    "collected_at": "2022-04-05T13:16:56Z",
+    "codeatlas_version": "0.1.0",
+    "model_ids": [],
+    "extractor_versions": {
+      "calls": "calls@0.3.0",
+      "code": "code@0.1.0",
+      "criteria": "criteria@0.1.0",
+      "github": "0.1.0",
+      "governance": "governance@0.1.0",
+      "jira": "0.1.0",
+      "keys": "keys@0.1.0",
+      "lifecycle": "0.1.0",
+      "semantic": "semantic-run@1"
+    },
+    "effective_policy_hash": "b1fb0daaffd98a2b3a8949fb92f4e537a9b912ffa5bae3177f45d7225e7c85aa",
+    "policy_source": "frozen manifest sha256:488be8b99571298e75c6b08d7c773acb8f6cf1662e22da0b3cee6f4977d5989d",
+    "work_items": [
+      {
+        "key": "ARROW-13922",
+        "found_in": "branch",
+        "commit_sha": null,
+        "evidence_id": "keys:branch:-:ARROW-13922"
+      },
+      {
+        "key": "ARROW-13922",
+        "found_in": "commit",
+        "commit_sha": "b0bca6261e52b37eba05d3e411312688f2005552",
+        "evidence_id": "keys:commit:b0bca6261e52b37eba05d3e411312688f2005552:ARROW-13922"
+      },
+      {
+        "key": "ARROW-13922",
+        "found_in": "commit",
+        "commit_sha": "b983146176725ead684cac4d227150cd10427df4",
+        "evidence_id": "keys:commit:b983146176725ead684cac4d227150cd10427df4:ARROW-13922"
+      },
+      {
+        "key": "ARROW-13922",
+        "found_in": "pr_title",
+        "commit_sha": null,
+        "evidence_id": "keys:pr_title:-:ARROW-13922"
+      }
+    ],
+    "changed": [
+      {
+        "entity_id": "python.pyarrow.parquet._ParquetDatasetV2.__init__",
+        "change": "modified",
+        "file": "python/pyarrow/parquet.py",
+        "hunk_lines": [
+          1794,
+          1794
+        ],
+        "commit_shas": [
+          "b983146176725ead684cac4d227150cd10427df4"
+        ],
+        "evidence_id": "changed:python/pyarrow/parquet.py:1794-1794:python.pyarrow.parquet._ParquetDatasetV2.__init__"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "python/pyarrow/tests/parquet/test_dataset.py",
+        "hunk_lines": [
+          643,
+          656
+        ],
+        "commit_shas": [
+          "b0bca6261e52b37eba05d3e411312688f2005552",
+          "b983146176725ead684cac4d227150cd10427df4"
+        ],
+        "evidence_id": "changed:python/pyarrow/tests/parquet/test_dataset.py:643-656:unresolved"
+      }
+    ],
+    "criteria": [],
+    "candidates_top5": [],
+    "semantic_run": null,
+    "frozen_jira_cutoff_keys": [
+      "ARROW-13922"
+    ],
+    "collection_notes": [
+      "ARROW-13922: cutoff text and state are snapshots; lifecycle history is incomplete",
+      "ARROW-13922: semantic ranking unavailable without a historical version identity",
+      "Offline frozen evidence; status and membership depend on recorded sources.",
+      "no CODEOWNERS at base e92c77564592",
+      "no acceptance criteria found in the linked requirements",
+      "semantic ranker codet5p unavailable: disabled (bm25_only)",
+      "semantic ranker minilm unavailable: disabled (bm25_only)"
+    ]
+  }
+}

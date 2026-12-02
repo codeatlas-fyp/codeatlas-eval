@@ -1,0 +1,208 @@
+{
+  "case_id": "SP-02",
+  "set": "scored",
+  "status": "ok",
+  "exit_code": 2,
+  "command": "codeatlas collect-frozen --case eval/cases/SP-02 --repo-path eval/repos/spark --store <store>",
+  "codeatlas_sha": "bd137772c1a682c3d917a8dd431364acb67fa4e8",
+  "python": "3.12.12",
+  "os": "Windows-11-10.0.26100-SP0",
+  "policy_file": "eval/policies/spark.yaml",
+  "policy_sha256": "b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55",
+  "decision_cutoff_utc": "2022-06-13T00:04:05Z",
+  "started_at_utc": "2026-12-02T08:54:08Z",
+  "finished_at_utc": "2026-12-02T08:54:22Z",
+  "wall_ms": 14404,
+  "stage_timings_ms": {
+    "resolve_change": 1,
+    "collect_requirements": 0,
+    "diff": 79,
+    "governance": 1,
+    "code": 8242,
+    "criteria": 0,
+    "semantic": 4064,
+    "freeze": 1,
+    "store": 831,
+    "evaluate": 2
+  },
+  "bundle_hash": "354adabd9042fc69b661f81536e361151b7d1c96baf1b0e8116bd258b0dccda7",
+  "verdict": {
+    "value": "REVIEW",
+    "ruleset_version": "C1@1-frozen4,C2@1,C3@1-frozen4,C4@1-frozen4,C5@3,C6@1-frozen4,C7@0-stub-frozen4,C8@1-frozen4,C9@3",
+    "verdict_hash": "678d725862affcf69c9e6a0fdb0cd1441287fb2730fae394745f361ce8553a8c"
+  },
+  "results": [
+    {
+      "case": "C1",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "SPARK-39443: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C2",
+      "outcome": "SATISFIED",
+      "severity": "none",
+      "required": false,
+      "message": "No governance files were modified by this PR.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C3",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "block",
+      "required": true,
+      "message": "SPARK-39443: historical workflow categories and approval identity are unavailable",
+      "evidence_ids": []
+    },
+    {
+      "case": "C4",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "SPARK-39443: historical assignee transitions do not establish stable Jira account identities",
+      "evidence_ids": []
+    },
+    {
+      "case": "C5",
+      "outcome": "NOT_APPLICABLE",
+      "severity": "none",
+      "required": false,
+      "message": "No CODEOWNERS file at the base commit.",
+      "evidence_ids": [
+        "governance:a6c724ed816bd83cc6b3f5178b462e63b8e85972"
+      ]
+    },
+    {
+      "case": "C6",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "SPARK-39443: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C7",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "Historical requirement labels are unavailable in the frozen case.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C8",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "SPARK-39443: historical workflow categories and approval identity are unavailable",
+      "evidence_ids": []
+    },
+    {
+      "case": "C9",
+      "outcome": "VIOLATED",
+      "severity": "review",
+      "required": false,
+      "message": "2 changed entity(ies) flagged by the advisory traceability heuristic: python.pyspark.sql.functions.first (all 2 commit(s) had no work-item key…), python.pyspark.sql.functions.col (all 2 commit(s) had no work-item key…)",
+      "evidence_ids": [
+        "changed:python/pyspark/sql/functions.py:1245-1254:python.pyspark.sql.functions.first",
+        "changed:python/pyspark/sql/functions.py:144-144:python.pyspark.sql.functions.col"
+      ]
+    }
+  ],
+  "evidence": {
+    "cited": [
+      {
+        "evidence_id": "changed:python/pyspark/sql/functions.py:1245-1254:python.pyspark.sql.functions.first",
+        "source": "analysis",
+        "source_ref": "diff:python/pyspark/sql/functions.py:1245-1254"
+      },
+      {
+        "evidence_id": "changed:python/pyspark/sql/functions.py:144-144:python.pyspark.sql.functions.col",
+        "source": "analysis",
+        "source_ref": "diff:python/pyspark/sql/functions.py:144-144"
+      },
+      {
+        "evidence_id": "governance:a6c724ed816bd83cc6b3f5178b462e63b8e85972",
+        "source": null,
+        "source_ref": null
+      }
+    ],
+    "change": {
+      "base_sha": "a6c724ed816bd83cc6b3f5178b462e63b8e85972",
+      "head_sha": "20d35667786c03f6c8206a60a21c2f30b4a0fd96",
+      "merge_base_sha": "93c10d0f3e432329c5b8d4701c24996ab0b370f8",
+      "pr_number": 36840,
+      "repo": "apache/spark"
+    },
+    "collected_at": "2022-06-13T00:04:05Z",
+    "codeatlas_version": "0.1.0",
+    "model_ids": [],
+    "extractor_versions": {
+      "calls": "calls@0.3.0",
+      "code": "code@0.1.0",
+      "criteria": "criteria@0.1.0",
+      "github": "0.1.0",
+      "governance": "governance@0.1.0",
+      "jira": "0.1.0",
+      "keys": "keys@0.1.0",
+      "lifecycle": "0.1.0",
+      "semantic": "semantic-run@1"
+    },
+    "effective_policy_hash": "b1fb0daaffd98a2b3a8949fb92f4e537a9b912ffa5bae3177f45d7225e7c85aa",
+    "policy_source": "frozen manifest sha256:0e3e5e260aad97a3a2ae58dbbd7864d6618c101f05f79d5130147dcfa92268f6",
+    "work_items": [
+      {
+        "key": "SPARK-39443",
+        "found_in": "pr_title",
+        "commit_sha": null,
+        "evidence_id": "keys:pr_title:-:SPARK-39443"
+      }
+    ],
+    "changed": [
+      {
+        "entity_id": "python.pyspark.sql.functions.first",
+        "change": "modified",
+        "file": "python/pyspark/sql/functions.py",
+        "hunk_lines": [
+          1245,
+          1254
+        ],
+        "commit_shas": [
+          "20d35667786c03f6c8206a60a21c2f30b4a0fd96",
+          "a33e3e6b6748de8e1e8319f9b6f43f82fa271f4b"
+        ],
+        "evidence_id": "changed:python/pyspark/sql/functions.py:1245-1254:python.pyspark.sql.functions.first"
+      },
+      {
+        "entity_id": "python.pyspark.sql.functions.col",
+        "change": "modified",
+        "file": "python/pyspark/sql/functions.py",
+        "hunk_lines": [
+          144,
+          144
+        ],
+        "commit_shas": [
+          "20d35667786c03f6c8206a60a21c2f30b4a0fd96",
+          "a33e3e6b6748de8e1e8319f9b6f43f82fa271f4b"
+        ],
+        "evidence_id": "changed:python/pyspark/sql/functions.py:144-144:python.pyspark.sql.functions.col"
+      }
+    ],
+    "criteria": [],
+    "candidates_top5": [],
+    "semantic_run": null,
+    "frozen_jira_cutoff_keys": [
+      "SPARK-39443"
+    ],
+    "collection_notes": [
+      "Offline frozen evidence; status and membership depend on recorded sources.",
+      "SPARK-39443: cutoff text and state are snapshots; lifecycle history is incomplete",
+      "SPARK-39443: semantic ranking unavailable without a historical version identity",
+      "no CODEOWNERS at base a6c724ed816b",
+      "no acceptance criteria found in the linked requirements",
+      "semantic ranker codet5p unavailable: disabled (bm25_only)",
+      "semantic ranker minilm unavailable: disabled (bm25_only)"
+    ]
+  }
+}

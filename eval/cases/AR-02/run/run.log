@@ -1,0 +1,6 @@
+# exit code 4
+# --- stderr ---
+{"ts": "2026-12-02T08:53:37.285280Z", "level": "ERROR", "event": "error", "run_id": "240a43d072ec4c89ac1c7da91cf0a950", "error": "ConfigError", "message": "Frozen requirement links cannot be reproduced from historical sources."}
+error (ConfigError): Frozen requirement links cannot be reproduced from historical sources.
+
+# --- stdout ---

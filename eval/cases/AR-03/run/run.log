@@ -1,0 +1,35 @@
+# exit code 2
+# --- stderr ---
+{"ts": "2026-12-02T08:57:53.098099Z", "level": "INFO", "event": "stage_start", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "resolve_change"}
+{"ts": "2026-12-02T08:57:53.099276Z", "level": "INFO", "event": "stage_end", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "resolve_change", "duration_ms": 1}
+{"ts": "2026-12-02T08:57:53.099276Z", "level": "INFO", "event": "stage_start", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "collect_requirements"}
+{"ts": "2026-12-02T08:57:53.099276Z", "level": "INFO", "event": "stage_end", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "collect_requirements", "duration_ms": 0}
+{"ts": "2026-12-02T08:57:53.099276Z", "level": "INFO", "event": "stage_start", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "diff"}
+{"ts": "2026-12-02T08:57:53.176440Z", "level": "INFO", "event": "stage_end", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "diff", "duration_ms": 76}
+{"ts": "2026-12-02T08:57:53.176440Z", "level": "INFO", "event": "stage_start", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "governance"}
+{"ts": "2026-12-02T08:57:53.176952Z", "level": "INFO", "event": "stage_end", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "governance", "duration_ms": 1}
+{"ts": "2026-12-02T08:57:53.176952Z", "level": "INFO", "event": "stage_start", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "code"}
+{"ts": "2026-12-02T08:57:57.289561Z", "level": "INFO", "event": "stage_end", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "code", "duration_ms": 4112}
+{"ts": "2026-12-02T08:57:57.289561Z", "level": "INFO", "event": "stage_start", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "criteria"}
+{"ts": "2026-12-02T08:57:57.289561Z", "level": "INFO", "event": "stage_end", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "criteria", "duration_ms": 0}
+{"ts": "2026-12-02T08:57:57.289561Z", "level": "INFO", "event": "stage_start", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "semantic"}
+{"ts": "2026-12-02T08:57:58.426690Z", "level": "INFO", "event": "stage_end", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "semantic", "duration_ms": 1140}
+{"ts": "2026-12-02T08:57:58.426690Z", "level": "INFO", "event": "stage_start", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "freeze"}
+{"ts": "2026-12-02T08:57:58.426690Z", "level": "INFO", "event": "stage_end", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "freeze", "duration_ms": 1}
+{"ts": "2026-12-02T08:57:58.433301Z", "level": "INFO", "event": "stage_start", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "store"}
+{"ts": "2026-12-02T08:57:58.750291Z", "level": "INFO", "event": "stage_end", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "store", "duration_ms": 323}
+{"ts": "2026-12-02T08:57:58.750291Z", "level": "INFO", "event": "stage_start", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "evaluate"}
+{"ts": "2026-12-02T08:57:58.750291Z", "level": "INFO", "event": "stage_end", "run_id": "df89b2a322164fe1b0b13966729f1c07", "stage": "evaluate", "duration_ms": 1}
+
+# --- stdout ---
+bundle  ad5536f7821cc97fa1acfdc35344494cb72496342a57d23bd863c1ce0ea5551c
+verdict REVIEW  (verdict_hash 40f03ca8855f3f42e646e5466100b1cb95f83112cffd8a2ffd93653381aa76d8)
+  C1  INSUFFICIENT_EVIDENCE  review ARROW-16018: the cutoff snapshot does not establish the requirement's complete edit timeline
+  C2  SATISFIED              none   No governance files were modified by this PR.
+  C3  INSUFFICIENT_EVIDENCE  block  ARROW-16018: historical workflow categories and approval identity are unavailable
+  C4  INSUFFICIENT_EVIDENCE  review ARROW-16018: historical assignee transitions do not establish stable Jira account identities
+  C5  NOT_APPLICABLE         none   No CODEOWNERS file at the base commit.
+  C6  INSUFFICIENT_EVIDENCE  review ARROW-16018: the cutoff snapshot does not establish the requirement's complete edit timeline
+  C7  INSUFFICIENT_EVIDENCE  review Historical requirement labels are unavailable in the frozen case.
+  C8  INSUFFICIENT_EVIDENCE  review ARROW-16018: historical workflow categories and approval identity are unavailable
+  C9  VIOLATED               review 3 changed entity(ies) flagged by the advisory traceability heuristic: python.pyarrow.conftest.pytest_ignore_collect (all 9 commit(s) had no work-item key�), python.pyarrow.conftest._docdir (all 9 commit(s) had no work-item key�), python.pyarrow.conftest._docdir (all 9 commit(s) had no work-item key�)

@@ -1,0 +1,255 @@
+{
+  "case_id": "AR-03",
+  "set": "scored",
+  "status": "ok",
+  "exit_code": 2,
+  "command": "codeatlas collect-frozen --case eval/cases/AR-03 --repo-path eval/repos/arrow --store <store>",
+  "codeatlas_sha": "bd137772c1a682c3d917a8dd431364acb67fa4e8",
+  "python": "3.12.12",
+  "os": "Windows-11-10.0.26100-SP0",
+  "policy_file": "eval/policies/arrow.yaml",
+  "policy_sha256": "b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55",
+  "decision_cutoff_utc": "2022-05-26T13:30:02Z",
+  "started_at_utc": "2026-12-02T08:57:52Z",
+  "finished_at_utc": "2026-12-02T08:57:58Z",
+  "wall_ms": 6867,
+  "stage_timings_ms": {
+    "resolve_change": 1,
+    "collect_requirements": 0,
+    "diff": 76,
+    "governance": 1,
+    "code": 4112,
+    "criteria": 0,
+    "semantic": 1140,
+    "freeze": 1,
+    "store": 323,
+    "evaluate": 1
+  },
+  "bundle_hash": "ad5536f7821cc97fa1acfdc35344494cb72496342a57d23bd863c1ce0ea5551c",
+  "verdict": {
+    "value": "REVIEW",
+    "ruleset_version": "C1@1-frozen4,C2@1,C3@1-frozen4,C4@1-frozen4,C5@3,C6@1-frozen4,C7@0-stub-frozen4,C8@1-frozen4,C9@3",
+    "verdict_hash": "40f03ca8855f3f42e646e5466100b1cb95f83112cffd8a2ffd93653381aa76d8"
+  },
+  "results": [
+    {
+      "case": "C1",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "ARROW-16018: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C2",
+      "outcome": "SATISFIED",
+      "severity": "none",
+      "required": false,
+      "message": "No governance files were modified by this PR.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C3",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "block",
+      "required": true,
+      "message": "ARROW-16018: historical workflow categories and approval identity are unavailable",
+      "evidence_ids": []
+    },
+    {
+      "case": "C4",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "ARROW-16018: historical assignee transitions do not establish stable Jira account identities",
+      "evidence_ids": []
+    },
+    {
+      "case": "C5",
+      "outcome": "NOT_APPLICABLE",
+      "severity": "none",
+      "required": false,
+      "message": "No CODEOWNERS file at the base commit.",
+      "evidence_ids": [
+        "governance:5eaae545a4680a7dfa9d55a6848ae64b0d279970"
+      ]
+    },
+    {
+      "case": "C6",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "ARROW-16018: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C7",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "Historical requirement labels are unavailable in the frozen case.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C8",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "ARROW-16018: historical workflow categories and approval identity are unavailable",
+      "evidence_ids": []
+    },
+    {
+      "case": "C9",
+      "outcome": "VIOLATED",
+      "severity": "review",
+      "required": false,
+      "message": "3 changed entity(ies) flagged by the advisory traceability heuristic: python.pyarrow.conftest.pytest_ignore_collect (all 9 commit(s) had no work-item key…), python.pyarrow.conftest._docdir (all 9 commit(s) had no work-item key…), python.pyarrow.conftest._docdir (all 9 commit(s) had no work-item key…)",
+      "evidence_ids": [
+        "changed:python/pyarrow/conftest.py:207-211:python.pyarrow.conftest.pytest_ignore_collect",
+        "changed:python/pyarrow/conftest.py:220-224:python.pyarrow.conftest._docdir",
+        "changed:python/pyarrow/conftest.py:233-233:python.pyarrow.conftest._docdir"
+      ]
+    }
+  ],
+  "evidence": {
+    "cited": [
+      {
+        "evidence_id": "changed:python/pyarrow/conftest.py:207-211:python.pyarrow.conftest.pytest_ignore_collect",
+        "source": "analysis",
+        "source_ref": "diff:python/pyarrow/conftest.py:207-211"
+      },
+      {
+        "evidence_id": "changed:python/pyarrow/conftest.py:220-224:python.pyarrow.conftest._docdir",
+        "source": "analysis",
+        "source_ref": "diff:python/pyarrow/conftest.py:220-224"
+      },
+      {
+        "evidence_id": "changed:python/pyarrow/conftest.py:233-233:python.pyarrow.conftest._docdir",
+        "source": "analysis",
+        "source_ref": "diff:python/pyarrow/conftest.py:233-233"
+      },
+      {
+        "evidence_id": "governance:5eaae545a4680a7dfa9d55a6848ae64b0d279970",
+        "source": null,
+        "source_ref": null
+      }
+    ],
+    "change": {
+      "base_sha": "5eaae545a4680a7dfa9d55a6848ae64b0d279970",
+      "head_sha": "530d8272eaf8c2b2404d634a5dbf06780c0cdf66",
+      "merge_base_sha": "5eaae545a4680a7dfa9d55a6848ae64b0d279970",
+      "pr_number": 13204,
+      "repo": "apache/arrow"
+    },
+    "collected_at": "2022-05-26T13:30:02Z",
+    "codeatlas_version": "0.1.0",
+    "model_ids": [],
+    "extractor_versions": {
+      "calls": "calls@0.3.0",
+      "code": "code@0.1.0",
+      "criteria": "criteria@0.1.0",
+      "github": "0.1.0",
+      "governance": "governance@0.1.0",
+      "jira": "0.1.0",
+      "keys": "keys@0.1.0",
+      "lifecycle": "0.1.0",
+      "semantic": "semantic-run@1"
+    },
+    "effective_policy_hash": "b1fb0daaffd98a2b3a8949fb92f4e537a9b912ffa5bae3177f45d7225e7c85aa",
+    "policy_source": "frozen manifest sha256:53ab804632ea6f76cf27cfbee498c2c262c325f58cfacef9f160faba32189a90",
+    "work_items": [
+      {
+        "key": "ARROW-16018",
+        "found_in": "branch",
+        "commit_sha": null,
+        "evidence_id": "keys:branch:-:ARROW-16018"
+      },
+      {
+        "key": "ARROW-16018",
+        "found_in": "pr_title",
+        "commit_sha": null,
+        "evidence_id": "keys:pr_title:-:ARROW-16018"
+      }
+    ],
+    "changed": [
+      {
+        "entity_id": "python.pyarrow.conftest.pytest_ignore_collect",
+        "change": "modified",
+        "file": "python/pyarrow/conftest.py",
+        "hunk_lines": [
+          207,
+          211
+        ],
+        "commit_shas": [
+          "21a7520f1c5875e776d9ae2f61ce459b42738675",
+          "44a29bcc9541dd7a651336b76cec9601b4f4662b",
+          "530d8272eaf8c2b2404d634a5dbf06780c0cdf66",
+          "5aece573e3fdd272d2dc4858bf79a2e4b5811f2e",
+          "6f17e3cbc8e8a803c1284f431d43858eb83c07ad",
+          "a434e88dc76fcc7089f2a7964271519b97a479f4",
+          "af427c660c21109e2ca1eb0eb421de74db1b6b96",
+          "c0e147d75d04cdce355c1d070efba0def9b0893b",
+          "dafbbe85abf0d5295f95f43680869071add235d4"
+        ],
+        "evidence_id": "changed:python/pyarrow/conftest.py:207-211:python.pyarrow.conftest.pytest_ignore_collect"
+      },
+      {
+        "entity_id": "python.pyarrow.conftest._docdir",
+        "change": "modified",
+        "file": "python/pyarrow/conftest.py",
+        "hunk_lines": [
+          220,
+          224
+        ],
+        "commit_shas": [
+          "21a7520f1c5875e776d9ae2f61ce459b42738675",
+          "44a29bcc9541dd7a651336b76cec9601b4f4662b",
+          "530d8272eaf8c2b2404d634a5dbf06780c0cdf66",
+          "5aece573e3fdd272d2dc4858bf79a2e4b5811f2e",
+          "6f17e3cbc8e8a803c1284f431d43858eb83c07ad",
+          "a434e88dc76fcc7089f2a7964271519b97a479f4",
+          "af427c660c21109e2ca1eb0eb421de74db1b6b96",
+          "c0e147d75d04cdce355c1d070efba0def9b0893b",
+          "dafbbe85abf0d5295f95f43680869071add235d4"
+        ],
+        "evidence_id": "changed:python/pyarrow/conftest.py:220-224:python.pyarrow.conftest._docdir"
+      },
+      {
+        "entity_id": "python.pyarrow.conftest._docdir",
+        "change": "modified",
+        "file": "python/pyarrow/conftest.py",
+        "hunk_lines": [
+          233,
+          233
+        ],
+        "commit_shas": [
+          "21a7520f1c5875e776d9ae2f61ce459b42738675",
+          "44a29bcc9541dd7a651336b76cec9601b4f4662b",
+          "530d8272eaf8c2b2404d634a5dbf06780c0cdf66",
+          "5aece573e3fdd272d2dc4858bf79a2e4b5811f2e",
+          "6f17e3cbc8e8a803c1284f431d43858eb83c07ad",
+          "a434e88dc76fcc7089f2a7964271519b97a479f4",
+          "af427c660c21109e2ca1eb0eb421de74db1b6b96",
+          "c0e147d75d04cdce355c1d070efba0def9b0893b",
+          "dafbbe85abf0d5295f95f43680869071add235d4"
+        ],
+        "evidence_id": "changed:python/pyarrow/conftest.py:233-233:python.pyarrow.conftest._docdir"
+      }
+    ],
+    "criteria": [],
+    "candidates_top5": [],
+    "semantic_run": null,
+    "frozen_jira_cutoff_keys": [
+      "ARROW-16018"
+    ],
+    "collection_notes": [
+      "ARROW-16018: cutoff text and state are snapshots; lifecycle history is incomplete",
+      "ARROW-16018: semantic ranking unavailable without a historical version identity",
+      "Offline frozen evidence; status and membership depend on recorded sources.",
+      "no CODEOWNERS at base 5eaae545a468",
+      "no acceptance criteria found in the linked requirements",
+      "semantic ranker codet5p unavailable: disabled (bm25_only)",
+      "semantic ranker minilm unavailable: disabled (bm25_only)"
+    ]
+  }
+}
