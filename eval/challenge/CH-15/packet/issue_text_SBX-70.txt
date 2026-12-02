@@ -1,0 +1,8 @@
+Find an open loan by ISBN regardless of formatting
+
+As a librarian, I want ISBNs typed with or without hyphens to match.
+
+*Acceptance criteria*
+
+# Given an ISBN with hyphens or spaces, when LoanLedger._open_for (loans.py) is called, then it finds the open loan stored under the plain ISBN.
+# Given an ISBN with no open loan, when LoanLedger._open_for is called, then it returns None.

@@ -1,0 +1,9 @@
+Count overdue days up to the return date
+
+As a librarian, I want the overdue-day count of a returned loan to stop at the day it was returned, so that late fees for returned books are correct.
+
+*Acceptance criteria*
+
+# Given a loan returned after its due date, when Loan.days_overdue (loans.py) is called, then it returns the whole days between the due date and the return date, not the days up to today.
+# Given a loan returned on or before its due date, when Loan.days_overdue is called, then it returns 0.
+# Given an open loan, when Loan.days_overdue is called, then it returns the whole days between the due date and today, and never a negative number.

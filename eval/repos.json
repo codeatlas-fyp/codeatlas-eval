@@ -75,6 +75,22 @@
         "since": "2021-04-01",
         "until": "2021-06-30"
       }
+    },
+    {
+      "name": "sandbox",
+      "role": "challenge",
+      "case_prefix": "CH",
+      "github": "codeatlas-fyp/codeatlas-sandbox",
+      "clone_url": "https://github.com/codeatlas-fyp/codeatlas-sandbox.git",
+      "jira_base": "https://areejhamid8560.atlassian.net",
+      "jira_project": "SBX",
+      "key_regex": "\\bSBX-\\d+\\b",
+      "analysis_root": "",
+      "policy": "eval/policies/sandbox.yaml",
+      "window": {
+        "since": null,
+        "until": null
+      }
     }
   ]
 }

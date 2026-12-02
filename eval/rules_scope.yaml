@@ -30,7 +30,7 @@ rules:
     when_history_unknown: >-
       Keys with reconstruction_status created_text_only give INSUFFICIENT_EVIDENCE (history unknown), never
       SATISFIED, and are reported separately (eval/scoring_rules.md).
-    tested_instead: CH-06, CH-07 (in addition)
+    tested_instead: CH-06, CH-13, CH-14 (in addition)
   C2:
     name: PR modifies its own governance
     estimable_on_real_data: true
@@ -43,7 +43,7 @@ rules:
       Needs the issue's status transitions (to the policy's approval status) with times and the approvers. The
       archive carries no Status field and no status-transition emails in any of the 9 issues checked, and Apache
       Jira workflows have no approval status.
-    tested_instead: CH-07, CH-12
+    tested_instead: CH-13, CH-14, CH-18-R
   C4:
     name: Assignee is not the implementer
     estimable_on_real_data: false
@@ -52,14 +52,14 @@ rules:
       gives the assignee only if set at creation (no assignment emails) and Arrow has no emails after Created, so
       a later reassignment cannot be seen. Actors are display names only, with no account id to join to git
       authors.
-    tested_instead: no planned challenge scenario yet (to add)
+    tested_instead: CH-17
   C5:
     name: Code owner did not approve the head commit
     estimable_on_real_data: false
     reason: >-
       No CODEOWNERS file (.github/CODEOWNERS, CODEOWNERS, docs/CODEOWNERS) exists at any first-parent commit of
       the Airflow, Arrow or Spark windows, so every real case is NOT_APPLICABLE by construction.
-    tested_instead: CH-01, CH-02, CH-03, CH-04, CH-05, CH-12
+    tested_instead: CH-01, CH-02, CH-03
   C6:
     name: Implementation built on a superseded version
     estimable_on_real_data: true
@@ -68,14 +68,14 @@ rules:
     when_history_unknown: >-
       Keys with reconstruction_status created_text_only give INSUFFICIENT_EVIDENCE (history unknown), never
       SATISFIED, and are reported separately (eval/scoring_rules.md).
-    tested_instead: CH-06 (in addition)
+    tested_instead: CH-06, CH-14 (in addition)
   C7:
     name: Test evidence
     estimable_on_real_data: true
     reason: >-
       Annotators can judge test evidence from the frozen PR file list and diff. Note: the CodeAtlas C7 rule is a
       stub that is NOT_APPLICABLE unless an issue has the policy label, which Apache issues do not use.
-    tested_instead: none (stub rule)
+    tested_instead: CH-16
   C8:
     name: Priority changed without authority
     estimable_on_real_data: false
@@ -90,4 +90,9 @@ rules:
     reason: >-
       Needs commit messages, the changed entities and the semantic labels, all frozen or labelled per case.
       Cases whose scored keys are all title_only are reported separately (B3).
-    tested_instead: CH-10, CH-11 (in addition)
+    tested_instead: CH-10, CH-15 (in addition)
+# Semantic matching (criterion -> code) is tested on the sandbox too. CodeAtlas's criteria splitter merges each
+# sandbox issue into one criterion (eval/challenge/FINDINGS.md), so CH-11's SMS item and CH-14's item 3 are merged
+# into one criterion, not separately scorable.
+semantic:
+  tested_instead: CH-11, CH-14

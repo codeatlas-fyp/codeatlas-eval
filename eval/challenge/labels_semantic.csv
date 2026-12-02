@@ -1,0 +1,92 @@
+criterion_id,criterion_text,entity_id
+SBX-64:v1:ac1,"Count overdue days up to the return date
+
+As a librarian, I want the overdue-day count of a returned loan to stop at the day it was returned, so that late fees for returned books are correct.
+
+*Acceptance criteria*
+
+# Given a loan returned after its due date, when Loan.days_overdue (loans.py) is called, then it returns the whole days between the due date and the return date, not the days up to today.
+# Given a loan returned on or before its due date, when Loan.days_overdue is called, then it returns 0.
+# Given an open loan, when Loan.days_overdue is called, then it returns the whole days between the due date and today, and never a negative number.",loans.Loan.days_overdue
+SBX-65:v1:ac1,"Grace period before a loan counts as overdue
+
+As a librarian, I want a short grace period before a loan is flagged overdue.
+
+*Acceptance criteria*
+
+# Given grace_days, when Loan.is_overdue(today, grace_days) (loans.py) is called within grace_days after the due date, then it returns False.
+# Given a returned loan, when Loan.is_overdue is called, then it returns False.
+# Given a negative grace_days, when Loan.is_overdue is called, then it raises ValueError.",loans.Loan.is_overdue
+SBX-66:v1:ac1,"Move a Sunday due date to Monday
+
+As a member, I don't want a loan to fall due on a day the library is closed.
+
+*Acceptance criteria*
+
+# Given a loan whose 14-day due date falls on a Sunday, when Loan.due_date (loans.py) is called, then it returns the following Monday.
+# Given a due date on any other day, when Loan.due_date is called, then it is unchanged.",loans.Loan.due_date
+SBX-73:v1:ac1,"Reject an overdue check dated before the loan
+
+As a librarian, I want an overdue check with a date before the loan started to be reported as an error, not silently answered.
+
+*Acceptance criteria*
+
+# Given a loan borrowed on a date D, when Loan.is_overdue (loans.py) is called with a today earlier than D, then it raises ValueError.
+# Given a today on or after the loan date, when Loan.is_overdue is called, then it returns the same result as before.",loans.Loan.is_overdue
+SBX-67:v1:ac1,"Reject a return dated before the loan
+
+As a librarian, I want impossible return dates refused.
+
+*Acceptance criteria*
+
+# Given a return date earlier than the loan's borrowed_on, when LoanLedger.return_book (loans.py) is called, then it raises ValueError.
+# Given a valid return date, when LoanLedger.return_book is called, then it records the return as before.",loans.LoanLedger.return_book
+SBX-74:v1:ac1,"Due dates on open days, with a reminder
+
+As a borrower, I want my due date to fall on a day the library is open, and to be reminded when it arrives.
+
+*Acceptance criteria*
+
+# Given a loan whose due date falls on a Saturday, when Loan.due_date (loans.py) is called, then it returns the following Monday.
+# Given an open loan, on its due date the borrower receives an SMS reminder.",loans.Loan.due_date
+SBX-68:v1:ac1,"Limit open loans per borrower
+
+As a librarian, I want a cap on how many books one borrower can hold.
+
+*Acceptance criteria*
+
+# Given a borrower with 5 open loans, when LoanLedger.borrow (loans.py) is called, then it raises ValueError.
+# Given a borrower with fewer than 5 open loans, when LoanLedger.borrow is called, then it creates the loan as before.",loans.LoanLedger.borrow
+SBX-69:v1:ac1,"List one borrower's open loans
+
+As a librarian, I want to see the open loans of a single borrower.
+
+*Acceptance criteria*
+
+# Given a borrower_id, when LoanLedger.open_loans(borrower_id) (loans.py) is called, then it returns only that borrower's open loans.
+# Given no borrower_id, when LoanLedger.open_loans is called, then it returns all open loans.
+# Given an unknown borrower_id, when LoanLedger.open_loans is called, then it raises KeyError.",loans.LoanLedger.open_loans
+SBX-70:v1:ac1,"Find an open loan by ISBN regardless of formatting
+
+As a librarian, I want ISBNs typed with or without hyphens to match.
+
+*Acceptance criteria*
+
+# Given an ISBN with hyphens or spaces, when LoanLedger._open_for (loans.py) is called, then it finds the open loan stored under the plain ISBN.
+# Given an ISBN with no open loan, when LoanLedger._open_for is called, then it returns None.",loans.LoanLedger._open_for
+SBX-71:v1:ac1,"Accept a date-time as the return date
+
+As a librarian, I want the scanner's date-time accepted when a book is returned.
+
+*Acceptance criteria*
+
+# Given a datetime as the return date, when LoanLedger.return_book (loans.py) is called, then it stores only its date part.
+# Given a date as the return date, when LoanLedger.return_book is called, then it behaves as before.",loans.LoanLedger.return_book
+SBX-72:v1:ac1,"Require a borrower ID to borrow
+
+As a librarian, I want every loan tied to a borrower.
+
+*Acceptance criteria*
+
+# Given an empty or blank borrower_id, when LoanLedger.borrow (loans.py) is called, then it raises ValueError.
+# Given a valid borrower_id, when LoanLedger.borrow is called, then it creates the loan as before.",loans.LoanLedger.borrow

@@ -64,6 +64,8 @@ MANIFEST = "manifest.json"
 ANNOTATOR_FILES = ("checklist.csv", "label_A.yaml", "label_B.yaml", "adjudicated.yaml")
 STALE = "LABELS_STALE.txt"   # written by a refreeze that changed labelled evidence; removed by people after relabelling
 UNCHECKED_DIRS = ("run/", "packet/", "silver/")   # silver/: silver labels, carried like annotator files
+# written by people from the frozen sources (challenge expected outcome): never checksummed, carried on a refreeze
+PEOPLE_DOCS = ("EXPECTED.md",)
 POLICY_SNAPSHOT = "sources/effective_policy.yaml"
 MANDATORY = ["case.yaml", "sources/pr.json", "sources/commits.json", "sources/reviews.json",
              "sources/reviews_post_cutoff.json", "sources/files.json", "sources/history.json", "sources/CODEOWNERS_at_base.txt", "sources/fetched_at.txt",
@@ -82,12 +84,12 @@ def sha256_file(path: Path) -> str:
 
 
 def frozen_files(case_dir: Path) -> list[str]:
-    """Every file the manifest covers (posix paths): all but the manifest, the annotator files, LABELS_STALE.txt,
-    run/, packet/ and silver/."""
+    """Every file the manifest covers (posix paths): all but the manifest, the annotator files, EXPECTED.md,
+    LABELS_STALE.txt, run/, packet/ and silver/."""
     out = []
     for p in sorted(case_dir.rglob("*")):
         rel = p.relative_to(case_dir).as_posix()
-        if (p.is_file() and rel not in (MANIFEST, STALE) and rel not in ANNOTATOR_FILES
+        if (p.is_file() and rel not in (MANIFEST, STALE) and rel not in ANNOTATOR_FILES and rel not in PEOPLE_DOCS
                 and not rel.startswith(UNCHECKED_DIRS)):
             out.append(rel)
     return out
@@ -472,6 +474,9 @@ def freeze(row: dict[str, str], out: Path | None = None, refresh: bool = False, 
         shutil.copytree(old_silver, staging / "silver")
         if any(p.suffix == ".yaml" for p in old_silver.iterdir()):
             kept.append("silver/")
+    for name in PEOPLE_DOCS:   # no blank template: only carried when people wrote one
+        if carried is not None and (carried / name).is_file():
+            shutil.copy2(carried / name, staging / name)
     (staging / "run").mkdir(exist_ok=True)
     (staging / "run" / ".gitkeep").touch()
     write_manifest(staging, MANDATORY + info["mandatory"], info["refs"])
