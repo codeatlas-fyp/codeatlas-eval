@@ -1,0 +1,558 @@
+{
+  "codeatlas_sha": "aefd533ab3f4b5881516304301ba85ac2a6716f2",
+  "scored_cases": [
+    "CH-01",
+    "CH-02",
+    "CH-03",
+    "CH-06",
+    "CH-08",
+    "CH-10",
+    "CH-11",
+    "CH-13",
+    "CH-14",
+    "CH-15",
+    "CH-16",
+    "CH-17"
+  ],
+  "rehearsal_not_counted": [
+    "CH-18-R"
+  ],
+  "failed_runs": [],
+  "per_rule": {
+    "C1": {
+      "agreement": {
+        "k": 1,
+        "n": 12,
+        "value": 0.08333333333333333,
+        "ci95": [
+          0.014864709450773478,
+          0.35388592179859524
+        ],
+        "text": "1/12 = 0.083 [0.015, 0.354]"
+      },
+      "mismatches_structural": 11,
+      "mismatches_evidence": 0,
+      "agreement_excluding_structural": {
+        "k": 1,
+        "n": 1,
+        "value": 1.0,
+        "ci95": [
+          0.20654329147389294,
+          1.0
+        ],
+        "text": "1/1 = 1.000 [0.207, 1.000]"
+      },
+      "confusion": {
+        "SATISFIED": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 9
+        },
+        "VIOLATED": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 2
+        },
+        "NOT_APPLICABLE": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      }
+    },
+    "C2": {
+      "agreement": {
+        "k": 12,
+        "n": 12,
+        "value": 1.0,
+        "ci95": [
+          0.7574992425007574,
+          1.0
+        ],
+        "text": "12/12 = 1.000 [0.757, 1.000]"
+      },
+      "mismatches_structural": 0,
+      "mismatches_evidence": 0,
+      "agreement_excluding_structural": {
+        "k": 12,
+        "n": 12,
+        "value": 1.0,
+        "ci95": [
+          0.7574992425007574,
+          1.0
+        ],
+        "text": "12/12 = 1.000 [0.757, 1.000]"
+      },
+      "confusion": {
+        "SATISFIED": {
+          "SATISFIED": 11,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "VIOLATED": {
+          "SATISFIED": 0,
+          "VIOLATED": 1,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NOT_APPLICABLE": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        }
+      }
+    },
+    "C3": {
+      "agreement": {
+        "k": 1,
+        "n": 12,
+        "value": 0.08333333333333333,
+        "ci95": [
+          0.014864709450773478,
+          0.35388592179859524
+        ],
+        "text": "1/12 = 0.083 [0.015, 0.354]"
+      },
+      "mismatches_structural": 11,
+      "mismatches_evidence": 0,
+      "agreement_excluding_structural": {
+        "k": 1,
+        "n": 1,
+        "value": 1.0,
+        "ci95": [
+          0.20654329147389294,
+          1.0
+        ],
+        "text": "1/1 = 1.000 [0.207, 1.000]"
+      },
+      "confusion": {
+        "SATISFIED": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 9
+        },
+        "VIOLATED": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 2
+        },
+        "NOT_APPLICABLE": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      }
+    },
+    "C4": {
+      "agreement": {
+        "k": 1,
+        "n": 12,
+        "value": 0.08333333333333333,
+        "ci95": [
+          0.014864709450773478,
+          0.35388592179859524
+        ],
+        "text": "1/12 = 0.083 [0.015, 0.354]"
+      },
+      "mismatches_structural": 11,
+      "mismatches_evidence": 0,
+      "agreement_excluding_structural": {
+        "k": 1,
+        "n": 1,
+        "value": 1.0,
+        "ci95": [
+          0.20654329147389294,
+          1.0
+        ],
+        "text": "1/1 = 1.000 [0.207, 1.000]"
+      },
+      "confusion": {
+        "SATISFIED": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 10
+        },
+        "VIOLATED": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        },
+        "NOT_APPLICABLE": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      }
+    },
+    "C5": {
+      "agreement": {
+        "k": 12,
+        "n": 12,
+        "value": 1.0,
+        "ci95": [
+          0.7574992425007574,
+          1.0
+        ],
+        "text": "12/12 = 1.000 [0.757, 1.000]"
+      },
+      "mismatches_structural": 0,
+      "mismatches_evidence": 0,
+      "agreement_excluding_structural": {
+        "k": 12,
+        "n": 12,
+        "value": 1.0,
+        "ci95": [
+          0.7574992425007574,
+          1.0
+        ],
+        "text": "12/12 = 1.000 [0.757, 1.000]"
+      },
+      "confusion": {
+        "SATISFIED": {
+          "SATISFIED": 10,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "VIOLATED": {
+          "SATISFIED": 0,
+          "VIOLATED": 2,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NOT_APPLICABLE": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        }
+      }
+    },
+    "C6": {
+      "agreement": {
+        "k": 1,
+        "n": 12,
+        "value": 0.08333333333333333,
+        "ci95": [
+          0.014864709450773478,
+          0.35388592179859524
+        ],
+        "text": "1/12 = 0.083 [0.015, 0.354]"
+      },
+      "mismatches_structural": 11,
+      "mismatches_evidence": 0,
+      "agreement_excluding_structural": {
+        "k": 1,
+        "n": 1,
+        "value": 1.0,
+        "ci95": [
+          0.20654329147389294,
+          1.0
+        ],
+        "text": "1/1 = 1.000 [0.207, 1.000]"
+      },
+      "confusion": {
+        "SATISFIED": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 10
+        },
+        "VIOLATED": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        },
+        "NOT_APPLICABLE": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      }
+    },
+    "C7": {
+      "agreement": {
+        "k": 1,
+        "n": 12,
+        "value": 0.08333333333333333,
+        "ci95": [
+          0.014864709450773478,
+          0.35388592179859524
+        ],
+        "text": "1/12 = 0.083 [0.015, 0.354]"
+      },
+      "mismatches_structural": 11,
+      "mismatches_evidence": 0,
+      "agreement_excluding_structural": {
+        "k": 1,
+        "n": 1,
+        "value": 1.0,
+        "ci95": [
+          0.20654329147389294,
+          1.0
+        ],
+        "text": "1/1 = 1.000 [0.207, 1.000]"
+      },
+      "confusion": {
+        "SATISFIED": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "VIOLATED": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        },
+        "NOT_APPLICABLE": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 1,
+          "INSUFFICIENT_EVIDENCE": 10
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        }
+      }
+    },
+    "C8": {
+      "agreement": {
+        "k": 1,
+        "n": 12,
+        "value": 0.08333333333333333,
+        "ci95": [
+          0.014864709450773478,
+          0.35388592179859524
+        ],
+        "text": "1/12 = 0.083 [0.015, 0.354]"
+      },
+      "mismatches_structural": 11,
+      "mismatches_evidence": 0,
+      "agreement_excluding_structural": {
+        "k": 1,
+        "n": 1,
+        "value": 1.0,
+        "ci95": [
+          0.20654329147389294,
+          1.0
+        ],
+        "text": "1/1 = 1.000 [0.207, 1.000]"
+      },
+      "confusion": {
+        "SATISFIED": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 11
+        },
+        "VIOLATED": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NOT_APPLICABLE": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      }
+    },
+    "C9": {
+      "agreement": {
+        "k": 2,
+        "n": 12,
+        "value": 0.16666666666666666,
+        "ci95": [
+          0.04696414761482223,
+          0.44803635738467273
+        ],
+        "text": "2/12 = 0.167 [0.047, 0.448]"
+      },
+      "mismatches_structural": 10,
+      "mismatches_evidence": 0,
+      "agreement_excluding_structural": {
+        "k": 2,
+        "n": 2,
+        "value": 1.0,
+        "ci95": [
+          0.34237195288961925,
+          1.0
+        ],
+        "text": "2/2 = 1.000 [0.342, 1.000]"
+      },
+      "confusion": {
+        "SATISFIED": {
+          "SATISFIED": 0,
+          "VIOLATED": 10,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "VIOLATED": {
+          "SATISFIED": 0,
+          "VIOLATED": 2,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NOT_APPLICABLE": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        }
+      }
+    }
+  },
+  "all_rules": {
+    "agreement": {
+      "k": 32,
+      "n": 108,
+      "value": 0.2962962962962963,
+      "ci95": [
+        0.21837679573361612,
+        0.3882096622569705
+      ],
+      "text": "32/108 = 0.296 [0.218, 0.388]"
+    },
+    "mismatches_structural": 76,
+    "mismatches_evidence": 0,
+    "agreement_excluding_structural": {
+      "k": 32,
+      "n": 32,
+      "value": 1.0,
+      "ci95": [
+        0.8928172849426366,
+        1.0
+      ],
+      "text": "32/32 = 1.000 [0.893, 1.000]"
+    },
+    "note": "rule-case pairs are not independent (9 per case); descriptive only"
+  },
+  "verdict": {
+    "agreement": {
+      "k": 7,
+      "n": 12,
+      "value": 0.5833333333333334,
+      "ci95": [
+        0.3195073356553728,
+        0.8067425380947535
+      ],
+      "text": "7/12 = 0.583 [0.320, 0.807]"
+    },
+    "agreement_same_deciding_rule": {
+      "k": 5,
+      "n": 12,
+      "value": 0.4166666666666667,
+      "ci95": [
+        0.19325746190524656,
+        0.6804926643446272
+      ],
+      "text": "5/12 = 0.417 [0.193, 0.680]"
+    },
+    "mismatches_structural_only": 5,
+    "mismatches_including_evidence": 0,
+    "agreement_excluding_structural_only_cases": {
+      "k": 7,
+      "n": 7,
+      "value": 1.0,
+      "ci95": [
+        0.6456611570247934,
+        1.0
+      ],
+      "text": "7/7 = 1.000 [0.646, 1.000]"
+    },
+    "confusion": {
+      "PASS": {
+        "PASS": 0,
+        "FAIL": 0,
+        "REVIEW": 3,
+        "UNKNOWN": 0
+      },
+      "FAIL": {
+        "PASS": 0,
+        "FAIL": 2,
+        "REVIEW": 2,
+        "UNKNOWN": 0
+      },
+      "REVIEW": {
+        "PASS": 0,
+        "FAIL": 0,
+        "REVIEW": 5,
+        "UNKNOWN": 0
+      },
+      "UNKNOWN": {
+        "PASS": 0,
+        "FAIL": 0,
+        "REVIEW": 0,
+        "UNKNOWN": 0
+      }
+    }
+  }
+}

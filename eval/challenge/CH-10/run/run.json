@@ -1,0 +1,175 @@
+{
+  "case_id": "CH-10",
+  "set": "scored",
+  "status": "ok",
+  "exit_code": 2,
+  "command": "codeatlas collect-frozen --case eval/challenge/CH-10 --repo-path eval/repos/sandbox --store <store>",
+  "codeatlas_sha": "aefd533ab3f4b5881516304301ba85ac2a6716f2",
+  "python": "3.12.12",
+  "os": "Windows-11-10.0.26100-SP0",
+  "policy_file": "eval/policies/sandbox.yaml",
+  "policy_sha256": "8aa9103e367aea6d5b8b0552f5c0f2a686fe87a88ee6ea07c6167e6375feec1b",
+  "decision_cutoff_utc": "2026-12-01T16:35:37Z",
+  "started_at_utc": "2026-12-02T20:56:36Z",
+  "finished_at_utc": "2026-12-02T20:56:37Z",
+  "wall_ms": 1098,
+  "stage_timings_ms": {
+    "resolve_change": 0,
+    "collect_requirements": 0,
+    "diff": 2,
+    "governance": 1,
+    "code": 14,
+    "criteria": 0,
+    "semantic": 13,
+    "freeze": 0,
+    "store": 16,
+    "evaluate": 1
+  },
+  "bundle_hash": "66f401d62a3a64a02490aa4aff02634fa8d5f379fdc8a6c46aaeead8fe7259f1",
+  "verdict": {
+    "value": "REVIEW",
+    "ruleset_version": "C1@1-frozen4,C2@1,C3@1-frozen4,C4@1-frozen4,C5@3,C6@1-frozen4,C7@0-stub-frozen4,C8@1-frozen4,C9@4",
+    "verdict_hash": "f6782d3667da5d43114e80a5ec08bbf6e1edbc7fbdd8cfb41e93d2b2f33677ee"
+  },
+  "results": [
+    {
+      "case": "C1",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "no work item: no Jira key in the branch, PR or commits",
+      "evidence_ids": []
+    },
+    {
+      "case": "C2",
+      "outcome": "SATISFIED",
+      "severity": "none",
+      "required": false,
+      "message": "No governance files were modified by this PR.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C3",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "block",
+      "required": true,
+      "message": "no work item: no Jira key in the branch, PR or commits",
+      "evidence_ids": []
+    },
+    {
+      "case": "C4",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "no work item: no Jira key in the branch, PR or commits",
+      "evidence_ids": []
+    },
+    {
+      "case": "C5",
+      "outcome": "SATISFIED",
+      "severity": "none",
+      "required": false,
+      "message": "All owned paths have an owner APPROVED review at head 602f2e226c24.",
+      "evidence_ids": [
+        "github:review:16:6135320120"
+      ]
+    },
+    {
+      "case": "C6",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "no work item: no Jira key in the branch, PR or commits",
+      "evidence_ids": []
+    },
+    {
+      "case": "C7",
+      "outcome": "NOT_APPLICABLE",
+      "severity": "review",
+      "required": false,
+      "message": "no requirement asks for test evidence",
+      "evidence_ids": []
+    },
+    {
+      "case": "C8",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "no work item: no Jira key in the branch, PR or commits",
+      "evidence_ids": []
+    },
+    {
+      "case": "C9",
+      "outcome": "VIOLATED",
+      "severity": "review",
+      "required": false,
+      "message": "1 changed entity(ies) flagged by the advisory traceability heuristic: loans.LoanLedger.open_loans (all 1 commit(s) had no work-item key…)",
+      "evidence_ids": [
+        "changed:loans.py:69-76:loans.LoanLedger.open_loans"
+      ]
+    }
+  ],
+  "evidence": {
+    "cited": [
+      {
+        "evidence_id": "changed:loans.py:69-76:loans.LoanLedger.open_loans",
+        "source": "analysis",
+        "source_ref": "diff:loans.py:69-76"
+      },
+      {
+        "evidence_id": "github:review:16:6135320120",
+        "source": "github",
+        "source_ref": "https://github.com/codeatlas-fyp/codeatlas-sandbox/pull/16#pullrequestreview-6135320120"
+      }
+    ],
+    "change": {
+      "base_sha": "5444b534a880832262d53fa88308dfb97eb94ac0",
+      "head_sha": "602f2e226c24e9c8b2432679034a42d5066d8e36",
+      "merge_base_sha": "4ce4c7b9bf02d066dd2cc3f2849cc169384af808",
+      "pr_number": 16,
+      "repo": "codeatlas-fyp/codeatlas-sandbox"
+    },
+    "collected_at": "2026-12-01T16:35:37Z",
+    "codeatlas_version": "0.1.0",
+    "model_ids": [],
+    "extractor_versions": {
+      "calls": "calls@0.3.0",
+      "code": "code@0.1.0",
+      "criteria": "criteria@0.1.0",
+      "github": "0.1.0",
+      "governance": "governance@0.1.0",
+      "jira": "0.1.0",
+      "keys": "keys@0.1.0",
+      "lifecycle": "0.1.0",
+      "semantic": "semantic-run@1"
+    },
+    "effective_policy_hash": "ea1e61a0af49b9d88b423fc1b011f1f63e3447858c0d3e05726b8b57641bc49f",
+    "policy_source": "frozen manifest sha256:4c3aabff22afb0bd2360354e5fa43211edc8c36600f34f7a8fd897c5a6f3e0b3",
+    "work_items": [],
+    "changed": [
+      {
+        "entity_id": "loans.LoanLedger.open_loans",
+        "change": "modified",
+        "file": "loans.py",
+        "hunk_lines": [
+          69,
+          76
+        ],
+        "commit_shas": [
+          "602f2e226c24e9c8b2432679034a42d5066d8e36"
+        ],
+        "evidence_id": "changed:loans.py:69-76:loans.LoanLedger.open_loans"
+      }
+    ],
+    "criteria": [],
+    "candidates_top5": [],
+    "semantic_run": null,
+    "frozen_jira_cutoff_keys": [],
+    "collection_notes": [
+      "Offline frozen evidence; status and membership depend on recorded sources.",
+      "no work-item key found in the branch, PR title, PR body or commits",
+      "semantic ranker codet5p unavailable: disabled (bm25_only)",
+      "semantic ranker minilm unavailable: disabled (bm25_only)"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "CH-16",
+  "set": "scored",
+  "status": "failed",
+  "exit_code": 4,
+  "command": "codeatlas collect-frozen --case eval/challenge/CH-16 --repo-path eval/repos/codeatlas-sandbox --store <store>",
+  "codeatlas_sha": "aefd533ab3f4b5881516304301ba85ac2a6716f2",
+  "python": "3.12.12",
+  "os": "Windows-11-10.0.26100-SP0",
+  "policy_file": "eval/policies/sandbox.yaml",
+  "policy_sha256": "8aa9103e367aea6d5b8b0552f5c0f2a686fe87a88ee6ea07c6167e6375feec1b",
+  "decision_cutoff_utc": "2026-12-01T16:35:26Z",
+  "started_at_utc": "2026-12-02T20:51:55Z",
+  "finished_at_utc": "2026-12-02T20:51:56Z",
+  "wall_ms": 1112,
+  "stage_timings_ms": {},
+  "error": "error (ConfigError): Frozen case local repository is unavailable.",
+  "error_source": ""
+}

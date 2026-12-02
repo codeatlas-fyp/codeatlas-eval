@@ -1,0 +1,6 @@
+# exit code 4
+# --- stderr ---
+{"ts": "2026-12-02T20:51:58.844383Z", "level": "ERROR", "event": "error", "run_id": "c2e0232e863140fba9f3f7c70adb24cc", "error": "ConfigError", "message": "Frozen case local repository is unavailable."}
+error (ConfigError): Frozen case local repository is unavailable.
+
+# --- stdout ---
