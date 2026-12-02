@@ -122,14 +122,33 @@ def summarise(bundle: dict[str, Any], verdict: dict[str, Any]) -> dict[str, Any]
     }
 
 
-def run_case(case_dir: Path, args: argparse.Namespace) -> dict[str, Any]:
+def repo_folder(github: str, repos_file: Path | None = None) -> str:
+    """The clone folder under eval/repos/ for a case.yaml `repo:` value, by its `github` entry in eval/repos.json.
+
+    The folder name is not always the repository name: codeatlas-fyp/codeatlas-sandbox is cloned as `sandbox`.
+    """
+    data = json.loads((repos_file or ROOT / "eval" / "repos.json").read_text(encoding="utf-8"))
+    names = [r["name"] for r in data["repos"] if r.get("github") == github]
+    if len(names) != 1:
+        raise SystemExit(f"repo {github!r}: {len(names)} entries in eval/repos.json (need exactly 1)")
+    return names[0]
+
+
+def build_command(case_dir: Path, args: argparse.Namespace) -> tuple[list[str], list[str]]:
+    """(argv actually executed, command as recorded in run.json) for one case folder."""
     text = (case_dir / "case.yaml").read_text(encoding="utf-8")
-    repo = case_field(text, "repo").rsplit("/", 1)[-1]
+    repo = repo_folder(case_field(text, "repo"))
     repo_path = (ROOT / "eval" / "repos" / repo).resolve()
     argv = [args.python, "-I", "-c", boot_code(args.codeatlas_src), "collect-frozen",
             "--case", str(case_dir.resolve()), "--repo-path", str(repo_path), "--store", str(args.store.resolve())]
     shown = ["codeatlas", "collect-frozen", "--case", case_dir.relative_to(ROOT).as_posix(),
              "--repo-path", repo_path.relative_to(ROOT).as_posix(), "--store", "<store>"]
+    return argv, shown
+
+
+def run_case(case_dir: Path, args: argparse.Namespace) -> dict[str, Any]:
+    text = (case_dir / "case.yaml").read_text(encoding="utf-8")
+    argv, shown = build_command(case_dir, args)
     env = {k: v for k, v in __import__("os").environ.items()
            if not any(w in k.upper() for w in ("TOKEN", "SECRET", "PASSWORD", "AUTH", "JIRA", "GITHUB"))}
     env.update({"HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "PYTHONIOENCODING": "utf-8"})
