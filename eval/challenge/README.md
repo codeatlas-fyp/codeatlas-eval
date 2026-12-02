@@ -29,12 +29,12 @@ Semantic labels for the 11 keyed scored cases are in `labels_semantic.csv`; the 
 | CH-08 | PR changes CODEOWNERS (governance) | C2 | REVIEW (C2) | #10 | 32d987d1d2e21d7b960b56a52cc5ed07ec399550 |
 | CH-10 | No Jira key anywhere | C9 (no key); C1, C3, C4, C6, C8 insufficient | REVIEW (C9) | #16 | 4c51fe3937939d4ffb50b2f09e2a1d9ed534d26a |
 | CH-11 | Issue with an SMS-reminder item beside a real one | semantic (merged into one criterion) | PASS | #18 | 43da318f13f01938bce85e9722967cfd7e0c2ae1 |
-| CH-13 | Requirement edited after the first commit, before the last | C1 | REVIEW (C1) | #11 | 4ce4c7b9bf02d066dd2cc3f2849cc169384af808 |
-| CH-14 | Requirement edited after the last commit and the approval | C1, C6, semantic | REVIEW (C1, C6) | #12 | 31f2f93486968804b5ca82b8f5e256108ba810ae |
+| CH-13 | Requirement edited after the first commit, before the last | C1, C3 | FAIL (C3) | #11 | 4ce4c7b9bf02d066dd2cc3f2849cc169384af808 |
+| CH-14 | Requirement edited after the last commit and the approval | C1, C3, C6, semantic | FAIL (C3) | #12 | 31f2f93486968804b5ca82b8f5e256108ba810ae |
 | CH-15 | Commit without a key changes another function | C9 | REVIEW (C9) | #13 | 2f6a8f1cfae0d1bc2f6d307eb0a59b2e607651cb |
 | CH-16 | Issue requires test evidence; no test changed | C7 | REVIEW (C7) | #14 | 7512acb669b8de9b50c8696c701f7c81bebc410b |
 | CH-17 | Assignee is not the implementer | C4 | REVIEW (C4) | #15 | 5444b534a880832262d53fa88308dfb97eb94ac0 |
-| CH-18-R | Demo rehearsal: approval states over time | C3, C5 | pending Areej's C3 definition: FAIL (approval before the first commit) or PASS (approval by the cutoff) | #19 | 2a0df15e2f1c7d744561c581fd58b444df483341 |
+| CH-18-R | Demo rehearsal: approval states over time | C3, C5 | PASS | #19 | 2a0df15e2f1c7d744561c581fd58b444df483341 |
 
 CodeAtlas's splitter merges each sandbox issue into one criterion, so CH-11's SMS-reminder item and CH-14's item 3
 (unknown borrower_id raises KeyError) are merged into one criterion, not separately scorable (`FINDINGS.md`, F1).

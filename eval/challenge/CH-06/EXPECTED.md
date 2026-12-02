@@ -28,7 +28,7 @@
 |---|---|---|---|---|
 | C1 Requirement changed after work began | review | SATISFIED | no summary/description edit of SBX-73 between the first commit 2026-12-01T16:36:07Z and the cutoff 2026-12-01T16:41:34Z; the description edit at 2026-12-01T16:44:47Z is after the cutoff 2026-12-01T16:41:34Z and is ignored | jira_SBX-73.json changelog; commits.json |
 | C2 PR modifies its own governance | review | SATISFIED | changed files loans.py: none is a governance path | files.json; effective_policy.yaml governance_paths |
-| C3 Requirement not approved | block | SATISFIED | SBX-73 moved to Approved by areej8 (the policy's approver) at 2026-12-01T16:16:59Z, before the first commit 2026-12-01T16:36:07Z | jira_SBX-73.json changelog; effective_policy.yaml approval |
+| C3 Requirement not approved | block | SATISFIED | SBX-73 moved to Approved by areej8 (the policy's approver) at 2026-12-01T16:16:59Z; no summary/description edit after that approval up to the cutoff 2026-12-01T16:41:34Z, so the current version is approved; the description edit at 2026-12-01T16:44:47Z is after the cutoff, so it is ignored | jira_SBX-73.json changelog; effective_policy.yaml approval |
 | C4 Assignee is not the implementer | review | SATISFIED | assignee of SBX-73 at the cutoff is salehamuhammad (0 change(s)); the implementer (PR author and committer) is salehamuhammad | jira_SBX-73_state_at_cutoff.json; pr.json; commits.json |
 | C5 Code owner did not approve the head commit | block | SATISFIED | loans.py owned by @YusraM-100: YusraM-100 approved the head 0750bd0 (last matching CODEOWNERS line wins, read at base_at_merge) | CODEOWNERS_at_base.txt; reviews.json; history.json |
 | C6 Implementation built on a superseded version | review | SATISFIED | no summary/description edit of SBX-73 between the last commit 2026-12-01T16:36:07Z and the cutoff 2026-12-01T16:41:34Z; the description edit at 2026-12-01T16:44:47Z is after the cutoff 2026-12-01T16:41:34Z and is ignored | jira_SBX-73.json changelog; commits.json |
@@ -80,5 +80,7 @@ As a librarian, I want an overdue check with a date before the loan started to b
 Relevant = the function the issue names (Loan.is_overdue), per the team's rule for the combined criterion.
 
 Written 2 Dec 2026, before any CodeAtlas run. (The packet was built with CodeAtlas's prepare_case.py, which only splits criteria and lists entities: no rules, ranking or model.)
+
+Revised 2 Dec 2026 (before any CodeAtlas run): C3 per Areej's definition in the PR #8 review.
 
 Reviewed by: ____ (Yusra), ____ (Areej)

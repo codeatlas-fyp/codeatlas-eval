@@ -43,7 +43,7 @@ rules:
       Needs the issue's status transitions (to the policy's approval status) with times and the approvers. The
       archive carries no Status field and no status-transition emails in any of the 9 issues checked, and Apache
       Jira workflows have no approval status.
-    tested_instead: CH-18-R (expected C3 pending Areej's C3 definition)
+    tested_instead: CH-13, CH-14, CH-18-R
   C4:
     name: Assignee is not the implementer
     estimable_on_real_data: false

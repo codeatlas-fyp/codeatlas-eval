@@ -27,7 +27,7 @@
 |---|---|---|---|---|
 | C1 Requirement changed after work began | review | SATISFIED | no summary/description edit of SBX-67 between the first commit 2026-12-01T14:20:22Z and the cutoff 2026-12-01T16:12:25Z | jira_SBX-67.json changelog; commits.json |
 | C2 PR modifies its own governance | review | VIOLATED | changes CODEOWNERS (governance path in effective_policy.yaml) | files.json; effective_policy.yaml governance_paths |
-| C3 Requirement not approved | block | SATISFIED | SBX-67 moved to Approved by areej8 (the policy's approver) at 2026-12-01T14:13:38Z, before the first commit 2026-12-01T14:20:22Z | jira_SBX-67.json changelog; effective_policy.yaml approval |
+| C3 Requirement not approved | block | SATISFIED | SBX-67 moved to Approved by areej8 (the policy's approver) at 2026-12-01T14:13:38Z; no summary/description edit after that approval up to the cutoff 2026-12-01T16:12:25Z, so the current version is approved | jira_SBX-67.json changelog; effective_policy.yaml approval |
 | C4 Assignee is not the implementer | review | SATISFIED | assignee of SBX-67 at the cutoff is salehamuhammad (0 change(s)); the implementer (PR author and committer) is salehamuhammad | jira_SBX-67_state_at_cutoff.json; pr.json; commits.json |
 | C5 Code owner did not approve the head commit | block | SATISFIED | CODEOWNERS owned by @YusraM-100: YusraM-100 approved the head fac2a39; loans.py owned by @YusraM-100: YusraM-100 approved the head fac2a39 (last matching CODEOWNERS line wins, read at base_at_merge) | CODEOWNERS_at_base.txt; reviews.json; history.json |
 | C6 Implementation built on a superseded version | review | SATISFIED | no summary/description edit of SBX-67 between the last commit 2026-12-01T14:20:22Z and the cutoff 2026-12-01T16:12:25Z | jira_SBX-67.json changelog; commits.json |
@@ -79,5 +79,7 @@ As a librarian, I want impossible return dates refused.
 Relevant = the function the issue names (LoanLedger.return_book), per the team's rule for the combined criterion.
 
 Written 2 Dec 2026, before any CodeAtlas run. (The packet was built with CodeAtlas's prepare_case.py, which only splits criteria and lists entities: no rules, ranking or model.)
+
+Revised 2 Dec 2026 (before any CodeAtlas run): C3 per Areej's definition in the PR #8 review.
 
 Reviewed by: ____ (Yusra), ____ (Areej)

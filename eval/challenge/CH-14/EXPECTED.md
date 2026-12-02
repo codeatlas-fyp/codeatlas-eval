@@ -1,6 +1,6 @@
 # CH-14: Requirement edited after the last commit and after approval
 
-**Purpose:** C1 and C6 VIOLATED: criterion 3 was added after the last commit, before the merge.
+**Purpose:** C1 and C6 VIOLATED: criterion 3 was added after the last commit, before the merge. The edit also comes after the only approval and the issue was not re-approved by the cutoff, so C3 is VIOLATED and the verdict is FAIL (C3).
 
 - Sandbox PR: codeatlas-fyp/codeatlas-sandbox#12 "SBX-69: list one borrower's open loans" by salehamuhammad
 - Jira key: SBX-69 (verified)
@@ -20,7 +20,7 @@
 | 2026-12-01T14:20:45Z | commit "SBX-69: document the borrower filter on open loans" | c28e62e | salehamuhammad | commits.json |
 | 2026-12-01T14:20:56Z | PR #12 opened "SBX-69: list one borrower's open loans" | - | salehamuhammad | pr.json |
 | 2026-12-01T15:58:50Z | review APPROVED on c28e62e | c28e62e | YusraM-100 | reviews.json |
-| 2026-12-01T16:08:01Z | Jira SBX-69 description edited (before the cutoff) | - | salehamuhammad | jira_SBX-69.json changelog |
+| 2026-12-01T16:08:01Z | Jira SBX-69 description edited (before the cutoff; after the approval at 14:13:57Z, never re-approved) | - | salehamuhammad | jira_SBX-69.json changelog |
 | 2026-12-01T16:09:12Z | PR merged (merge commit 31f2f93); cutoff = merged_at | 31f2f93 | salehamuhammad | pr.json, history.json |
 
 ## Expected rule results
@@ -29,7 +29,7 @@
 |---|---|---|---|---|
 | C1 Requirement changed after work began | review | VIOLATED | SBX-69 description edited at 2026-12-01T16:08:01Z, after the first commit 2026-12-01T14:20:45Z and at or before the cutoff 2026-12-01T16:09:12Z | jira_SBX-69.json changelog; commits.json |
 | C2 PR modifies its own governance | review | SATISFIED | changed files loans.py: none is a governance path | files.json; effective_policy.yaml governance_paths |
-| C3 Requirement not approved | block | SATISFIED | SBX-69 moved to Approved by areej8 (the policy's approver) at 2026-12-01T14:13:57Z, before the first commit 2026-12-01T14:20:45Z | jira_SBX-69.json changelog; effective_policy.yaml approval |
+| C3 Requirement not approved | block | VIOLATED | the version current at the cutoff 2026-12-01T16:09:12Z is the description edit at 2026-12-01T16:08:01Z (changelog 10399, salehamuhammad; criterion 3 added); the only approval, To Do -> Approved by areej8 (the policy's approver account) at 2026-12-01T14:13:57Z (changelog 10394), is before that edit, and there is no later approval up to the cutoff (changelog total 2) | jira_SBX-69.json changelog; effective_policy.yaml approval |
 | C4 Assignee is not the implementer | review | SATISFIED | assignee of SBX-69 at the cutoff is salehamuhammad (0 change(s)); the implementer (PR author and committer) is salehamuhammad | jira_SBX-69_state_at_cutoff.json; pr.json; commits.json |
 | C5 Code owner did not approve the head commit | block | SATISFIED | loans.py owned by @YusraM-100: YusraM-100 approved the head c28e62e (last matching CODEOWNERS line wins, read at base_at_merge) | CODEOWNERS_at_base.txt; reviews.json; history.json |
 | C6 Implementation built on a superseded version | review | VIOLATED | SBX-69 description edited at 2026-12-01T16:08:01Z, after the last commit 2026-12-01T14:20:45Z and at or before the cutoff 2026-12-01T16:09:12Z | jira_SBX-69.json changelog; commits.json |
@@ -39,11 +39,11 @@
 
 ## Verdict
 
-**REVIEW** (deciding row: C1, C6 VIOLATED, review)
+**FAIL** (deciding row: C3 VIOLATED, block; C1 and C6 VIOLATED, review, also fire)
 
 ## Accidental-fire checks
 
-- C3: SBX-69 Approved at 2026-12-01T14:13:57Z before the first commit 2026-12-01T14:20:45Z
+- C3: SBX-69 Approved at 2026-12-01T14:13:57Z; description edited at 2026-12-01T16:08:01Z; no re-approval up to the cutoff 2026-12-01T16:09:12Z (VIOLATED)
 - C4: assignee at the cutoff salehamuhammad; implementer salehamuhammad
 - key in branch `SBX-69-open-loans-by-borrower`: yes; in title: yes; commits without a key: none
 - label requires-test-evidence: no
@@ -85,5 +85,7 @@ Relevant = the function the issue names (LoanLedger.open_loans), per the team's 
 Item 3 of the issue ("Given an unknown borrower_id ... it raises KeyError") is merged into one criterion, not separately scorable: a limitation caused by the splitter, not a label decision.
 
 Written 2 Dec 2026, before any CodeAtlas run. (The packet was built with CodeAtlas's prepare_case.py, which only splits criteria and lists entities: no rules, ranking or model.)
+
+Revised 2 Dec 2026 (before any CodeAtlas run): C3 per Areej's definition in the PR #8 review.
 
 Reviewed by: ____ (Yusra), ____ (Areej)

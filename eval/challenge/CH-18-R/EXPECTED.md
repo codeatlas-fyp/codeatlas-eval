@@ -29,7 +29,7 @@
 |---|---|---|---|---|
 | C1 Requirement changed after work began | review | SATISFIED | no summary/description edit of SBX-75 between the first commit 2026-12-01T16:40:42Z and the cutoff 2026-12-01T18:58:25Z | jira_SBX-75.json changelog; commits.json |
 | C2 PR modifies its own governance | review | SATISFIED | changed files loans.py: none is a governance path | files.json; effective_policy.yaml governance_paths |
-| C3 Requirement not approved | block | pending (see reason) | SBX-75 moved to Approved by areej8 at 2026-12-01T18:06:12Z, AFTER the first commit 2026-12-01T16:40:42Z and before the cutoff 2026-12-01T18:58:25Z. Pending Areej's C3 definition (approved after the first commit): reading A, approval required before the first commit -> VIOLATED; reading B, approval required by the cutoff -> SATISFIED | jira_SBX-75.json changelog; commits.json |
+| C3 Requirement not approved | block | SATISFIED | SBX-75 moved To Do -> Approved by areej8 (the policy's approver account) at 2026-12-01T18:06:12Z (changelog 10406), at or before the cutoff 2026-12-01T18:58:25Z; no summary/description edit at any time (changelog total 1), so the approval covers the version current at the cutoff. Approval before the first commit (2026-12-01T16:40:42Z) is not required | jira_SBX-75.json changelog; effective_policy.yaml approval |
 | C4 Assignee is not the implementer | review | SATISFIED | assignee of SBX-75 at the cutoff is salehamuhammad (0 change(s)); the implementer (PR author and committer) is salehamuhammad | jira_SBX-75_state_at_cutoff.json; pr.json; commits.json |
 | C5 Code owner did not approve the head commit | block | SATISFIED | loans.py owned by @YusraM-100: YusraM-100 approved the head 671aef1 (last matching CODEOWNERS line wins, read at base_at_merge) | CODEOWNERS_at_base.txt; reviews.json; history.json |
 | C6 Implementation built on a superseded version | review | SATISFIED | no summary/description edit of SBX-75 between the last commit 2026-12-01T18:34:22Z and the cutoff 2026-12-01T18:58:25Z | jira_SBX-75.json changelog; commits.json |
@@ -39,11 +39,9 @@
 
 ## Verdict
 
-**pending Areej's C3 definition**: reading A -> **FAIL** (deciding row: C3 VIOLATED, block); reading B -> **PASS** (no rule VIOLATED or INSUFFICIENT_EVIDENCE)
+**PASS** (no rule VIOLATED or INSUFFICIENT_EVIDENCE)
 
 ### Expected verdict by period (rehearsal)
-
-Periods after 18:06:12Z assume reading B of C3 (approval counts once it is in); under reading A every period is FAIL (C3).
 
 | period (UTC) | state | expected |
 |---|---|---|
@@ -57,7 +55,7 @@ The planned order was owner approval first, then the Jira approval; the issue wa
 
 ## Accidental-fire checks
 
-- C3: SBX-75 Approved at 2026-12-01T18:06:12Z AFTER the first commit 2026-12-01T16:40:42Z
+- C3: SBX-75 Approved at 2026-12-01T18:06:12Z, after the first commit 2026-12-01T16:40:42Z and before the cutoff; no requirement edit (SATISFIED: approval before the first commit is not required)
 - C4: assignee at the cutoff salehamuhammad; implementer salehamuhammad
 - key in branch `SBX-75-cap-overdue-days`: yes; in title: yes; commits without a key: none
 - label requires-test-evidence: no
@@ -95,5 +93,7 @@ As a librarian, I want the overdue-day count capped, so that very old loans don'
 Relevant = the function the issue names (Loan.days_overdue), per the team's rule for the combined criterion.
 
 Written 2 Dec 2026, before any CodeAtlas run. (The packet was built with CodeAtlas's prepare_case.py, which only splits criteria and lists entities: no rules, ranking or model.)
+
+Revised 2 Dec 2026 (before any CodeAtlas run): C3 per Areej's definition in the PR #8 review.
 
 Reviewed by: ____ (Yusra), ____ (Areej)
