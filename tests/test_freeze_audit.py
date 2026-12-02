@@ -143,5 +143,23 @@ class AuditFreezeTests(unittest.TestCase):
         self.assertEqual(fc.verify_case(self.final), [])
 
 
+class ExpectedDocTests(unittest.TestCase):
+    def test_expected_md_is_outside_the_manifest_and_carried_on_refresh(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            EVIDENCE["text"] = "issue text v1\n"
+            with mock.patch.object(fc, "collect", side_effect=snapshot_collect):
+                quiet(fc.freeze, dict(ROW), out, allow_draft=True)
+                final = out / "AF-01"
+                self.assertFalse((final / "EXPECTED.md").exists())   # no blank template
+                (final / "EXPECTED.md").write_text("# expected\n", encoding="utf-8")
+                self.assertEqual(fc.verify_case(final), [])
+                EVIDENCE["text"] = "issue text v2\n"
+                quiet(fc.freeze, dict(ROW), out, refresh=True, allow_draft=True)
+            self.assertEqual((final / "EXPECTED.md").read_text(encoding="utf-8"), "# expected\n")
+            self.assertEqual(fc.verify_case(final), [])
+            EVIDENCE["text"] = "issue text v1\n"
+
+
 if __name__ == "__main__":
     unittest.main()

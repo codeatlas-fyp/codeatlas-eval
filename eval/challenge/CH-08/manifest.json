@@ -1,0 +1,51 @@
+{
+  "files": {
+    "case.yaml": "5508d9a53c0fd7f39b9185ab4172954da7b7b35dd44a1e7a7cabfcd2c4a5e117",
+    "sources/CODEOWNERS_at_base.txt": "c3b502ff4a2f9c2177766cca07ca4797c15de2478ee4972c67ff4e4fa32bf5cf",
+    "sources/commits.json": "88f12deb20d28bca6d218340cefbfdf6aa25e21352a91caceace57d2f9bed122",
+    "sources/effective_policy.yaml": "8aa9103e367aea6d5b8b0552f5c0f2a686fe87a88ee6ea07c6167e6375feec1b",
+    "sources/fetched_at.txt": "67440fbe03ba05754a2fda3b16e25142c667ff6be18c715c0cdda5a1ed5e7ec1",
+    "sources/files.json": "e30b5e76a1725e5eba33cf54127138e7f0a0ed3bee37acfd6b6aab4e7558d27e",
+    "sources/history.json": "035ba2baad989092d4fc6b32e7788e4ff45791db36ccf4252d526100e7895742",
+    "sources/jira_SBX-67.json": "9b3340cb63f8bbdaac79bc51de0ef6da515f4cc1f8767538f144777090353c3e",
+    "sources/jira_SBX-67_at_cutoff.txt": "46102721753e6650508df7757ebf39487ed9e5d62da85e9211260fbba195ba9c",
+    "sources/jira_SBX-67_state_at_cutoff.json": "c7e94a8edf936bfcfa166f680b427670967a017713d0a5d7617c6f05e78156cf",
+    "sources/jira_links.json": "ccf73fcae41451b77da881c7883fcb5dfe2cfb6aa8d79a3f2c3038b7eb218666",
+    "sources/pr.json": "d3b78fd2907d0bbae8cf5238a76f4cf90a17af439e853e65a86b7b57174f046b",
+    "sources/reviews.json": "f7fbfb48a90c1ed9406833e317d44e5b951c417f2e7cfb4eca869a0b485b4160",
+    "sources/reviews_post_cutoff.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "sources/timeline.json": "dac78c95983d038d08d30b9306e2d8983a4a93f45970dc3c11b70fc84c13a940"
+  },
+  "freeze_status": "complete",
+  "freeze_tool_version": "freeze_case.py 4",
+  "frozen_at": "2026-12-01T19:15:42+00:00",
+  "mandatory_files": [
+    "case.yaml",
+    "sources/CODEOWNERS_at_base.txt",
+    "sources/commits.json",
+    "sources/effective_policy.yaml",
+    "sources/fetched_at.txt",
+    "sources/files.json",
+    "sources/history.json",
+    "sources/jira_SBX-67.json",
+    "sources/jira_SBX-67_at_cutoff.txt",
+    "sources/jira_SBX-67_state_at_cutoff.json",
+    "sources/jira_links.json",
+    "sources/pr.json",
+    "sources/reviews.json",
+    "sources/reviews_post_cutoff.json",
+    "sources/timeline.json"
+  ],
+  "refs": {
+    "api_base_sha": "070cc54a9c5bbf83423afbe9ac1c2ce12e87c76c",
+    "api_head_sha": "fac2a39a08754f74a60b940371726ee8816c6927",
+    "base_at_merge": "2f6a8f1cfae0d1bc2f6d307eb0a59b2e607651cb",
+    "head_at_merge": "fac2a39a08754f74a60b940371726ee8816c6927",
+    "historical_content_status": "identical",
+    "historical_diff_status": "verified",
+    "merge_base_sha": "070cc54a9c5bbf83423afbe9ac1c2ce12e87c76c",
+    "merge_commit_sha": "32d987d1d2e21d7b960b56a52cc5ed07ec399550",
+    "merge_strategy": "merge",
+    "policy_sha256": "8aa9103e367aea6d5b8b0552f5c0f2a686fe87a88ee6ea07c6167e6375feec1b"
+  }
+}

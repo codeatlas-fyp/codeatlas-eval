@@ -1,0 +1,8 @@
+Limit open loans per borrower
+
+As a librarian, I want a cap on how many books one borrower can hold.
+
+*Acceptance criteria*
+
+# Given a borrower with 5 open loans, when LoanLedger.borrow (loans.py) is called, then it raises ValueError.
+# Given a borrower with fewer than 5 open loans, when LoanLedger.borrow is called, then it creates the loan as before.

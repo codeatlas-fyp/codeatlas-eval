@@ -1,0 +1,9 @@
+criterion_id,key,version_no,criterion_text
+SBX-72:v1:ac1,SBX-72,1,"Require a borrower ID to borrow
+
+As a librarian, I want every loan tied to a borrower.
+
+*Acceptance criteria*
+
+# Given an empty or blank borrower_id, when LoanLedger.borrow (loans.py) is called, then it raises ValueError.
+# Given a valid borrower_id, when LoanLedger.borrow is called, then it creates the loan as before."

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import csv
 import http.client
 import json
@@ -254,6 +255,21 @@ def archive_get(url: str) -> Any:
     raise RuntimeError(f"giving up on {url}")
 
 
+def is_apache_jira(base_url: str) -> bool:
+    """True for Apache's Jira (issues.apache.org), the only site whose issues the mail archive can rebuild."""
+    return (urllib.parse.urlparse(base_url).hostname or "").lower() == "issues.apache.org"
+
+
+def jira_auth_headers() -> dict[str, str]:
+    """Basic auth from CODEATLAS_JIRA_EMAIL and CODEATLAS_JIRA_TOKEN when both are set (the private SBX Jira
+    Cloud site); otherwise no header, so Apache Jira is read anonymously as before. Never logged."""
+    email = os.environ.get("CODEATLAS_JIRA_EMAIL")
+    token = os.environ.get("CODEATLAS_JIRA_TOKEN")
+    if not (email and token):
+        return {}
+    return {"Authorization": "Basic " + base64.b64encode(f"{email}:{token}".encode("utf-8")).decode("ascii")}
+
+
 def jira_issue(base_url: str, key: str) -> Any:
     """One Jira issue with its changelog.
 
@@ -261,17 +277,21 @@ def jira_issue(base_url: str, key: str) -> Any:
     reads, so after the first 401 the issue is rebuilt from the public mailing-list archive instead
     (scripts/jira_archive.py). Every result carries "source": "jira_rest" or "apache_mail_archive", because the
     text at a cutoff is rebuilt differently for each (jira_archive.reconstruct_at).
+
+    Other sites (the SBX sandbox on Jira Cloud, which still serves REST v2) are read with Basic auth when
+    CODEATLAS_JIRA_EMAIL and CODEATLAS_JIRA_TOKEN are set. They have no mail archive, so a 401/403 there is
+    raised (freeze_case records the issue as inaccessible) instead of falling back to lists.apache.org.
     """
     from jira_archive import REST_SOURCE, archive_issue  # local import: jira_archive does not import this module
 
     if base_url not in _JIRA_LOGIN_REQUIRED:
         url = f"{base_url.rstrip('/')}/rest/api/2/issue/{urllib.parse.quote(key)}?expand=changelog"
         try:
-            issue = _get(url, {"Accept": "application/json"})[0]
+            issue = _get(url, {"Accept": "application/json", **jira_auth_headers()})[0]
             issue["source"] = REST_SOURCE
             return issue
         except urllib.error.HTTPError as e:
-            if e.code not in (401, 403):
+            if e.code not in (401, 403) or not is_apache_jira(base_url):
                 raise
             _JIRA_LOGIN_REQUIRED.add(base_url)
             print(f"  jira: {base_url} needs a login (HTTP {e.code}); reading issues from lists.apache.org instead")

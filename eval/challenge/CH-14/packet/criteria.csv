@@ -1,0 +1,10 @@
+criterion_id,key,version_no,criterion_text
+SBX-69:v1:ac1,SBX-69,1,"List one borrower's open loans
+
+As a librarian, I want to see the open loans of a single borrower.
+
+*Acceptance criteria*
+
+# Given a borrower_id, when LoanLedger.open_loans(borrower_id) (loans.py) is called, then it returns only that borrower's open loans.
+# Given no borrower_id, when LoanLedger.open_loans is called, then it returns all open loans.
+# Given an unknown borrower_id, when LoanLedger.open_loans is called, then it raises KeyError."

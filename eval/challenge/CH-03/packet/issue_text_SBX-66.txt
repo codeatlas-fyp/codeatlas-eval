@@ -1,0 +1,8 @@
+Move a Sunday due date to Monday
+
+As a member, I don't want a loan to fall due on a day the library is closed.
+
+*Acceptance criteria*
+
+# Given a loan whose 14-day due date falls on a Sunday, when Loan.due_date (loans.py) is called, then it returns the following Monday.
+# Given a due date on any other day, when Loan.due_date is called, then it is unchanged.

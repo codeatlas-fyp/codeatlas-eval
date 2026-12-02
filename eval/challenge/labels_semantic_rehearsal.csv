@@ -1,0 +1,9 @@
+criterion_id,criterion_text,entity_id
+SBX-75:v1:ac1,"Cap overdue days at one year
+
+As a librarian, I want the overdue-day count capped, so that very old loans don't produce absurd late fees.
+
+*Acceptance criteria*
+
+# Given a loan overdue by more than 365 days, when Loan.days_overdue (loans.py) is called, then it returns 365.
+# Given a loan overdue by 365 days or fewer, when Loan.days_overdue is called, then it returns the same result as before.",loans.Loan.days_overdue
