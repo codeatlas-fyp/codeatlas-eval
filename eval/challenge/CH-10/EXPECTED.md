@@ -50,4 +50,4 @@ None: no Jira key, so no packet and no semantic labels (LABELLING_GUIDE v0.4, C9
 
 Written 2 Dec 2026, before any CodeAtlas run. (The packet was built with CodeAtlas's prepare_case.py, which only splits criteria and lists entities: no rules, ranking or model.)
 
-Reviewed by: ____ (Yusra), ____ (Areej)
+Reviewed by: YusraM-100 (GitHub approval on 0b4a4fd, 2 Dec 2026), Areej (written review, 2–3 Dec 2026; C3 outcomes, archive hash)

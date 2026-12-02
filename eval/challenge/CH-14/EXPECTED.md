@@ -88,4 +88,4 @@ Written 2 Dec 2026, before any CodeAtlas run. (The packet was built with CodeAtl
 
 Revised 2 Dec 2026 (before any CodeAtlas run): C3 per Areej's definition in the PR #8 review.
 
-Reviewed by: ____ (Yusra), ____ (Areej)
+Reviewed by: YusraM-100 (GitHub approval on 0b4a4fd, 2 Dec 2026), Areej (written review, 2–3 Dec 2026; C3 outcomes, archive hash)
