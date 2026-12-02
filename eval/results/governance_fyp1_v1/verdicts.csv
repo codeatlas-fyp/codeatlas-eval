@@ -1,0 +1,19 @@
+case_id,repo,reference,predicted,match,mismatch_kind,rule_mismatches,structural_rule_mismatches,reference_reason
+AF-01,AF,PASS,REVIEW,False,structural only,4,4,"C1, C2, C6 and C9 are satisfied. C5 is not applicable."
+AF-03,AF,PASS,REVIEW,False,structural only,4,4,"C1, C2, C6 and C9 are satisfied. C5 is not applicable."
+AF-04,AF,PASS,REVIEW,False,structural only,4,4,"C1, C2, C6 and C9 are satisfied. C5 is not applicable."
+AF-06,AF,PASS,REVIEW,False,structural only,4,4,"C1, C2 and C6 are satisfied. C5 is not applicable. C9 is satisfied under the adopted interpretation."
+AF-07,AF,PASS,REVIEW,False,structural only,4,4,"C1, C2 and C6 are satisfied. C5 is not applicable. C9 is satisfied under the adopted interpretation."
+AF-08,AF,PASS,UNKNOWN,False,structural only,3,3,"C1, C2 and C6 are satisfied. C5 is not applicable. C9 is not applicable because the PR changes no non-test function or method."
+AF-R03,AF,REVIEW,REVIEW,True,,4,4,"REVIEW: C1 VIOLATED, C6 VIOLATED"
+AR-01,AR,PASS,REVIEW,False,structural only,4,4,"C1, C2, C6, and C9 are SATISFIED; C5 and C7 are NOT_APPLICABLE; C3, C4, and C8 are empty under the frozen evidence."
+AR-03,AR,PASS,REVIEW,False,includes non-structural,4,3,PASS: no verdict-driving rule is violated or insufficiently evidenced.
+AR-07,AR,PASS,UNKNOWN,False,structural only,3,3,"PASS: C1, C2, and C6 are SATISFIED; C5, C7, and C9 are NOT_APPLICABLE; C3, C4, and C8 remain empty."
+SP-01,SP,REVIEW,REVIEW,True,,3,3,REVIEW: C1 VIOLATED and C9 VIOLATED.
+SP-02,SP,REVIEW,REVIEW,True,,3,3,REVIEW: C9 VIOLATED.
+SP-03,SP,REVIEW,REVIEW,True,,1,0,REVIEW: C9 VIOLATED.
+SP-04,SP,REVIEW,REVIEW,True,,1,0,REVIEW: C9 VIOLATED.
+SP-05,SP,PASS,UNKNOWN,False,structural only,3,3,"PASS because C1, C2 and C6 are satisfied, and C5 and C9 are satisfied or not applicable."
+SP-06,SP,REVIEW,REVIEW,True,,3,3,REVIEW because C9 is VIOLATED.
+SP-07,SP,PASS,UNKNOWN,False,structural only,3,3,"PASS because C1, C2 and C6 are satisfied, and C5 and C9 are satisfied or not applicable."
+SP-08,SP,PASS,REVIEW,False,structural only,4,4,"PASS because C1, C2 and C6 are satisfied, and C5 and C9 are satisfied or not applicable."

@@ -1,0 +1,6 @@
+# exit code 4
+# --- stderr ---
+{"ts": "2026-12-02T08:53:13.403200Z", "level": "ERROR", "event": "error", "run_id": "99d836ebbc7b46219ceada49d2f3d04f", "error": "ConfigError", "message": "Frozen decision review is missing its actor or commit."}
+error (ConfigError): Frozen decision review is missing its actor or commit.
+
+# --- stdout ---

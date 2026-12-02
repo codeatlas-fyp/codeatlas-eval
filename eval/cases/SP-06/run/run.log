@@ -1,0 +1,35 @@
+# exit code 2
+# --- stderr ---
+{"ts": "2026-12-02T08:55:00.032582Z", "level": "INFO", "event": "stage_start", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "resolve_change"}
+{"ts": "2026-12-02T08:55:00.040767Z", "level": "INFO", "event": "stage_end", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "resolve_change", "duration_ms": 9}
+{"ts": "2026-12-02T08:55:00.040767Z", "level": "INFO", "event": "stage_start", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "collect_requirements"}
+{"ts": "2026-12-02T08:55:00.042777Z", "level": "INFO", "event": "stage_end", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "collect_requirements", "duration_ms": 1}
+{"ts": "2026-12-02T08:55:00.043498Z", "level": "INFO", "event": "stage_start", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "diff"}
+{"ts": "2026-12-02T08:55:00.189474Z", "level": "INFO", "event": "stage_end", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "diff", "duration_ms": 146}
+{"ts": "2026-12-02T08:55:00.189474Z", "level": "INFO", "event": "stage_start", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "governance"}
+{"ts": "2026-12-02T08:55:00.190976Z", "level": "INFO", "event": "stage_end", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "governance", "duration_ms": 1}
+{"ts": "2026-12-02T08:55:00.190976Z", "level": "INFO", "event": "stage_start", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "code"}
+{"ts": "2026-12-02T08:55:08.718018Z", "level": "INFO", "event": "stage_end", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "code", "duration_ms": 8527}
+{"ts": "2026-12-02T08:55:08.718018Z", "level": "INFO", "event": "stage_start", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "criteria"}
+{"ts": "2026-12-02T08:55:08.718018Z", "level": "INFO", "event": "stage_end", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "criteria", "duration_ms": 0}
+{"ts": "2026-12-02T08:55:08.718018Z", "level": "INFO", "event": "stage_start", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "semantic"}
+{"ts": "2026-12-02T08:55:12.605252Z", "level": "INFO", "event": "stage_end", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "semantic", "duration_ms": 3887}
+{"ts": "2026-12-02T08:55:12.605252Z", "level": "INFO", "event": "stage_start", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "freeze"}
+{"ts": "2026-12-02T08:55:12.605252Z", "level": "INFO", "event": "stage_end", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "freeze", "duration_ms": 1}
+{"ts": "2026-12-02T08:55:12.607085Z", "level": "INFO", "event": "stage_start", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "store"}
+{"ts": "2026-12-02T08:55:13.481042Z", "level": "INFO", "event": "stage_end", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "store", "duration_ms": 866}
+{"ts": "2026-12-02T08:55:13.481042Z", "level": "INFO", "event": "stage_start", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "evaluate"}
+{"ts": "2026-12-02T08:55:13.505504Z", "level": "INFO", "event": "stage_end", "run_id": "7eb24a2fc6a946afa02691fa0de8e872", "stage": "evaluate", "duration_ms": 24}
+
+# --- stdout ---
+bundle  5e77e3f031d428b75db293ce262c2fe82217cdef21b4996f17dac9a84d61e7fa
+verdict REVIEW  (verdict_hash b73e69953ca07a15554b9c5850f56169bda911ce52c994899b65bf0d5cb4bdc6)
+  C1  INSUFFICIENT_EVIDENCE  review SPARK-37405: the cutoff snapshot does not establish the requirement's complete edit timeline
+  C2  SATISFIED              none   No governance files were modified by this PR.
+  C3  INSUFFICIENT_EVIDENCE  block  SPARK-37405: historical workflow categories and approval identity are unavailable
+  C4  INSUFFICIENT_EVIDENCE  review SPARK-37405: historical assignee transitions do not establish stable Jira account identities
+  C5  NOT_APPLICABLE         none   No CODEOWNERS file at the base commit.
+  C6  INSUFFICIENT_EVIDENCE  review SPARK-37405: the cutoff snapshot does not establish the requirement's complete edit timeline
+  C7  INSUFFICIENT_EVIDENCE  review Historical requirement labels are unavailable in the frozen case.
+  C8  INSUFFICIENT_EVIDENCE  review SPARK-37405: historical workflow categories and approval identity are unavailable
+  C9  VIOLATED               review 635 changed entity(ies) flagged by the advisory traceability heuristic: python.pyspark.ml.feature._CountVectorizerParams.getBinary (all 16 commit(s) had no work-item key�), python.pyspark.ml.feature.CountVectorizer (all 16 commit(s) had no work-item key�), python.pyspark.ml.feature.CountVectorizer (all 16 commit(s) had no work-item key�) (+632 more)

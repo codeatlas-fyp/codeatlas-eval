@@ -1,0 +1,2 @@
+case_id,expected,actual,match,mismatch_kind,expected_deciding,actual_deciding,same_deciding_rule,rule_mismatches,structural_rule_mismatches
+CH-18-R,PASS,REVIEW,False,structural only,,C9,False,"C1,C3,C4,C6,C7,C8,C9",7

@@ -1,0 +1,251 @@
+{
+  "case_id": "AF-07",
+  "set": "scored",
+  "status": "ok",
+  "exit_code": 2,
+  "command": "codeatlas collect-frozen --case eval/cases/AF-07 --repo-path eval/repos/airflow --store <store>",
+  "codeatlas_sha": "bd137772c1a682c3d917a8dd431364acb67fa4e8",
+  "python": "3.12.12",
+  "os": "Windows-11-10.0.26100-SP0",
+  "policy_file": "eval/policies/airflow.yaml",
+  "policy_sha256": "b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55",
+  "decision_cutoff_utc": "2019-12-17T14:25:06Z",
+  "started_at_utc": "2026-12-02T08:52:46Z",
+  "finished_at_utc": "2026-12-02T08:52:58Z",
+  "wall_ms": 12023,
+  "stage_timings_ms": {
+    "resolve_change": 1,
+    "collect_requirements": 0,
+    "diff": 37,
+    "governance": 1,
+    "code": 6424,
+    "criteria": 0,
+    "semantic": 3268,
+    "freeze": 1,
+    "store": 1009,
+    "evaluate": 5
+  },
+  "bundle_hash": "251e0330f39c441ad79eadbfafb5bffc8d6125d539069bcdc63381bf9e47f0f1",
+  "verdict": {
+    "value": "REVIEW",
+    "ruleset_version": "C1@1-frozen4,C2@1,C3@1-frozen4,C4@1-frozen4,C5@3,C6@1-frozen4,C7@0-stub-frozen4,C8@1-frozen4,C9@3",
+    "verdict_hash": "f32860a09ceb8c5c88aca3e041014f75c5fb53ffee436369ee923a20cdfa76a3"
+  },
+  "results": [
+    {
+      "case": "C1",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-3189: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C2",
+      "outcome": "SATISFIED",
+      "severity": "none",
+      "required": false,
+      "message": "No governance files were modified by this PR.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C3",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "block",
+      "required": true,
+      "message": "AIRFLOW-3189: historical workflow categories and approval identity are unavailable; status: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C4",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-3189: historical assignee transitions do not establish stable Jira account identities; assignee: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C5",
+      "outcome": "NOT_APPLICABLE",
+      "severity": "none",
+      "required": false,
+      "message": "No CODEOWNERS file at the base commit.",
+      "evidence_ids": [
+        "governance:3a6d5ed0bc48929c347df51bd60c819640af5eab"
+      ]
+    },
+    {
+      "case": "C6",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-3189: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C7",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "Historical requirement labels are unavailable in the frozen case.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C8",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-3189: historical workflow categories and approval identity are unavailable; priority: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C9",
+      "outcome": "VIOLATED",
+      "severity": "review",
+      "required": false,
+      "message": "2 changed entity(ies) flagged by the advisory traceability heuristic: airflow.hooks.dbapi_hook.DbApiHook.get_uri (entity not in top-5 semantic candidates …), airflow.hooks.dbapi_hook.DbApiHook.get_uri (entity not in top-5 semantic candidates …)",
+      "evidence_ids": [
+        "changed:airflow/hooks/dbapi_hook.py:77-77:airflow.hooks.dbapi_hook.DbApiHook.get_uri",
+        "changed:airflow/hooks/dbapi_hook.py:79-81:airflow.hooks.dbapi_hook.DbApiHook.get_uri"
+      ]
+    }
+  ],
+  "evidence": {
+    "cited": [
+      {
+        "evidence_id": "changed:airflow/hooks/dbapi_hook.py:77-77:airflow.hooks.dbapi_hook.DbApiHook.get_uri",
+        "source": "analysis",
+        "source_ref": "diff:airflow/hooks/dbapi_hook.py:77-77"
+      },
+      {
+        "evidence_id": "changed:airflow/hooks/dbapi_hook.py:79-81:airflow.hooks.dbapi_hook.DbApiHook.get_uri",
+        "source": "analysis",
+        "source_ref": "diff:airflow/hooks/dbapi_hook.py:79-81"
+      },
+      {
+        "evidence_id": "governance:3a6d5ed0bc48929c347df51bd60c819640af5eab",
+        "source": null,
+        "source_ref": null
+      }
+    ],
+    "change": {
+      "base_sha": "3a6d5ed0bc48929c347df51bd60c819640af5eab",
+      "head_sha": "1859f04e24915dbd52be65850f5b21b81a467edc",
+      "merge_base_sha": "11262c6d42c4612890a6eec71783e0a6d5b22c17",
+      "pr_number": 6833,
+      "repo": "apache/airflow"
+    },
+    "collected_at": "2019-12-17T14:25:06Z",
+    "codeatlas_version": "0.1.0",
+    "model_ids": [],
+    "extractor_versions": {
+      "calls": "calls@0.3.0",
+      "code": "code@0.1.0",
+      "criteria": "criteria@0.1.0",
+      "github": "0.1.0",
+      "governance": "governance@0.1.0",
+      "jira": "0.1.0",
+      "keys": "keys@0.1.0",
+      "lifecycle": "0.1.0",
+      "semantic": "semantic-run@1"
+    },
+    "effective_policy_hash": "b1fb0daaffd98a2b3a8949fb92f4e537a9b912ffa5bae3177f45d7225e7c85aa",
+    "policy_source": "frozen manifest sha256:548f022e4fe100d2cf96055bc4a1e350f9169d49b0cb25c445f0ba7d7aeb68d0",
+    "work_items": [
+      {
+        "key": "AIRFLOW-3189",
+        "found_in": "commit",
+        "commit_sha": "1859f04e24915dbd52be65850f5b21b81a467edc",
+        "evidence_id": "keys:commit:1859f04e24915dbd52be65850f5b21b81a467edc:AIRFLOW-3189"
+      },
+      {
+        "key": "AIRFLOW-3189",
+        "found_in": "pr_title",
+        "commit_sha": null,
+        "evidence_id": "keys:pr_title:-:AIRFLOW-3189"
+      }
+    ],
+    "changed": [
+      {
+        "entity_id": "airflow.hooks.dbapi_hook.DbApiHook.get_uri",
+        "change": "modified",
+        "file": "airflow/hooks/dbapi_hook.py",
+        "hunk_lines": [
+          77,
+          77
+        ],
+        "commit_shas": [
+          "1859f04e24915dbd52be65850f5b21b81a467edc"
+        ],
+        "evidence_id": "changed:airflow/hooks/dbapi_hook.py:77-77:airflow.hooks.dbapi_hook.DbApiHook.get_uri"
+      },
+      {
+        "entity_id": "airflow.hooks.dbapi_hook.DbApiHook.get_uri",
+        "change": "modified",
+        "file": "airflow/hooks/dbapi_hook.py",
+        "hunk_lines": [
+          79,
+          81
+        ],
+        "commit_shas": [
+          "1859f04e24915dbd52be65850f5b21b81a467edc"
+        ],
+        "evidence_id": "changed:airflow/hooks/dbapi_hook.py:79-81:airflow.hooks.dbapi_hook.DbApiHook.get_uri"
+      },
+      {
+        "entity_id": "tests.hooks.test_dbapi_hook.TestDbApiHook.test_get_uri_schema_not_none",
+        "change": "modified",
+        "file": "tests/hooks/test_dbapi_hook.py",
+        "hunk_lines": [
+          154,
+          163
+        ],
+        "commit_shas": [
+          "1859f04e24915dbd52be65850f5b21b81a467edc"
+        ],
+        "evidence_id": "changed:tests/hooks/test_dbapi_hook.py:154-163:tests.hooks.test_dbapi_hook.TestDbApiHook.test_get_uri_schema_not_none"
+      },
+      {
+        "entity_id": "tests.hooks.test_dbapi_hook.TestDbApiHook.test_get_uri_schema_none",
+        "change": "modified",
+        "file": "tests/hooks/test_dbapi_hook.py",
+        "hunk_lines": [
+          165,
+          174
+        ],
+        "commit_shas": [
+          "1859f04e24915dbd52be65850f5b21b81a467edc"
+        ],
+        "evidence_id": "changed:tests/hooks/test_dbapi_hook.py:165-174:tests.hooks.test_dbapi_hook.TestDbApiHook.test_get_uri_schema_none"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "tests/hooks/test_dbapi_hook.py",
+        "hunk_lines": [
+          25,
+          25
+        ],
+        "commit_shas": [
+          "1859f04e24915dbd52be65850f5b21b81a467edc"
+        ],
+        "evidence_id": "changed:tests/hooks/test_dbapi_hook.py:25-25:unresolved"
+      }
+    ],
+    "criteria": [],
+    "candidates_top5": [],
+    "semantic_run": null,
+    "frozen_jira_cutoff_keys": [
+      "AIRFLOW-3189"
+    ],
+    "collection_notes": [
+      "AIRFLOW-3189: cutoff text and state are snapshots; lifecycle history is incomplete",
+      "AIRFLOW-3189: semantic ranking unavailable without a historical version identity",
+      "Offline frozen evidence; status and membership depend on recorded sources.",
+      "no CODEOWNERS at base 3a6d5ed0bc48",
+      "no acceptance criteria found in the linked requirements",
+      "semantic ranker codet5p unavailable: disabled (bm25_only)",
+      "semantic ranker minilm unavailable: disabled (bm25_only)"
+    ]
+  }
+}

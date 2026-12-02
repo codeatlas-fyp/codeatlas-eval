@@ -1,0 +1,35 @@
+# exit code 2
+# --- stderr ---
+{"ts": "2026-12-02T20:56:37.373878Z", "level": "INFO", "event": "stage_start", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "resolve_change"}
+{"ts": "2026-12-02T20:56:37.373878Z", "level": "INFO", "event": "stage_end", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "resolve_change", "duration_ms": 0}
+{"ts": "2026-12-02T20:56:37.373878Z", "level": "INFO", "event": "stage_start", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "collect_requirements"}
+{"ts": "2026-12-02T20:56:37.373878Z", "level": "INFO", "event": "stage_end", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "collect_requirements", "duration_ms": 0}
+{"ts": "2026-12-02T20:56:37.373878Z", "level": "INFO", "event": "stage_start", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "diff"}
+{"ts": "2026-12-02T20:56:37.376024Z", "level": "INFO", "event": "stage_end", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "diff", "duration_ms": 2}
+{"ts": "2026-12-02T20:56:37.376024Z", "level": "INFO", "event": "stage_start", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "governance"}
+{"ts": "2026-12-02T20:56:37.376024Z", "level": "INFO", "event": "stage_end", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "governance", "duration_ms": 1}
+{"ts": "2026-12-02T20:56:37.376024Z", "level": "INFO", "event": "stage_start", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "code"}
+{"ts": "2026-12-02T20:56:37.391784Z", "level": "INFO", "event": "stage_end", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "code", "duration_ms": 14}
+{"ts": "2026-12-02T20:56:37.391784Z", "level": "INFO", "event": "stage_start", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "criteria"}
+{"ts": "2026-12-02T20:56:37.392506Z", "level": "INFO", "event": "stage_end", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "criteria", "duration_ms": 0}
+{"ts": "2026-12-02T20:56:37.392506Z", "level": "INFO", "event": "stage_start", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "semantic"}
+{"ts": "2026-12-02T20:56:37.399583Z", "level": "INFO", "event": "stage_end", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "semantic", "duration_ms": 13}
+{"ts": "2026-12-02T20:56:37.399583Z", "level": "INFO", "event": "stage_start", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "freeze"}
+{"ts": "2026-12-02T20:56:37.399583Z", "level": "INFO", "event": "stage_end", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "freeze", "duration_ms": 0}
+{"ts": "2026-12-02T20:56:37.399583Z", "level": "INFO", "event": "stage_start", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "store"}
+{"ts": "2026-12-02T20:56:37.407497Z", "level": "INFO", "event": "stage_end", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "store", "duration_ms": 16}
+{"ts": "2026-12-02T20:56:37.407497Z", "level": "INFO", "event": "stage_start", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "evaluate"}
+{"ts": "2026-12-02T20:56:37.407497Z", "level": "INFO", "event": "stage_end", "run_id": "cc5e1a2d2d6043e38da5184b0efb603a", "stage": "evaluate", "duration_ms": 1}
+
+# --- stdout ---
+bundle  66f401d62a3a64a02490aa4aff02634fa8d5f379fdc8a6c46aaeead8fe7259f1
+verdict REVIEW  (verdict_hash f6782d3667da5d43114e80a5ec08bbf6e1edbc7fbdd8cfb41e93d2b2f33677ee)
+  C1  INSUFFICIENT_EVIDENCE  review no work item: no Jira key in the branch, PR or commits
+  C2  SATISFIED              none   No governance files were modified by this PR.
+  C3  INSUFFICIENT_EVIDENCE  block  no work item: no Jira key in the branch, PR or commits
+  C4  INSUFFICIENT_EVIDENCE  review no work item: no Jira key in the branch, PR or commits
+  C5  SATISFIED              none   All owned paths have an owner APPROVED review at head 602f2e226c24.
+  C6  INSUFFICIENT_EVIDENCE  review no work item: no Jira key in the branch, PR or commits
+  C7  NOT_APPLICABLE         review no requirement asks for test evidence
+  C8  INSUFFICIENT_EVIDENCE  review no work item: no Jira key in the branch, PR or commits
+  C9  VIOLATED               review 1 changed entity(ies) flagged by the advisory traceability heuristic: loans.LoanLedger.open_loans (all 1 commit(s) had no work-item key�)

@@ -1,0 +1,35 @@
+# exit code 2
+# --- stderr ---
+{"ts": "2026-12-02T08:54:23.958861Z", "level": "INFO", "event": "stage_start", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "resolve_change"}
+{"ts": "2026-12-02T08:54:23.963809Z", "level": "INFO", "event": "stage_end", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "resolve_change", "duration_ms": 5}
+{"ts": "2026-12-02T08:54:23.963809Z", "level": "INFO", "event": "stage_start", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "collect_requirements"}
+{"ts": "2026-12-02T08:54:23.963809Z", "level": "INFO", "event": "stage_end", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "collect_requirements", "duration_ms": 0}
+{"ts": "2026-12-02T08:54:23.963809Z", "level": "INFO", "event": "stage_start", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "diff"}
+{"ts": "2026-12-02T08:54:24.043933Z", "level": "INFO", "event": "stage_end", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "diff", "duration_ms": 83}
+{"ts": "2026-12-02T08:54:24.043933Z", "level": "INFO", "event": "stage_start", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "governance"}
+{"ts": "2026-12-02T08:54:24.043933Z", "level": "INFO", "event": "stage_end", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "governance", "duration_ms": 1}
+{"ts": "2026-12-02T08:54:24.043933Z", "level": "INFO", "event": "stage_start", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "code"}
+{"ts": "2026-12-02T08:54:31.195146Z", "level": "INFO", "event": "stage_end", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "code", "duration_ms": 7148}
+{"ts": "2026-12-02T08:54:31.195146Z", "level": "INFO", "event": "stage_start", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "criteria"}
+{"ts": "2026-12-02T08:54:31.195146Z", "level": "INFO", "event": "stage_end", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "criteria", "duration_ms": 0}
+{"ts": "2026-12-02T08:54:31.195146Z", "level": "INFO", "event": "stage_start", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "semantic"}
+{"ts": "2026-12-02T08:54:35.718613Z", "level": "INFO", "event": "stage_end", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "semantic", "duration_ms": 4523}
+{"ts": "2026-12-02T08:54:35.718613Z", "level": "INFO", "event": "stage_start", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "freeze"}
+{"ts": "2026-12-02T08:54:35.720646Z", "level": "INFO", "event": "stage_end", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "freeze", "duration_ms": 1}
+{"ts": "2026-12-02T08:54:35.740032Z", "level": "INFO", "event": "stage_start", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "store"}
+{"ts": "2026-12-02T08:54:36.858274Z", "level": "INFO", "event": "stage_end", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "store", "duration_ms": 1118}
+{"ts": "2026-12-02T08:54:36.858274Z", "level": "INFO", "event": "stage_start", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "evaluate"}
+{"ts": "2026-12-02T08:54:36.860902Z", "level": "INFO", "event": "stage_end", "run_id": "621087eeab8e4e50979396fea931f461", "stage": "evaluate", "duration_ms": 2}
+
+# --- stdout ---
+bundle  7f08f9c071cfdf6365d74c61e4c8088624a8df7dff3816132535f6ba78ec7b3c
+verdict REVIEW  (verdict_hash 120d56719c94974b493e7cddc86b929668f1058687708dc4822043d860ae8a54)
+  C1  INSUFFICIENT_EVIDENCE  review no work item: no Jira key in the branch, PR or commits
+  C2  SATISFIED              none   No governance files were modified by this PR.
+  C3  INSUFFICIENT_EVIDENCE  block  no work item: no Jira key in the branch, PR or commits
+  C4  INSUFFICIENT_EVIDENCE  review no work item: no Jira key in the branch, PR or commits
+  C5  NOT_APPLICABLE         none   No CODEOWNERS file at the base commit.
+  C6  INSUFFICIENT_EVIDENCE  review no work item: no Jira key in the branch, PR or commits
+  C7  NOT_APPLICABLE         review no requirement asks for test evidence
+  C8  INSUFFICIENT_EVIDENCE  review no work item: no Jira key in the branch, PR or commits
+  C9  VIOLATED               review 1 changed entity(ies) flagged by the advisory traceability heuristic: python.pyspark.pandas.namespace.read_csv (all 4 commit(s) had no work-item key�)

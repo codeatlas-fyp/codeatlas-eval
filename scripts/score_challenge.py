@@ -1,0 +1,248 @@
+"""Score CodeAtlas runs on the challenge (sandbox) cases against their written expected outcomes (FYP-1 v1).
+
+Expected:   eval/challenge/<ID>/EXPECTED.md, "Expected rule results" table and "## Verdict" (read only).
+Actual:     eval/challenge/<ID>/run/run.json (scripts/run_governance_cases.py --allow-challenge).
+
+The challenge set is scored on its own and is NEVER pooled with the real-case baseline
+(eval/results/governance_fyp1_v1). CH-18-R is the demo rehearsal: it is compared and reported separately and is
+not counted in any metric.
+
+Every rule C1-C9 and the verdict is compared per case. A mismatch is "structural" when CodeAtlas's frozen-v4 mode
+fixes the predicted outcome whatever the evidence says (the source file:line, CodeAtlas aefd533, is recorded), and
+"evidence" otherwise. No verdict is recomputed. Proportions carry 95% Wilson intervals (z = 1.96).
+
+    python scripts/score_challenge.py [--out eval/results/challenge_fyp1_v1]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from score_governance import OUTCOMES, RULES, VERDICTS, confusion, rate, write_csv  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+CHALLENGE = ROOT / "eval" / "challenge"
+OUT = ROOT / "eval" / "results" / "challenge_fyp1_v1"
+REHEARSAL = {"CH-18-R"}
+CODEATLAS_SHA = "aefd533ab3f4b5881516304301ba85ac2a6716f2"
+
+# CodeAtlas aefd533 frozen-v4 behaviour that fixes an outcome whatever the evidence says.
+SRC_CUTOFF_RULE = ("src/codeatlas/evaluate/rules/frozen_cutoff.py:25-45 "
+                   "(wrapper selected for C1, C3, C4, C6, C8 at rules/__init__.py:54-58)")
+SRC_C7_STUB = "src/codeatlas/evaluate/rules/c7_test_evidence.py:47-57 (selected at rules/__init__.py:43)"
+SRC_NO_CRITERIA = ("src/codeatlas/pipeline.py:662-673 (frozen v4: each key gets a cutoff snapshot and `continue`, "
+                   "so no requirement versions, no criteria and no semantic candidates) -> "
+                   "src/codeatlas/evaluate/rules/c9_unexplained_change.py:215-223 (C9@4 condition b)")
+CUTOFF_REASONS = {  # frozen_cutoff.py:6-12
+    "C1": "the cutoff snapshot does not establish the requirement's complete edit timeline",
+    "C3": "historical workflow categories and approval identity are unavailable",
+    "C4": "historical assignee transitions do not establish stable Jira account identities",
+    "C6": "the cutoff snapshot does not establish the requirement's complete edit timeline",
+    "C8": "historical workflow categories and approval identity are unavailable",
+}
+C7_MESSAGE = "Historical requirement labels are unavailable in the frozen case."
+TEST_MARKERS = ("tests/", "test/", "/test_", "_test.py", "conftest.py")  # schema/test_paths.py:13 (C9@4)
+
+RULE_ROW = re.compile(r"^\| (C\d) [^|]*\| [^|]*\| ([A-Z_]+) \|", re.MULTILINE)
+VERDICT = re.compile(r"^## Verdict\s+\*\*([A-Z]+)\*\*(.*)$", re.MULTILINE)
+DECIDING = re.compile(r"(C\d)(?: and (C\d))? VIOLATED")
+
+
+def is_test_path(path: str) -> bool:
+    name = "/" + str(path).replace("\\", "/")
+    return name.rsplit("/", 1)[-1].startswith("test_") or any(m in name for m in TEST_MARKERS)
+
+
+def expected_deciding(text: str) -> list[str]:
+    """Rules the EXPECTED.md verdict line names as VIOLATED ("deciding row: C3 VIOLATED, block; C1 ... also fires")."""
+    m = VERDICT.search(text)
+    tail = m.group(2) if m else ""
+    return sorted({r for pair in DECIDING.findall(tail) for r in pair if r})
+
+
+def actual_deciding(run: dict[str, Any]) -> list[str]:
+    """The VIOLATED rules that produce CodeAtlas's verdict: block rules for FAIL, review rules for REVIEW."""
+    sev = {"FAIL": "block", "REVIEW": "review"}.get((run.get("verdict") or {}).get("value", ""))
+    return sorted(r["case"] for r in run.get("results") or [] if r["outcome"] == "VIOLATED" and r["severity"] == sev)
+
+
+def read_expected(text: str) -> tuple[dict[str, str], str]:
+    rules = {m.group(1): m.group(2) for m in RULE_ROW.finditer(text)}
+    missing = [r for r in RULES if r not in rules]
+    if missing:
+        raise ValueError(f"EXPECTED.md has no row for {missing}")
+    bad = {r: v for r, v in rules.items() if v not in OUTCOMES}
+    if bad:
+        raise ValueError(f"EXPECTED.md has unknown outcomes {bad}")
+    m = VERDICT.search(text)
+    if not m or m.group(1) not in VERDICTS:
+        raise ValueError("EXPECTED.md has no verdict")
+    return rules, m.group(1)
+
+
+def c9_structural(run: dict[str, Any]) -> bool:
+    """C9 VIOLATED only because the frozen run has no criteria: every changed non-test entity was touched by a
+    keyed commit (so condition a cannot fire) and there are no candidates (so condition b always fires)."""
+    ev = run.get("evidence") or {}
+    if ev.get("candidates_top5") or ev.get("criteria") or not ev.get("frozen_jira_cutoff_keys"):
+        return False
+    keyed = {w.get("commit_sha") for w in ev.get("work_items") or [] if w.get("commit_sha")}
+    flagged = [c for c in ev.get("changed") or [] if c.get("entity_id") and not is_test_path(c.get("file", ""))]
+    return bool(flagged) and all(set(c.get("commit_shas") or []) & keyed for c in flagged)
+
+
+def structural(rule: str, result: dict[str, Any], run: dict[str, Any]) -> str:
+    outcome, message = result.get("outcome"), str(result.get("message") or "")
+    if rule in CUTOFF_REASONS and outcome == "INSUFFICIENT_EVIDENCE" and CUTOFF_REASONS[rule] in message:
+        return SRC_CUTOFF_RULE
+    if rule == "C7" and outcome == "INSUFFICIENT_EVIDENCE" and C7_MESSAGE in message:
+        return SRC_C7_STUB
+    if rule == "C9" and outcome == "VIOLATED" and c9_structural(run):
+        return SRC_NO_CRITERIA
+    return ""
+
+
+def compare_case(case_dir: Path) -> tuple[list[dict[str, Any]], dict[str, Any], dict[str, Any]]:
+    cid = case_dir.name
+    exp_text = (case_dir / "EXPECTED.md").read_text(encoding="utf-8")
+    exp_rules, exp_verdict = read_expected(exp_text)
+    exp_dec = expected_deciding(exp_text)
+    run = json.loads((case_dir / "run" / "run.json").read_text(encoding="utf-8"))
+    counted = cid not in REHEARSAL
+    ev = run.get("evidence") or {}
+    runrow = {"case_id": cid, "counted": counted, "status": run.get("status"), "verdict": (run.get("verdict") or {}).get("value", ""),
+              "ruleset_version": (run.get("verdict") or {}).get("ruleset_version", ""),
+              "bundle_hash": run.get("bundle_hash", ""), "codeatlas_sha": run.get("codeatlas_sha"),
+              "policy_sha256": run.get("policy_sha256"), "decision_cutoff_utc": run.get("decision_cutoff_utc"),
+              "criteria": len(ev.get("criteria") or []), "candidates_top5": len(ev.get("candidates_top5") or []),
+              "frozen_keys": ",".join(ev.get("frozen_jira_cutoff_keys") or []), "wall_ms": run.get("wall_ms"),
+              "error": run.get("error", "")}
+    if run.get("status") != "ok":
+        return [], {"case_id": cid, "counted": counted, "expected": exp_verdict, "actual": "", "match": False,
+                    "mismatch_kind": "run failed", "rule_mismatches": "", "structural_rule_mismatches": 0}, runrow
+    actual = {r["case"]: r for r in run["results"]}
+    rows = []
+    for rule in RULES:
+        res = actual.get(rule, {})
+        pred = res.get("outcome", "")
+        match = pred == exp_rules[rule]
+        src = "" if match else structural(rule, res, run)
+        rows.append({"case_id": cid, "counted": counted, "rule": rule, "expected": exp_rules[rule], "actual": pred,
+                     "match": match, "mismatch_kind": "" if match else ("structural" if src else "evidence"),
+                     "structural_source": src, "actual_message": str(res.get("message") or "")})
+    mism = [r for r in rows if not r["match"]]
+    pred_verdict = run["verdict"]["value"]
+    vmatch = pred_verdict == exp_verdict
+    kind = "" if vmatch else ("structural only" if mism and all(r["structural_source"] for r in mism)
+                              else "includes evidence" if mism else "no rule mismatch")
+    act_dec = actual_deciding(run)
+    same = (not exp_dec and not act_dec) or bool(set(exp_dec) & set(act_dec))
+    verdict = {"case_id": cid, "counted": counted, "expected": exp_verdict, "actual": pred_verdict, "match": vmatch,
+               "mismatch_kind": kind, "expected_deciding": ",".join(exp_dec), "actual_deciding": ",".join(act_dec),
+               "same_deciding_rule": same, "rule_mismatches": ",".join(r["rule"] for r in mism),
+               "structural_rule_mismatches": sum(1 for r in mism if r["structural_source"])}
+    return rows, verdict, runrow
+
+
+def score(challenge_dir: Path = CHALLENGE) -> dict[str, Any]:
+    rows: list[dict[str, Any]] = []
+    verdicts: list[dict[str, Any]] = []
+    runs: list[dict[str, Any]] = []
+    for case_dir in sorted(p for p in challenge_dir.glob("CH-*") if p.is_dir()):
+        r, v, run = compare_case(case_dir)
+        rows += r
+        verdicts.append(v)
+        runs.append(run)
+    return {"rows": rows, "verdicts": verdicts, "runs": runs, "metrics": metrics(rows, verdicts)}
+
+
+def metrics(rows: list[dict[str, Any]], verdicts: list[dict[str, Any]]) -> dict[str, Any]:
+    scored = [r for r in rows if r["counted"]]
+    per_rule: dict[str, Any] = {}
+    for rule in RULES:
+        rr = [r for r in scored if r["rule"] == rule]
+        non_struct = [r for r in rr if r["match"] or r["mismatch_kind"] != "structural"]
+        per_rule[rule] = {
+            "agreement": rate(sum(r["match"] for r in rr), len(rr)),
+            "mismatches_structural": sum(1 for r in rr if r["mismatch_kind"] == "structural"),
+            "mismatches_evidence": sum(1 for r in rr if r["mismatch_kind"] == "evidence"),
+            "agreement_excluding_structural": rate(sum(r["match"] for r in non_struct), len(non_struct)),
+            "confusion": confusion([(r["expected"], r["actual"]) for r in rr], OUTCOMES),
+        }
+    vs = [v for v in verdicts if v["counted"] and v["mismatch_kind"] != "run failed"]
+    clean = [v for v in vs if v["match"] or v["mismatch_kind"] != "structural only"]
+    non_struct_all = [r for r in scored if r["match"] or r["mismatch_kind"] != "structural"]
+    return {
+        "codeatlas_sha": CODEATLAS_SHA,
+        "scored_cases": sorted({v["case_id"] for v in verdicts if v["counted"]}),
+        "rehearsal_not_counted": sorted(REHEARSAL),
+        "failed_runs": sorted(v["case_id"] for v in verdicts if v["mismatch_kind"] == "run failed"),
+        "per_rule": per_rule,
+        "all_rules": {"agreement": rate(sum(r["match"] for r in scored), len(scored)),
+                      "mismatches_structural": sum(1 for r in scored if r["mismatch_kind"] == "structural"),
+                      "mismatches_evidence": sum(1 for r in scored if r["mismatch_kind"] == "evidence"),
+                      "agreement_excluding_structural": rate(sum(r["match"] for r in non_struct_all),
+                                                             len(non_struct_all)),
+                      "note": "rule-case pairs are not independent (9 per case); descriptive only"},
+        "verdict": {"agreement": rate(sum(v["match"] for v in vs), len(vs)),
+                    "agreement_same_deciding_rule": rate(sum(bool(v["match"] and v.get("same_deciding_rule"))
+                                                             for v in vs), len(vs)),
+                    "mismatches_structural_only": sum(1 for v in vs if v["mismatch_kind"] == "structural only"),
+                    "mismatches_including_evidence": sum(1 for v in vs if v["mismatch_kind"] == "includes evidence"),
+                    "agreement_excluding_structural_only_cases": rate(sum(v["match"] for v in clean), len(clean)),
+                    "confusion": confusion([(v["expected"], v["actual"]) for v in vs], VERDICTS)},
+    }
+
+
+def write_all(result: dict[str, Any], out: Path) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    rule_fields = ["case_id", "rule", "expected", "actual", "match", "mismatch_kind", "structural_source",
+                   "actual_message"]
+    v_fields = ["case_id", "expected", "actual", "match", "mismatch_kind", "expected_deciding", "actual_deciding",
+                "same_deciding_rule", "rule_mismatches",
+                "structural_rule_mismatches"]
+    write_csv(out / "rule_comparisons.csv", [r for r in result["rows"] if r["counted"]], rule_fields)
+    write_csv(out / "verdicts.csv", [v for v in result["verdicts"] if v["counted"]], v_fields)
+    write_csv(out / "rehearsal_CH-18-R_rules.csv", [r for r in result["rows"] if not r["counted"]], rule_fields)
+    write_csv(out / "rehearsal_CH-18-R_verdict.csv", [v for v in result["verdicts"] if not v["counted"]], v_fields)
+    write_csv(out / "runs.csv", result["runs"],
+              ["case_id", "counted", "status", "verdict", "ruleset_version", "bundle_hash", "codeatlas_sha",
+               "policy_sha256", "decision_cutoff_utc", "criteria", "candidates_top5", "frozen_keys", "wall_ms",
+               "error"])
+    conf = []
+    for rule, m in result["metrics"]["per_rule"].items():
+        conf += [{"rule": rule, "expected": e, "actual": a, "count": n}
+                 for e, row in m["confusion"].items() for a, n in row.items() if n]
+    write_csv(out / "confusion_rules.csv", conf, ["rule", "expected", "actual", "count"])
+    vc = result["metrics"]["verdict"]["confusion"]
+    write_csv(out / "confusion_verdict.csv", [{"expected": e, "actual": a, "count": n}
+                                              for e, row in vc.items() for a, n in row.items() if n],
+              ["expected", "actual", "count"])
+    (out / "metrics.json").write_text(json.dumps(result["metrics"], indent=2) + "\n", encoding="utf-8",
+                                      newline="\n")
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    p.add_argument("--out", type=Path, default=OUT)
+    a = p.parse_args(argv)
+    result = score()
+    write_all(result, a.out)
+    m = result["metrics"]
+    for rule, x in m["per_rule"].items():
+        print(f"{rule}: {x['agreement']['text']}  structural {x['mismatches_structural']}  "
+              f"evidence {x['mismatches_evidence']}")
+    print(f"verdict: {m['verdict']['agreement']['text']}  structural-only {m['verdict']['mismatches_structural_only']}"
+          f"  with evidence {m['verdict']['mismatches_including_evidence']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

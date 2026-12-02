@@ -1,0 +1,190 @@
+{
+  "case_id": "AR-07",
+  "set": "scored",
+  "status": "ok",
+  "exit_code": 2,
+  "command": "codeatlas collect-frozen --case eval/cases/AR-07 --repo-path eval/repos/arrow --store <store>",
+  "codeatlas_sha": "bd137772c1a682c3d917a8dd431364acb67fa4e8",
+  "python": "3.12.12",
+  "os": "Windows-11-10.0.26100-SP0",
+  "policy_file": "eval/policies/arrow.yaml",
+  "policy_sha256": "b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55",
+  "decision_cutoff_utc": "2022-05-12T10:01:41Z",
+  "started_at_utc": "2026-12-02T08:53:42Z",
+  "finished_at_utc": "2026-12-02T08:53:48Z",
+  "wall_ms": 6513,
+  "stage_timings_ms": {
+    "resolve_change": 1,
+    "collect_requirements": 1,
+    "diff": 27,
+    "governance": 1,
+    "code": 4108,
+    "criteria": 0,
+    "semantic": 929,
+    "freeze": 1,
+    "store": 381,
+    "evaluate": 1
+  },
+  "bundle_hash": "6264452f313daa0b358d9bd0cdcb42f90a6ec83a5237f84a8b23026d276706cc",
+  "verdict": {
+    "value": "UNKNOWN",
+    "ruleset_version": "C1@1-frozen4,C2@1,C3@1-frozen4,C4@1-frozen4,C5@3,C6@1-frozen4,C7@0-stub-frozen4,C8@1-frozen4,C9@3",
+    "verdict_hash": "3f0bb1376156124172cbf99c147082936622657cf60da94e2a547cb1b0015c2b"
+  },
+  "results": [
+    {
+      "case": "C1",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "ARROW-16468: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C2",
+      "outcome": "SATISFIED",
+      "severity": "none",
+      "required": false,
+      "message": "No governance files were modified by this PR.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C3",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "block",
+      "required": true,
+      "message": "ARROW-16468: historical workflow categories and approval identity are unavailable",
+      "evidence_ids": []
+    },
+    {
+      "case": "C4",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "ARROW-16468: historical assignee transitions do not establish stable Jira account identities",
+      "evidence_ids": []
+    },
+    {
+      "case": "C5",
+      "outcome": "NOT_APPLICABLE",
+      "severity": "none",
+      "required": false,
+      "message": "No CODEOWNERS file at the base commit.",
+      "evidence_ids": [
+        "governance:8411fedeb85120e889d3d134066c223b04955083"
+      ]
+    },
+    {
+      "case": "C6",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "ARROW-16468: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C7",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "Historical requirement labels are unavailable in the frozen case.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C8",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "ARROW-16468: historical workflow categories and approval identity are unavailable",
+      "evidence_ids": []
+    },
+    {
+      "case": "C9",
+      "outcome": "NOT_APPLICABLE",
+      "severity": "none",
+      "required": false,
+      "message": "No non-test code entities changed in this PR.",
+      "evidence_ids": []
+    }
+  ],
+  "evidence": {
+    "cited": [
+      {
+        "evidence_id": "governance:8411fedeb85120e889d3d134066c223b04955083",
+        "source": null,
+        "source_ref": null
+      }
+    ],
+    "change": {
+      "base_sha": "8411fedeb85120e889d3d134066c223b04955083",
+      "head_sha": "2f7ab171f598b474c428c9fe62cbd5afb3ea1e76",
+      "merge_base_sha": "0bae875bb8d992aab762e7fd81eef24bda7963ad",
+      "pr_number": 13099,
+      "repo": "apache/arrow"
+    },
+    "collected_at": "2022-05-12T10:01:41Z",
+    "codeatlas_version": "0.1.0",
+    "model_ids": [],
+    "extractor_versions": {
+      "calls": "calls@0.3.0",
+      "code": "code@0.1.0",
+      "criteria": "criteria@0.1.0",
+      "github": "0.1.0",
+      "governance": "governance@0.1.0",
+      "jira": "0.1.0",
+      "keys": "keys@0.1.0",
+      "lifecycle": "0.1.0",
+      "semantic": "semantic-run@1"
+    },
+    "effective_policy_hash": "b1fb0daaffd98a2b3a8949fb92f4e537a9b912ffa5bae3177f45d7225e7c85aa",
+    "policy_source": "frozen manifest sha256:c9626fb7b8d97ff0e90efe8acc123f7eef9cf376cf882e8d7afe5c6c8f8c2c16",
+    "work_items": [
+      {
+        "key": "ARROW-16468",
+        "found_in": "branch",
+        "commit_sha": null,
+        "evidence_id": "keys:branch:-:ARROW-16468"
+      },
+      {
+        "key": "ARROW-16468",
+        "found_in": "pr_title",
+        "commit_sha": null,
+        "evidence_id": "keys:pr_title:-:ARROW-16468"
+      }
+    ],
+    "changed": [
+      {
+        "entity_id": "python.pyarrow.tests.test_exec_plan.test_complex_filter_table",
+        "change": "modified",
+        "file": "python/pyarrow/tests/test_exec_plan.py",
+        "hunk_lines": [
+          260,
+          274
+        ],
+        "commit_shas": [
+          "1a3d1153f31d97f38f5719c8c4f8fb87597dd305",
+          "2f7ab171f598b474c428c9fe62cbd5afb3ea1e76",
+          "6b39820ce11f0cf2782e4f97f936c218c3f08840",
+          "72e550b50243c987e3a04a7b1609df938a0950a5",
+          "c0b9a716aa8ec61bdba0bc62b127d38631265de0"
+        ],
+        "evidence_id": "changed:python/pyarrow/tests/test_exec_plan.py:260-274:python.pyarrow.tests.test_exec_plan.test_complex_filter_table"
+      }
+    ],
+    "criteria": [],
+    "candidates_top5": [],
+    "semantic_run": null,
+    "frozen_jira_cutoff_keys": [
+      "ARROW-16468"
+    ],
+    "collection_notes": [
+      "ARROW-16468: cutoff text and state are snapshots; lifecycle history is incomplete",
+      "ARROW-16468: semantic ranking unavailable without a historical version identity",
+      "Offline frozen evidence; status and membership depend on recorded sources.",
+      "no CODEOWNERS at base 8411fedeb851",
+      "no acceptance criteria found in the linked requirements",
+      "semantic ranker codet5p unavailable: disabled (bm25_only)",
+      "semantic ranker minilm unavailable: disabled (bm25_only)"
+    ]
+  }
+}

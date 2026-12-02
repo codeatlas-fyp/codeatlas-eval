@@ -1,0 +1,354 @@
+{
+  "case_id": "SP-01",
+  "set": "scored",
+  "status": "ok",
+  "exit_code": 2,
+  "command": "codeatlas collect-frozen --case eval/cases/SP-01 --repo-path eval/repos/spark --store <store>",
+  "codeatlas_sha": "bd137772c1a682c3d917a8dd431364acb67fa4e8",
+  "python": "3.12.12",
+  "os": "Windows-11-10.0.26100-SP0",
+  "policy_file": "eval/policies/spark.yaml",
+  "policy_sha256": "b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55",
+  "decision_cutoff_utc": "2022-06-02T03:36:43Z",
+  "started_at_utc": "2026-12-02T08:53:51Z",
+  "finished_at_utc": "2026-12-02T08:54:08Z",
+  "wall_ms": 17065,
+  "stage_timings_ms": {
+    "resolve_change": 1,
+    "collect_requirements": 0,
+    "diff": 121,
+    "governance": 1,
+    "code": 8922,
+    "criteria": 0,
+    "semantic": 3666,
+    "freeze": 1,
+    "store": 750,
+    "evaluate": 2
+  },
+  "bundle_hash": "4c7336a506ea78d536d83d0a5ccb7e635fa738a14829e5f692890497bc5d2877",
+  "verdict": {
+    "value": "REVIEW",
+    "ruleset_version": "C1@1-frozen4,C2@1,C3@1-frozen4,C4@1-frozen4,C5@3,C6@1-frozen4,C7@0-stub-frozen4,C8@1-frozen4,C9@3",
+    "verdict_hash": "5d18cf74fea5b13ebc822f35586794d3e6103b61ad0c4fb72704296e026ab58a"
+  },
+  "results": [
+    {
+      "case": "C1",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "SPARK-39314: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C2",
+      "outcome": "SATISFIED",
+      "severity": "none",
+      "required": false,
+      "message": "No governance files were modified by this PR.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C3",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "block",
+      "required": true,
+      "message": "SPARK-39314: historical workflow categories and approval identity are unavailable",
+      "evidence_ids": []
+    },
+    {
+      "case": "C4",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "SPARK-39314: historical assignee transitions do not establish stable Jira account identities",
+      "evidence_ids": []
+    },
+    {
+      "case": "C5",
+      "outcome": "NOT_APPLICABLE",
+      "severity": "none",
+      "required": false,
+      "message": "No CODEOWNERS file at the base commit.",
+      "evidence_ids": [
+        "governance:1d4ab7c7ded0bcdcbfeed801608e911dbec09d89"
+      ]
+    },
+    {
+      "case": "C6",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "SPARK-39314: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C7",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "Historical requirement labels are unavailable in the frozen case.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C8",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "SPARK-39314: historical workflow categories and approval identity are unavailable",
+      "evidence_ids": []
+    },
+    {
+      "case": "C9",
+      "outcome": "VIOLATED",
+      "severity": "review",
+      "required": false,
+      "message": "2 changed entity(ies) flagged by the advisory traceability heuristic: python.pyspark.pandas.namespace.concat (all 2 commit(s) had no work-item key…), python.pyspark.pandas.namespace.concat (all 2 commit(s) had no work-item key…)",
+      "evidence_ids": [
+        "changed:python/pyspark/pandas/namespace.py:2611-2612:python.pyspark.pandas.namespace.concat",
+        "changed:python/pyspark/pandas/namespace.py:2624-2626:python.pyspark.pandas.namespace.concat"
+      ]
+    }
+  ],
+  "evidence": {
+    "cited": [
+      {
+        "evidence_id": "changed:python/pyspark/pandas/namespace.py:2611-2612:python.pyspark.pandas.namespace.concat",
+        "source": "analysis",
+        "source_ref": "diff:python/pyspark/pandas/namespace.py:2611-2612"
+      },
+      {
+        "evidence_id": "changed:python/pyspark/pandas/namespace.py:2624-2626:python.pyspark.pandas.namespace.concat",
+        "source": "analysis",
+        "source_ref": "diff:python/pyspark/pandas/namespace.py:2624-2626"
+      },
+      {
+        "evidence_id": "governance:1d4ab7c7ded0bcdcbfeed801608e911dbec09d89",
+        "source": null,
+        "source_ref": null
+      }
+    ],
+    "change": {
+      "base_sha": "1d4ab7c7ded0bcdcbfeed801608e911dbec09d89",
+      "head_sha": "ef6d944449236d1d13074b7149ca249b7984d99f",
+      "merge_base_sha": "11760e3799374d65372b5fcdca699f4daa2162e6",
+      "pr_number": 36711,
+      "repo": "apache/spark"
+    },
+    "collected_at": "2022-06-02T03:36:43Z",
+    "codeatlas_version": "0.1.0",
+    "model_ids": [],
+    "extractor_versions": {
+      "calls": "calls@0.3.0",
+      "code": "code@0.1.0",
+      "criteria": "criteria@0.1.0",
+      "github": "0.1.0",
+      "governance": "governance@0.1.0",
+      "jira": "0.1.0",
+      "keys": "keys@0.1.0",
+      "lifecycle": "0.1.0",
+      "semantic": "semantic-run@1"
+    },
+    "effective_policy_hash": "b1fb0daaffd98a2b3a8949fb92f4e537a9b912ffa5bae3177f45d7225e7c85aa",
+    "policy_source": "frozen manifest sha256:4d24c1a242e90427ba793d8ac418c46b52f1948161dc89890eb0c4c0ad3a72a2",
+    "work_items": [
+      {
+        "key": "SPARK-39314",
+        "found_in": "branch",
+        "commit_sha": null,
+        "evidence_id": "keys:branch:-:SPARK-39314"
+      },
+      {
+        "key": "SPARK-39314",
+        "found_in": "pr_title",
+        "commit_sha": null,
+        "evidence_id": "keys:pr_title:-:SPARK-39314"
+      }
+    ],
+    "changed": [
+      {
+        "entity_id": "python.pyspark.pandas.namespace.concat",
+        "change": "modified",
+        "file": "python/pyspark/pandas/namespace.py",
+        "hunk_lines": [
+          2611,
+          2612
+        ],
+        "commit_shas": [
+          "614da4908d1f505aab8eed0533f26a02d8a3ac06",
+          "ef6d944449236d1d13074b7149ca249b7984d99f"
+        ],
+        "evidence_id": "changed:python/pyspark/pandas/namespace.py:2611-2612:python.pyspark.pandas.namespace.concat"
+      },
+      {
+        "entity_id": "python.pyspark.pandas.namespace.concat",
+        "change": "modified",
+        "file": "python/pyspark/pandas/namespace.py",
+        "hunk_lines": [
+          2624,
+          2626
+        ],
+        "commit_shas": [
+          "614da4908d1f505aab8eed0533f26a02d8a3ac06",
+          "ef6d944449236d1d13074b7149ca249b7984d99f"
+        ],
+        "evidence_id": "changed:python/pyspark/pandas/namespace.py:2624-2626:python.pyspark.pandas.namespace.concat"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "python/pyspark/pandas/tests/test_namespace.py",
+        "hunk_lines": [
+          18,
+          18
+        ],
+        "commit_shas": [
+          "614da4908d1f505aab8eed0533f26a02d8a3ac06",
+          "ef6d944449236d1d13074b7149ca249b7984d99f"
+        ],
+        "evidence_id": "changed:python/pyspark/pandas/tests/test_namespace.py:18-18:unresolved"
+      },
+      {
+        "entity_id": "python.pyspark.pandas.tests.test_namespace.NamespaceTest.test_concat_multiindex_sort",
+        "change": "modified",
+        "file": "python/pyspark/pandas/tests/test_namespace.py",
+        "hunk_lines": [
+          299,
+          319
+        ],
+        "commit_shas": [
+          "614da4908d1f505aab8eed0533f26a02d8a3ac06",
+          "ef6d944449236d1d13074b7149ca249b7984d99f"
+        ],
+        "evidence_id": "changed:python/pyspark/pandas/tests/test_namespace.py:299-319:python.pyspark.pandas.tests.test_namespace.NamespaceTest.test_concat_multiindex_sort"
+      },
+      {
+        "entity_id": "python.pyspark.pandas.tests.test_namespace.NamespaceTest.test_concat_index_axis",
+        "change": "modified",
+        "file": "python/pyspark/pandas/tests/test_namespace.py",
+        "hunk_lines": [
+          332,
+          332
+        ],
+        "commit_shas": [
+          "614da4908d1f505aab8eed0533f26a02d8a3ac06",
+          "ef6d944449236d1d13074b7149ca249b7984d99f"
+        ],
+        "evidence_id": "changed:python/pyspark/pandas/tests/test_namespace.py:332-332:python.pyspark.pandas.tests.test_namespace.NamespaceTest.test_concat_index_axis"
+      },
+      {
+        "entity_id": "python.pyspark.pandas.tests.test_namespace.NamespaceTest.test_concat_index_axis",
+        "change": "modified",
+        "file": "python/pyspark/pandas/tests/test_namespace.py",
+        "hunk_lines": [
+          337,
+          337
+        ],
+        "commit_shas": [
+          "614da4908d1f505aab8eed0533f26a02d8a3ac06",
+          "ef6d944449236d1d13074b7149ca249b7984d99f"
+        ],
+        "evidence_id": "changed:python/pyspark/pandas/tests/test_namespace.py:337-337:python.pyspark.pandas.tests.test_namespace.NamespaceTest.test_concat_index_axis"
+      },
+      {
+        "entity_id": "python.pyspark.pandas.tests.test_namespace.NamespaceTest.test_concat_index_axis",
+        "change": "modified",
+        "file": "python/pyspark/pandas/tests/test_namespace.py",
+        "hunk_lines": [
+          340,
+          340
+        ],
+        "commit_shas": [
+          "614da4908d1f505aab8eed0533f26a02d8a3ac06",
+          "ef6d944449236d1d13074b7149ca249b7984d99f"
+        ],
+        "evidence_id": "changed:python/pyspark/pandas/tests/test_namespace.py:340-340:python.pyspark.pandas.tests.test_namespace.NamespaceTest.test_concat_index_axis"
+      },
+      {
+        "entity_id": "python.pyspark.pandas.tests.test_namespace.NamespaceTest.test_concat_index_axis",
+        "change": "modified",
+        "file": "python/pyspark/pandas/tests/test_namespace.py",
+        "hunk_lines": [
+          341,
+          341
+        ],
+        "commit_shas": [
+          "614da4908d1f505aab8eed0533f26a02d8a3ac06",
+          "ef6d944449236d1d13074b7149ca249b7984d99f"
+        ],
+        "evidence_id": "changed:python/pyspark/pandas/tests/test_namespace.py:341-341:python.pyspark.pandas.tests.test_namespace.NamespaceTest.test_concat_index_axis"
+      },
+      {
+        "entity_id": "python.pyspark.pandas.tests.test_namespace.NamespaceTest.test_concat_index_axis",
+        "change": "modified",
+        "file": "python/pyspark/pandas/tests/test_namespace.py",
+        "hunk_lines": [
+          344,
+          353
+        ],
+        "commit_shas": [
+          "614da4908d1f505aab8eed0533f26a02d8a3ac06",
+          "ef6d944449236d1d13074b7149ca249b7984d99f"
+        ],
+        "evidence_id": "changed:python/pyspark/pandas/tests/test_namespace.py:344-353:python.pyspark.pandas.tests.test_namespace.NamespaceTest.test_concat_index_axis"
+      },
+      {
+        "entity_id": "python.pyspark.pandas.tests.test_namespace.NamespaceTest.test_concat_index_axis",
+        "change": "modified",
+        "file": "python/pyspark/pandas/tests/test_namespace.py",
+        "hunk_lines": [
+          388,
+          388
+        ],
+        "commit_shas": [
+          "614da4908d1f505aab8eed0533f26a02d8a3ac06",
+          "ef6d944449236d1d13074b7149ca249b7984d99f"
+        ],
+        "evidence_id": "changed:python/pyspark/pandas/tests/test_namespace.py:388-388:python.pyspark.pandas.tests.test_namespace.NamespaceTest.test_concat_index_axis"
+      },
+      {
+        "entity_id": "python.pyspark.pandas.tests.test_namespace.NamespaceTest.test_concat_index_axis",
+        "change": "modified",
+        "file": "python/pyspark/pandas/tests/test_namespace.py",
+        "hunk_lines": [
+          389,
+          389
+        ],
+        "commit_shas": [
+          "614da4908d1f505aab8eed0533f26a02d8a3ac06",
+          "ef6d944449236d1d13074b7149ca249b7984d99f"
+        ],
+        "evidence_id": "changed:python/pyspark/pandas/tests/test_namespace.py:389-389:python.pyspark.pandas.tests.test_namespace.NamespaceTest.test_concat_index_axis"
+      },
+      {
+        "entity_id": "python.pyspark.pandas.tests.test_namespace.NamespaceTest.test_concat_index_axis",
+        "change": "modified",
+        "file": "python/pyspark/pandas/tests/test_namespace.py",
+        "hunk_lines": [
+          392,
+          396
+        ],
+        "commit_shas": [
+          "614da4908d1f505aab8eed0533f26a02d8a3ac06",
+          "ef6d944449236d1d13074b7149ca249b7984d99f"
+        ],
+        "evidence_id": "changed:python/pyspark/pandas/tests/test_namespace.py:392-396:python.pyspark.pandas.tests.test_namespace.NamespaceTest.test_concat_index_axis"
+      }
+    ],
+    "criteria": [],
+    "candidates_top5": [],
+    "semantic_run": null,
+    "frozen_jira_cutoff_keys": [
+      "SPARK-39314"
+    ],
+    "collection_notes": [
+      "Offline frozen evidence; status and membership depend on recorded sources.",
+      "SPARK-39314: cutoff text and state are snapshots; lifecycle history is incomplete",
+      "SPARK-39314: semantic ranking unavailable without a historical version identity",
+      "no CODEOWNERS at base 1d4ab7c7ded0",
+      "no acceptance criteria found in the linked requirements",
+      "semantic ranker codet5p unavailable: disabled (bm25_only)",
+      "semantic ranker minilm unavailable: disabled (bm25_only)"
+    ]
+  }
+}

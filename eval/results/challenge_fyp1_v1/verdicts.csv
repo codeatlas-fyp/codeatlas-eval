@@ -1,0 +1,13 @@
+case_id,expected,actual,match,mismatch_kind,expected_deciding,actual_deciding,same_deciding_rule,rule_mismatches,structural_rule_mismatches
+CH-01,PASS,REVIEW,False,structural only,,C9,False,"C1,C3,C4,C6,C7,C8,C9",7
+CH-02,FAIL,FAIL,True,,C5,C5,True,"C1,C3,C4,C6,C7,C8,C9",7
+CH-03,FAIL,FAIL,True,,C5,C5,True,"C1,C3,C4,C6,C7,C8,C9",7
+CH-06,PASS,REVIEW,False,structural only,,C9,False,"C1,C3,C4,C6,C7,C8,C9",7
+CH-08,REVIEW,REVIEW,True,,C2,"C2,C9",True,"C1,C3,C4,C6,C7,C8,C9",7
+CH-10,REVIEW,REVIEW,True,,C9,C9,True,,0
+CH-11,PASS,REVIEW,False,structural only,,C9,False,"C1,C3,C4,C6,C7,C8,C9",7
+CH-13,FAIL,REVIEW,False,structural only,"C1,C3",C9,False,"C1,C3,C4,C6,C7,C8,C9",7
+CH-14,FAIL,REVIEW,False,structural only,"C1,C3,C6",C9,False,"C1,C3,C4,C6,C7,C8,C9",7
+CH-15,REVIEW,REVIEW,True,,C9,C9,True,"C1,C3,C4,C6,C7,C8",6
+CH-16,REVIEW,REVIEW,True,,C7,C9,False,"C1,C3,C4,C6,C7,C8,C9",7
+CH-17,REVIEW,REVIEW,True,,C4,C9,False,"C1,C3,C4,C6,C7,C8,C9",7
