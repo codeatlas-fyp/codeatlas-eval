@@ -10,6 +10,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -37,7 +38,8 @@ def result(case: str, outcome: str, severity: str = "review", message: str = "")
 
 
 def frozen_run(verdict: str, results: list[dict], changed: list[dict] | None = None) -> dict:
-    return {"status": "ok", "verdict": {"value": verdict, "ruleset_version": "x"}, "results": results,
+    return {"status": "ok", "codeatlas_sha": sc.CODEATLAS_SHA,
+            "verdict": {"value": verdict, "ruleset_version": "x"}, "results": results,
             "evidence": {"criteria": [], "candidates_top5": [], "frozen_jira_cutoff_keys": ["SBX-1"],
                          "work_items": [{"key": "SBX-1", "commit_sha": "a" * 40}],
                          "changed": changed if changed is not None else
@@ -125,13 +127,44 @@ class ScoreTest(unittest.TestCase):
             self.assertFalse(v["CH-02"]["same_deciding_rule"])  # FAIL from no block rule: verdict matched by chance
             self.assertFalse(v["CH-18-R"]["counted"])
 
-    def test_failed_run_is_recorded_not_scored(self):
+    def test_failed_run_counts_as_a_mismatch_in_the_full_denominator(self):
+        # TECH-016 / R04: a failed run is not filtered out of the denominator.
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            self.make(root, "CH-01", expected_md(SAT, "PASS"), {"status": "failed", "error": "boom"})
+            self.make(root, "CH-01", expected_md(SAT, "PASS"),
+                      {"status": "failed", "error": "boom", "codeatlas_sha": sc.CODEATLAS_SHA})
+            self.make(root, "CH-02", expected_md(SAT, "PASS"), frozen_run("PASS", all_results({})))
             out = sc.score(root)
-            self.assertEqual(out["metrics"]["failed_runs"], ["CH-01"])
-            self.assertEqual(out["metrics"]["verdict"]["agreement"]["n"], 0)
+            m = out["metrics"]
+            self.assertEqual(m["failed_runs"], ["CH-01"])
+            self.assertEqual((m["verdict"]["agreement"]["k"], m["verdict"]["agreement"]["n"]), (1, 2))
+            self.assertEqual(m["per_rule"]["C1"]["agreement"]["n"], 2)
+            self.assertEqual(m["verdict"]["mismatches_no_result"], 1)
+            self.assertEqual(m["verdict"]["confusion"]["PASS"]["NO_RESULT"], 1)
+
+    def test_run_from_another_codeatlas_revision_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            other = frozen_run("PASS", all_results({})) | {"codeatlas_sha": "b" * 40}
+            self.make(root, "CH-01", expected_md(SAT, "PASS"), other)
+            out = sc.score(root)
+            m = out["metrics"]
+            self.assertEqual(m["rejected_revision"], ["CH-01"])
+            self.assertEqual((m["verdict"]["agreement"]["k"], m["verdict"]["agreement"]["n"]), (0, 1))
+            self.assertIn("scoring requires", out["runs"][0]["error"])
+            with mock.patch.object(sc, "CHALLENGE", root), mock.patch.object(sc, "write_all"):
+                self.assertEqual(sc.main(["--out", str(root / "out")]), 1)
+            # The same run is accepted when its revision is the one being scored.
+            self.assertEqual(sc.score(root, codeatlas_sha="b" * 40)["metrics"]["rejected_revision"], [])
+
+    def test_no_metric_drops_structural_mismatches_from_its_denominator(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            c3 = result("C3", "INSUFFICIENT_EVIDENCE", "block", "K: " + sc.CUTOFF_REASONS["C3"])
+            self.make(root, "CH-01", expected_md(SAT, "PASS"), frozen_run("REVIEW", all_results({"C3": c3})))
+            m = sc.score(root)["metrics"]
+            self.assertNotIn("agreement_excluding_structural", json.dumps(m))
+            self.assertEqual(m["per_rule"]["C3"]["structural_share_of_comparisons"]["text"].split(" ")[0], "1/1")
 
 
 if __name__ == "__main__":

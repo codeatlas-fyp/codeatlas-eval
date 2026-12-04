@@ -11,7 +11,13 @@ Every rule C1-C9 and the verdict is compared per case. A mismatch is "structural
 fixes the predicted outcome whatever the evidence says (the source file:line, CodeAtlas aefd533, is recorded), and
 "evidence" otherwise. No verdict is recomputed. Proportions carry 95% Wilson intervals (z = 1.96).
 
-    python scripts/score_challenge.py [--out eval/results/challenge_fyp1_v1]
+Every metric uses the full denominator: all counted cases, with a failed run or a missing rule counted as a
+mismatch. Structural mismatches are reported as a share of all comparisons; they are never removed from a
+denominator (an earlier version also reported agreement "excluding structural" cases, which filtered
+disagreements out). A run made with a different CodeAtlas revision than CODEATLAS_SHA is refused: it is listed
+under "rejected_revision", counted as a mismatch, and the script exits with status 1.
+
+    python scripts/score_challenge.py [--out eval/results/challenge_fyp1_v1] [--codeatlas-sha SHA]
 """
 
 from __future__ import annotations
@@ -109,7 +115,8 @@ def structural(rule: str, result: dict[str, Any], run: dict[str, Any]) -> str:
     return ""
 
 
-def compare_case(case_dir: Path) -> tuple[list[dict[str, Any]], dict[str, Any], dict[str, Any]]:
+def compare_case(case_dir: Path, codeatlas_sha: str = CODEATLAS_SHA
+                 ) -> tuple[list[dict[str, Any]], dict[str, Any], dict[str, Any]]:
     cid = case_dir.name
     exp_text = (case_dir / "EXPECTED.md").read_text(encoding="utf-8")
     exp_rules, exp_verdict = read_expected(exp_text)
@@ -124,9 +131,21 @@ def compare_case(case_dir: Path) -> tuple[list[dict[str, Any]], dict[str, Any], 
               "criteria": len(ev.get("criteria") or []), "candidates_top5": len(ev.get("candidates_top5") or []),
               "frozen_keys": ",".join(ev.get("frozen_jira_cutoff_keys") or []), "wall_ms": run.get("wall_ms"),
               "error": run.get("error", "")}
-    if run.get("status") != "ok":
-        return [], {"case_id": cid, "counted": counted, "expected": exp_verdict, "actual": "", "match": False,
-                    "mismatch_kind": "run failed", "rule_mismatches": "", "structural_rule_mismatches": 0}, runrow
+    failure = ""
+    if run.get("codeatlas_sha") != codeatlas_sha:
+        failure = "wrong revision"
+        runrow["error"] = (f"run made with CodeAtlas {str(run.get('codeatlas_sha'))[:12]}, "
+                           f"scoring requires {codeatlas_sha[:12]}")
+    elif run.get("status") != "ok":
+        failure = "run failed"
+    if failure:
+        rows = [{"case_id": cid, "counted": counted, "rule": rule, "expected": exp_rules[rule], "actual": "",
+                 "match": False, "mismatch_kind": failure, "structural_source": "", "actual_message": ""}
+                for rule in RULES]
+        return rows, {"case_id": cid, "counted": counted, "expected": exp_verdict, "actual": "", "match": False,
+                      "mismatch_kind": failure, "expected_deciding": ",".join(exp_dec), "actual_deciding": "",
+                      "same_deciding_rule": False, "rule_mismatches": ",".join(RULES),
+                      "structural_rule_mismatches": 0}, runrow
     actual = {r["case"]: r for r in run["results"]}
     rows = []
     for rule in RULES:
@@ -151,53 +170,59 @@ def compare_case(case_dir: Path) -> tuple[list[dict[str, Any]], dict[str, Any], 
     return rows, verdict, runrow
 
 
-def score(challenge_dir: Path = CHALLENGE) -> dict[str, Any]:
+def score(challenge_dir: Path | None = None, codeatlas_sha: str = CODEATLAS_SHA) -> dict[str, Any]:
+    challenge_dir = CHALLENGE if challenge_dir is None else challenge_dir
     rows: list[dict[str, Any]] = []
     verdicts: list[dict[str, Any]] = []
     runs: list[dict[str, Any]] = []
     for case_dir in sorted(p for p in challenge_dir.glob("CH-*") if p.is_dir()):
-        r, v, run = compare_case(case_dir)
+        r, v, run = compare_case(case_dir, codeatlas_sha)
         rows += r
         verdicts.append(v)
         runs.append(run)
-    return {"rows": rows, "verdicts": verdicts, "runs": runs, "metrics": metrics(rows, verdicts)}
+    return {"rows": rows, "verdicts": verdicts, "runs": runs, "metrics": metrics(rows, verdicts, codeatlas_sha)}
 
 
-def metrics(rows: list[dict[str, Any]], verdicts: list[dict[str, Any]]) -> dict[str, Any]:
+def metrics(rows: list[dict[str, Any]], verdicts: list[dict[str, Any]],
+            codeatlas_sha: str = CODEATLAS_SHA) -> dict[str, Any]:
+    """Agreement over every counted case and rule. Nothing is dropped from a denominator."""
     scored = [r for r in rows if r["counted"]]
     per_rule: dict[str, Any] = {}
     for rule in RULES:
         rr = [r for r in scored if r["rule"] == rule]
-        non_struct = [r for r in rr if r["match"] or r["mismatch_kind"] != "structural"]
         per_rule[rule] = {
             "agreement": rate(sum(r["match"] for r in rr), len(rr)),
             "mismatches_structural": sum(1 for r in rr if r["mismatch_kind"] == "structural"),
             "mismatches_evidence": sum(1 for r in rr if r["mismatch_kind"] == "evidence"),
-            "agreement_excluding_structural": rate(sum(r["match"] for r in non_struct), len(non_struct)),
-            "confusion": confusion([(r["expected"], r["actual"]) for r in rr], OUTCOMES),
+            "mismatches_no_result": sum(1 for r in rr if r["mismatch_kind"] in ("run failed", "wrong revision")),
+            "structural_share_of_comparisons": rate(sum(r["mismatch_kind"] == "structural" for r in rr), len(rr)),
+            "confusion": confusion([(r["expected"], r["actual"] or "NO_RESULT") for r in rr],
+                                   (*OUTCOMES, "NO_RESULT")),
         }
-    vs = [v for v in verdicts if v["counted"] and v["mismatch_kind"] != "run failed"]
-    clean = [v for v in vs if v["match"] or v["mismatch_kind"] != "structural only"]
-    non_struct_all = [r for r in scored if r["match"] or r["mismatch_kind"] != "structural"]
+    vs = [v for v in verdicts if v["counted"]]
     return {
-        "codeatlas_sha": CODEATLAS_SHA,
-        "scored_cases": sorted({v["case_id"] for v in verdicts if v["counted"]}),
+        "codeatlas_sha": codeatlas_sha,
+        "denominator": "all counted cases; failed or wrong-revision runs count as mismatches",
+        "scored_cases": sorted(v["case_id"] for v in vs),
         "rehearsal_not_counted": sorted(REHEARSAL),
         "failed_runs": sorted(v["case_id"] for v in verdicts if v["mismatch_kind"] == "run failed"),
+        "rejected_revision": sorted(v["case_id"] for v in verdicts if v["mismatch_kind"] == "wrong revision"),
         "per_rule": per_rule,
         "all_rules": {"agreement": rate(sum(r["match"] for r in scored), len(scored)),
                       "mismatches_structural": sum(1 for r in scored if r["mismatch_kind"] == "structural"),
                       "mismatches_evidence": sum(1 for r in scored if r["mismatch_kind"] == "evidence"),
-                      "agreement_excluding_structural": rate(sum(r["match"] for r in non_struct_all),
-                                                             len(non_struct_all)),
+                      "structural_share_of_comparisons": rate(
+                          sum(r["mismatch_kind"] == "structural" for r in scored), len(scored)),
                       "note": "rule-case pairs are not independent (9 per case); descriptive only"},
         "verdict": {"agreement": rate(sum(v["match"] for v in vs), len(vs)),
                     "agreement_same_deciding_rule": rate(sum(bool(v["match"] and v.get("same_deciding_rule"))
                                                              for v in vs), len(vs)),
                     "mismatches_structural_only": sum(1 for v in vs if v["mismatch_kind"] == "structural only"),
                     "mismatches_including_evidence": sum(1 for v in vs if v["mismatch_kind"] == "includes evidence"),
-                    "agreement_excluding_structural_only_cases": rate(sum(v["match"] for v in clean), len(clean)),
-                    "confusion": confusion([(v["expected"], v["actual"]) for v in vs], VERDICTS)},
+                    "mismatches_no_result": sum(1 for v in vs if v["mismatch_kind"] in ("run failed",
+                                                                                          "wrong revision")),
+                    "confusion": confusion([(v["expected"], v["actual"] or "NO_RESULT") for v in vs],
+                                           (*VERDICTS, "NO_RESULT"))},
     }
 
 
@@ -232,8 +257,10 @@ def write_all(result: dict[str, Any], out: Path) -> None:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--out", type=Path, default=OUT)
+    p.add_argument("--codeatlas-sha", default=CODEATLAS_SHA,
+                   help="the CodeAtlas commit every run must have been made with (default: the FYP-1 demo SHA)")
     a = p.parse_args(argv)
-    result = score()
+    result = score(codeatlas_sha=a.codeatlas_sha)
     write_all(result, a.out)
     m = result["metrics"]
     for rule, x in m["per_rule"].items():
@@ -241,6 +268,10 @@ def main(argv: list[str] | None = None) -> int:
               f"evidence {x['mismatches_evidence']}")
     print(f"verdict: {m['verdict']['agreement']['text']}  structural-only {m['verdict']['mismatches_structural_only']}"
           f"  with evidence {m['verdict']['mismatches_including_evidence']}")
+    if m["rejected_revision"]:
+        print(f"REFUSED: runs made with another CodeAtlas revision: {', '.join(m['rejected_revision'])}",
+              file=sys.stderr)
+        return 1
     return 0
 
 
