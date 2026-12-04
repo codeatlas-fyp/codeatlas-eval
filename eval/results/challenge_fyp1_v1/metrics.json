@@ -20,6 +20,7 @@
   ],
   "failed_runs": [],
   "rejected_revision": [],
+  "rejected_case_or_policy": [],
   "per_rule": {
     "C1": {
       "agreement": {
@@ -44,6 +45,10 @@
           0.9851352905492264
         ],
         "text": "11/12 = 0.917 [0.646, 0.985]"
+      },
+      "structural_source_rows": {
+        "matched": 0,
+        "mismatched": 11
       },
       "confusion": {
         "SATISFIED": {
@@ -107,6 +112,10 @@
         ],
         "text": "0/12 = 0.000 [0.000, 0.243]"
       },
+      "structural_source_rows": {
+        "matched": 0,
+        "mismatched": 0
+      },
       "confusion": {
         "SATISFIED": {
           "SATISFIED": 11,
@@ -168,6 +177,10 @@
           0.9851352905492264
         ],
         "text": "11/12 = 0.917 [0.646, 0.985]"
+      },
+      "structural_source_rows": {
+        "matched": 0,
+        "mismatched": 11
       },
       "confusion": {
         "SATISFIED": {
@@ -231,6 +244,10 @@
         ],
         "text": "11/12 = 0.917 [0.646, 0.985]"
       },
+      "structural_source_rows": {
+        "matched": 0,
+        "mismatched": 11
+      },
       "confusion": {
         "SATISFIED": {
           "SATISFIED": 0,
@@ -292,6 +309,10 @@
           0.2425007574992425
         ],
         "text": "0/12 = 0.000 [0.000, 0.243]"
+      },
+      "structural_source_rows": {
+        "matched": 0,
+        "mismatched": 0
       },
       "confusion": {
         "SATISFIED": {
@@ -355,6 +376,10 @@
         ],
         "text": "11/12 = 0.917 [0.646, 0.985]"
       },
+      "structural_source_rows": {
+        "matched": 0,
+        "mismatched": 11
+      },
       "confusion": {
         "SATISFIED": {
           "SATISFIED": 0,
@@ -416,6 +441,10 @@
           0.9851352905492264
         ],
         "text": "11/12 = 0.917 [0.646, 0.985]"
+      },
+      "structural_source_rows": {
+        "matched": 0,
+        "mismatched": 11
       },
       "confusion": {
         "SATISFIED": {
@@ -479,6 +508,10 @@
         ],
         "text": "11/12 = 0.917 [0.646, 0.985]"
       },
+      "structural_source_rows": {
+        "matched": 0,
+        "mismatched": 11
+      },
       "confusion": {
         "SATISFIED": {
           "SATISFIED": 0,
@@ -540,6 +573,10 @@
           0.9530358523851776
         ],
         "text": "10/12 = 0.833 [0.552, 0.953]"
+      },
+      "structural_source_rows": {
+        "matched": 1,
+        "mismatched": 10
       },
       "confusion": {
         "SATISFIED": {
@@ -616,7 +653,7 @@
       ],
       "text": "7/12 = 0.583 [0.320, 0.807]"
     },
-    "agreement_same_deciding_rule": {
+    "agreement_deciding_rule_overlap": {
       "k": 5,
       "n": 12,
       "value": 0.4166666666666667,
@@ -625,6 +662,16 @@
         0.6804926643446272
       ],
       "text": "5/12 = 0.417 [0.193, 0.680]"
+    },
+    "agreement_deciding_rule_exact": {
+      "k": 4,
+      "n": 12,
+      "value": 0.3333333333333333,
+      "ci95": [
+        0.13811783989736134,
+        0.609382412602386
+      ],
+      "text": "4/12 = 0.333 [0.138, 0.609]"
     },
     "mismatches_structural_only": 5,
     "mismatches_including_evidence": 0,
@@ -666,5 +713,15 @@
         "NO_RESULT": 0
       }
     }
+  },
+  "cohort_check": {
+    "manifest": "cases.csv",
+    "folders_not_in_manifest": [],
+    "manifest_rows_without_folder": [],
+    "counted_differs_from_manifest": [],
+    "run_set_says_scored_for_rehearsal": [
+      "CH-18-R"
+    ],
+    "note": "the counted set follows the manifest; a run's own 'set' field is runner metadata, reported here"
   }
 }

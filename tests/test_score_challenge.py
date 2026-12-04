@@ -124,7 +124,8 @@ class ScoreTest(unittest.TestCase):
             v = {x["case_id"]: x for x in out["verdicts"]}
             self.assertEqual(v["CH-01"]["mismatch_kind"], "structural only")
             self.assertTrue(v["CH-02"]["match"])
-            self.assertFalse(v["CH-02"]["same_deciding_rule"])  # FAIL from no block rule: verdict matched by chance
+            self.assertFalse(v["CH-02"]["deciding_rule_overlap"])  # FAIL from no block rule: matched by chance
+            self.assertFalse(v["CH-02"]["deciding_rule_exact"])
             self.assertFalse(v["CH-18-R"]["counted"])
 
     def test_failed_run_counts_as_a_mismatch_in_the_full_denominator(self):
@@ -165,6 +166,82 @@ class ScoreTest(unittest.TestCase):
             m = sc.score(root)["metrics"]
             self.assertNotIn("agreement_excluding_structural", json.dumps(m))
             self.assertEqual(m["per_rule"]["C3"]["structural_share_of_comparisons"]["text"].split(" ")[0], "1/1")
+
+
+class AuditAcceptanceTest(unittest.TestCase):
+    """FINAL_AUDIT TECH-005, TECH-007 and TECH-016 acceptance cases."""
+
+    make = ScoreTest.make
+
+    def test_structural_eligibility_is_the_same_for_a_match_and_a_mismatch(self):
+        # TECH-005: CH-01 expects C3 INSUFFICIENT_EVIDENCE (match), CH-02 expects SATISFIED (mismatch); both rows
+        # have the same frozen cutoff source and must get the same eligibility disposition.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            c3 = result("C3", "INSUFFICIENT_EVIDENCE", "block", "K: " + sc.CUTOFF_REASONS["C3"])
+            self.make(root, "CH-01", expected_md(SAT | {"C3": "INSUFFICIENT_EVIDENCE"}, "REVIEW"),
+                      frozen_run("REVIEW", all_results({"C3": c3})))
+            self.make(root, "CH-02", expected_md(SAT, "PASS"), frozen_run("REVIEW", all_results({"C3": c3})))
+            out = sc.score(root)
+            c3_rows = {r["case_id"]: r for r in out["rows"] if r["rule"] == "C3"}
+            self.assertTrue(c3_rows["CH-01"]["match"])
+            self.assertFalse(c3_rows["CH-02"]["match"])
+            self.assertEqual(c3_rows["CH-01"]["structural_source"], c3_rows["CH-02"]["structural_source"])
+            self.assertEqual(out["metrics"]["per_rule"]["C3"]["structural_source_rows"], {"matched": 1, "mismatched": 1})
+            self.assertEqual(out["metrics"]["per_rule"]["C3"]["agreement"]["text"].split(" ")[0], "1/2")
+
+    def test_partial_deciding_rule_overlap_is_not_exact(self):
+        # TECH-007: CH-08 expected C2 and returned C2 and C9.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make(root, "CH-08", expected_md(SAT | {"C2": "VIOLATED"}, "FAIL", " (deciding row: C2 VIOLATED, block)"),
+                      frozen_run("FAIL", all_results({"C2": result("C2", "VIOLATED", "block"),
+                                                      "C9": result("C9", "VIOLATED", "block")})))
+            out = sc.score(root)
+            v = out["verdicts"][0]
+            self.assertTrue(v["deciding_rule_overlap"])
+            self.assertFalse(v["deciding_rule_exact"])
+            m = out["metrics"]["verdict"]
+            self.assertEqual(m["agreement_deciding_rule_overlap"]["text"].split(" ")[0], "1/1")
+            self.assertEqual(m["agreement_deciding_rule_exact"]["text"].split(" ")[0], "0/1")
+
+    def test_run_for_another_case_or_policy_is_refused(self):
+        # TECH-016: revision, case identity and policy are all checked before scoring.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            policy = root / "sandbox.yaml"
+            policy.write_bytes(b"version: 1\n")
+            good = sc.policy_hashes(policy)
+            ok = frozen_run("PASS", all_results({})) | {"case_id": "CH-01", "policy_sha256": sorted(good)[0]}
+            self.make(root, "CH-01", expected_md(SAT, "PASS"), ok)
+            self.make(root, "CH-02", expected_md(SAT, "PASS"), ok)  # CH-01's run copied into CH-02
+            self.make(root, "CH-03", expected_md(SAT, "PASS"), ok | {"case_id": "CH-03", "policy_sha256": "0" * 64})
+            m = sc.score(root, policy=policy)["metrics"]
+            self.assertEqual(m["rejected_case_or_policy"], ["CH-02", "CH-03"])
+            self.assertEqual((m["verdict"]["agreement"]["k"], m["verdict"]["agreement"]["n"]), (1, 3))
+            # CRLF and LF checkouts of the same policy file are the same policy.
+            self.assertEqual(len(good), 2)
+
+    def test_manifest_cohort_is_checked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make(root, "CH-01", expected_md(SAT, "PASS"), frozen_run("PASS", all_results({})) | {"set": "scored"})
+            self.make(root, "CH-18-R", expected_md(SAT, "PASS"),
+                      frozen_run("PASS", all_results({})) | {"case_id": "CH-18-R", "set": "scored"})
+            (root / "cases.csv").write_text(
+                "case_id,set,category_provisional\nCH-01,challenge,x\nCH-18-R,challenge,demo_rehearsal\n"
+                "CH-99,challenge,y\n", encoding="utf-8")
+            check = sc.score(root)["metrics"]["cohort_check"]
+            self.assertEqual(check["manifest_rows_without_folder"], ["CH-99"])
+            self.assertEqual(check["counted_differs_from_manifest"], [])
+            self.assertEqual(check["run_set_says_scored_for_rehearsal"], ["CH-18-R"])
+
+    def test_committed_challenge_runs_keep_their_unconditional_counts(self):
+        m = sc.score()["metrics"]
+        self.assertEqual(m["rejected_revision"], [])
+        self.assertEqual(m["rejected_case_or_policy"], [])
+        self.assertEqual(m["verdict"]["agreement"]["text"].split(" ")[0], "7/12")
+        self.assertEqual(m["all_rules"]["agreement"]["text"].split(" ")[0], "32/108")
 
 
 if __name__ == "__main__":
