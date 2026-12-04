@@ -1,5 +1,6 @@
 {
   "codeatlas_sha": "aefd533ab3f4b5881516304301ba85ac2a6716f2",
+  "denominator": "all counted cases; failed or wrong-revision runs count as mismatches",
   "scored_cases": [
     "CH-01",
     "CH-02",
@@ -18,6 +19,7 @@
     "CH-18-R"
   ],
   "failed_runs": [],
+  "rejected_revision": [],
   "per_rule": {
     "C1": {
       "agreement": {
@@ -32,40 +34,52 @@
       },
       "mismatches_structural": 11,
       "mismatches_evidence": 0,
-      "agreement_excluding_structural": {
-        "k": 1,
-        "n": 1,
-        "value": 1.0,
+      "mismatches_no_result": 0,
+      "structural_share_of_comparisons": {
+        "k": 11,
+        "n": 12,
+        "value": 0.9166666666666666,
         "ci95": [
-          0.20654329147389294,
-          1.0
+          0.6461140782014047,
+          0.9851352905492264
         ],
-        "text": "1/1 = 1.000 [0.207, 1.000]"
+        "text": "11/12 = 0.917 [0.646, 0.985]"
       },
       "confusion": {
         "SATISFIED": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 9
+          "INSUFFICIENT_EVIDENCE": 9,
+          "NO_RESULT": 0
         },
         "VIOLATED": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 2
+          "INSUFFICIENT_EVIDENCE": 2,
+          "NO_RESULT": 0
         },
         "NOT_APPLICABLE": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         },
         "INSUFFICIENT_EVIDENCE": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 1
+          "INSUFFICIENT_EVIDENCE": 1,
+          "NO_RESULT": 0
+        },
+        "NO_RESULT": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         }
       }
     },
@@ -82,40 +96,52 @@
       },
       "mismatches_structural": 0,
       "mismatches_evidence": 0,
-      "agreement_excluding_structural": {
-        "k": 12,
+      "mismatches_no_result": 0,
+      "structural_share_of_comparisons": {
+        "k": 0,
         "n": 12,
-        "value": 1.0,
+        "value": 0.0,
         "ci95": [
-          0.7574992425007574,
-          1.0
+          0.0,
+          0.2425007574992425
         ],
-        "text": "12/12 = 1.000 [0.757, 1.000]"
+        "text": "0/12 = 0.000 [0.000, 0.243]"
       },
       "confusion": {
         "SATISFIED": {
           "SATISFIED": 11,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         },
         "VIOLATED": {
           "SATISFIED": 0,
           "VIOLATED": 1,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         },
         "NOT_APPLICABLE": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         },
         "INSUFFICIENT_EVIDENCE": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
+        },
+        "NO_RESULT": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         }
       }
     },
@@ -132,40 +158,52 @@
       },
       "mismatches_structural": 11,
       "mismatches_evidence": 0,
-      "agreement_excluding_structural": {
-        "k": 1,
-        "n": 1,
-        "value": 1.0,
+      "mismatches_no_result": 0,
+      "structural_share_of_comparisons": {
+        "k": 11,
+        "n": 12,
+        "value": 0.9166666666666666,
         "ci95": [
-          0.20654329147389294,
-          1.0
+          0.6461140782014047,
+          0.9851352905492264
         ],
-        "text": "1/1 = 1.000 [0.207, 1.000]"
+        "text": "11/12 = 0.917 [0.646, 0.985]"
       },
       "confusion": {
         "SATISFIED": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 9
+          "INSUFFICIENT_EVIDENCE": 9,
+          "NO_RESULT": 0
         },
         "VIOLATED": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 2
+          "INSUFFICIENT_EVIDENCE": 2,
+          "NO_RESULT": 0
         },
         "NOT_APPLICABLE": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         },
         "INSUFFICIENT_EVIDENCE": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 1
+          "INSUFFICIENT_EVIDENCE": 1,
+          "NO_RESULT": 0
+        },
+        "NO_RESULT": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         }
       }
     },
@@ -182,40 +220,52 @@
       },
       "mismatches_structural": 11,
       "mismatches_evidence": 0,
-      "agreement_excluding_structural": {
-        "k": 1,
-        "n": 1,
-        "value": 1.0,
+      "mismatches_no_result": 0,
+      "structural_share_of_comparisons": {
+        "k": 11,
+        "n": 12,
+        "value": 0.9166666666666666,
         "ci95": [
-          0.20654329147389294,
-          1.0
+          0.6461140782014047,
+          0.9851352905492264
         ],
-        "text": "1/1 = 1.000 [0.207, 1.000]"
+        "text": "11/12 = 0.917 [0.646, 0.985]"
       },
       "confusion": {
         "SATISFIED": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 10
+          "INSUFFICIENT_EVIDENCE": 10,
+          "NO_RESULT": 0
         },
         "VIOLATED": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 1
+          "INSUFFICIENT_EVIDENCE": 1,
+          "NO_RESULT": 0
         },
         "NOT_APPLICABLE": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         },
         "INSUFFICIENT_EVIDENCE": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 1
+          "INSUFFICIENT_EVIDENCE": 1,
+          "NO_RESULT": 0
+        },
+        "NO_RESULT": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         }
       }
     },
@@ -232,40 +282,52 @@
       },
       "mismatches_structural": 0,
       "mismatches_evidence": 0,
-      "agreement_excluding_structural": {
-        "k": 12,
+      "mismatches_no_result": 0,
+      "structural_share_of_comparisons": {
+        "k": 0,
         "n": 12,
-        "value": 1.0,
+        "value": 0.0,
         "ci95": [
-          0.7574992425007574,
-          1.0
+          0.0,
+          0.2425007574992425
         ],
-        "text": "12/12 = 1.000 [0.757, 1.000]"
+        "text": "0/12 = 0.000 [0.000, 0.243]"
       },
       "confusion": {
         "SATISFIED": {
           "SATISFIED": 10,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         },
         "VIOLATED": {
           "SATISFIED": 0,
           "VIOLATED": 2,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         },
         "NOT_APPLICABLE": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         },
         "INSUFFICIENT_EVIDENCE": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
+        },
+        "NO_RESULT": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         }
       }
     },
@@ -282,40 +344,52 @@
       },
       "mismatches_structural": 11,
       "mismatches_evidence": 0,
-      "agreement_excluding_structural": {
-        "k": 1,
-        "n": 1,
-        "value": 1.0,
+      "mismatches_no_result": 0,
+      "structural_share_of_comparisons": {
+        "k": 11,
+        "n": 12,
+        "value": 0.9166666666666666,
         "ci95": [
-          0.20654329147389294,
-          1.0
+          0.6461140782014047,
+          0.9851352905492264
         ],
-        "text": "1/1 = 1.000 [0.207, 1.000]"
+        "text": "11/12 = 0.917 [0.646, 0.985]"
       },
       "confusion": {
         "SATISFIED": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 10
+          "INSUFFICIENT_EVIDENCE": 10,
+          "NO_RESULT": 0
         },
         "VIOLATED": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 1
+          "INSUFFICIENT_EVIDENCE": 1,
+          "NO_RESULT": 0
         },
         "NOT_APPLICABLE": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         },
         "INSUFFICIENT_EVIDENCE": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 1
+          "INSUFFICIENT_EVIDENCE": 1,
+          "NO_RESULT": 0
+        },
+        "NO_RESULT": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         }
       }
     },
@@ -332,40 +406,52 @@
       },
       "mismatches_structural": 11,
       "mismatches_evidence": 0,
-      "agreement_excluding_structural": {
-        "k": 1,
-        "n": 1,
-        "value": 1.0,
+      "mismatches_no_result": 0,
+      "structural_share_of_comparisons": {
+        "k": 11,
+        "n": 12,
+        "value": 0.9166666666666666,
         "ci95": [
-          0.20654329147389294,
-          1.0
+          0.6461140782014047,
+          0.9851352905492264
         ],
-        "text": "1/1 = 1.000 [0.207, 1.000]"
+        "text": "11/12 = 0.917 [0.646, 0.985]"
       },
       "confusion": {
         "SATISFIED": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         },
         "VIOLATED": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 1
+          "INSUFFICIENT_EVIDENCE": 1,
+          "NO_RESULT": 0
         },
         "NOT_APPLICABLE": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 1,
-          "INSUFFICIENT_EVIDENCE": 10
+          "INSUFFICIENT_EVIDENCE": 10,
+          "NO_RESULT": 0
         },
         "INSUFFICIENT_EVIDENCE": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
+        },
+        "NO_RESULT": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         }
       }
     },
@@ -382,40 +468,52 @@
       },
       "mismatches_structural": 11,
       "mismatches_evidence": 0,
-      "agreement_excluding_structural": {
-        "k": 1,
-        "n": 1,
-        "value": 1.0,
+      "mismatches_no_result": 0,
+      "structural_share_of_comparisons": {
+        "k": 11,
+        "n": 12,
+        "value": 0.9166666666666666,
         "ci95": [
-          0.20654329147389294,
-          1.0
+          0.6461140782014047,
+          0.9851352905492264
         ],
-        "text": "1/1 = 1.000 [0.207, 1.000]"
+        "text": "11/12 = 0.917 [0.646, 0.985]"
       },
       "confusion": {
         "SATISFIED": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 11
+          "INSUFFICIENT_EVIDENCE": 11,
+          "NO_RESULT": 0
         },
         "VIOLATED": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         },
         "NOT_APPLICABLE": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         },
         "INSUFFICIENT_EVIDENCE": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 1
+          "INSUFFICIENT_EVIDENCE": 1,
+          "NO_RESULT": 0
+        },
+        "NO_RESULT": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         }
       }
     },
@@ -432,40 +530,52 @@
       },
       "mismatches_structural": 10,
       "mismatches_evidence": 0,
-      "agreement_excluding_structural": {
-        "k": 2,
-        "n": 2,
-        "value": 1.0,
+      "mismatches_no_result": 0,
+      "structural_share_of_comparisons": {
+        "k": 10,
+        "n": 12,
+        "value": 0.8333333333333334,
         "ci95": [
-          0.34237195288961925,
-          1.0
+          0.5519636426153274,
+          0.9530358523851776
         ],
-        "text": "2/2 = 1.000 [0.342, 1.000]"
+        "text": "10/12 = 0.833 [0.552, 0.953]"
       },
       "confusion": {
         "SATISFIED": {
           "SATISFIED": 0,
           "VIOLATED": 10,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         },
         "VIOLATED": {
           "SATISFIED": 0,
           "VIOLATED": 2,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         },
         "NOT_APPLICABLE": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         },
         "INSUFFICIENT_EVIDENCE": {
           "SATISFIED": 0,
           "VIOLATED": 0,
           "NOT_APPLICABLE": 0,
-          "INSUFFICIENT_EVIDENCE": 0
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
+        },
+        "NO_RESULT": {
+          "SATISFIED": 0,
+          "VIOLATED": 0,
+          "NOT_APPLICABLE": 0,
+          "INSUFFICIENT_EVIDENCE": 0,
+          "NO_RESULT": 0
         }
       }
     }
@@ -483,15 +593,15 @@
     },
     "mismatches_structural": 76,
     "mismatches_evidence": 0,
-    "agreement_excluding_structural": {
-      "k": 32,
-      "n": 32,
-      "value": 1.0,
+    "structural_share_of_comparisons": {
+      "k": 76,
+      "n": 108,
+      "value": 0.7037037037037037,
       "ci95": [
-        0.8928172849426366,
-        1.0
+        0.6117903377430295,
+        0.7816232042663839
       ],
-      "text": "32/32 = 1.000 [0.893, 1.000]"
+      "text": "76/108 = 0.704 [0.612, 0.782]"
     },
     "note": "rule-case pairs are not independent (9 per case); descriptive only"
   },
@@ -518,40 +628,42 @@
     },
     "mismatches_structural_only": 5,
     "mismatches_including_evidence": 0,
-    "agreement_excluding_structural_only_cases": {
-      "k": 7,
-      "n": 7,
-      "value": 1.0,
-      "ci95": [
-        0.6456611570247934,
-        1.0
-      ],
-      "text": "7/7 = 1.000 [0.646, 1.000]"
-    },
+    "mismatches_no_result": 0,
     "confusion": {
       "PASS": {
         "PASS": 0,
         "FAIL": 0,
         "REVIEW": 3,
-        "UNKNOWN": 0
+        "UNKNOWN": 0,
+        "NO_RESULT": 0
       },
       "FAIL": {
         "PASS": 0,
         "FAIL": 2,
         "REVIEW": 2,
-        "UNKNOWN": 0
+        "UNKNOWN": 0,
+        "NO_RESULT": 0
       },
       "REVIEW": {
         "PASS": 0,
         "FAIL": 0,
         "REVIEW": 5,
-        "UNKNOWN": 0
+        "UNKNOWN": 0,
+        "NO_RESULT": 0
       },
       "UNKNOWN": {
         "PASS": 0,
         "FAIL": 0,
         "REVIEW": 0,
-        "UNKNOWN": 0
+        "UNKNOWN": 0,
+        "NO_RESULT": 0
+      },
+      "NO_RESULT": {
+        "PASS": 0,
+        "FAIL": 0,
+        "REVIEW": 0,
+        "UNKNOWN": 0,
+        "NO_RESULT": 0
       }
     }
   }

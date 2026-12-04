@@ -140,3 +140,13 @@ of every run file are in `challenge-run-records\runs\<ID>\`.
 - `eval/results/challenge_fyp1_v1.md`; `eval/results/challenge_fyp1_v1/`: `rule_comparisons.csv`, `verdicts.csv`,
   `confusion_rules.csv`, `confusion_verdict.csv`, `runs.csv`, `metrics.json`, `rehearsal_CH-18-R_rules.csv`,
   `rehearsal_CH-18-R_verdict.csv`, `integrity/`.
+
+## Rescore, 4 Dec 2026 (no new run)
+
+The same 13 `run/run.json` files were rescored with the corrected `scripts/score_challenge.py`:
+
+- Every metric now uses the full denominator. A failed run, or a run made with a different CodeAtlas revision, counts as a mismatch (`NO_RESULT` in the confusion tables) instead of being dropped.
+- The `agreement_excluding_structural` and `agreement_excluding_structural_only_cases` figures were removed: they filtered disagreements out of the denominator. Structural mismatches are now reported as a share of all comparisons (`structural_share_of_comparisons`).
+- Each run's `codeatlas_sha` must equal the scored revision (`--codeatlas-sha`, default `aefd533`); otherwise the run is listed under `rejected_revision` and the script exits with status 1. All 13 runs were made with `aefd533`, so none was refused.
+
+The headline numbers did not change, because no run failed: verdict 7/12 (0.583, Wilson 95% [0.320, 0.807]), 5 of the 5 mismatches structural only; C2 and C5 12/12. Only `metrics.json` changed (new keys, the `NO_RESULT` label and the removed "excluding" figures).
