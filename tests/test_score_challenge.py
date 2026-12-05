@@ -362,14 +362,17 @@ class FailClosedTest(unittest.TestCase):
 class CommittedResultsTest(unittest.TestCase):
     def test_committed_results_are_reproduced_exactly(self):
         """The fail-closed checks change no valid historical metric: rescoring the committed runs gives the
-        committed CSVs byte for byte and the same metrics apart from the extended cohort_check."""
+        committed CSVs byte for byte (line endings aside) and the same metrics apart from the extended cohort_check."""
         committed = sc.OUT
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
             sc.write_all(sc.score(), out)
             for f in sorted(committed.glob("*.csv")):
                 with self.subTest(file=f.name):
-                    self.assertEqual((out / f.name).read_bytes(), f.read_bytes())
+                    # Same bytes apart from line endings: a Windows checkout (core.autocrlf) turns the
+                    # committed LF files into CRLF.
+                    self.assertEqual((out / f.name).read_bytes().replace(b"\r\n", b"\n"),
+                                     f.read_bytes().replace(b"\r\n", b"\n"))
             old = json.loads((committed / "metrics.json").read_text(encoding="utf-8"))
             new = json.loads((out / "metrics.json").read_text(encoding="utf-8"))
             old.pop("cohort_check")
