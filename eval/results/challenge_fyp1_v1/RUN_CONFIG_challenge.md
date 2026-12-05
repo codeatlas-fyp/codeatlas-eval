@@ -140,3 +140,24 @@ of every run file are in `challenge-run-records\runs\<ID>\`.
 - `eval/results/challenge_fyp1_v1.md`; `eval/results/challenge_fyp1_v1/`: `rule_comparisons.csv`, `verdicts.csv`,
   `confusion_rules.csv`, `confusion_verdict.csv`, `runs.csv`, `metrics.json`, `rehearsal_CH-18-R_rules.csv`,
   `rehearsal_CH-18-R_verdict.csv`, `integrity/`.
+
+## Rescore, 4 Dec 2026 (no new run)
+
+The same 13 `run/run.json` files were rescored with the corrected `scripts/score_challenge.py`:
+
+- Every metric now uses the full denominator. A failed run, or a run made with a different CodeAtlas revision, counts as a mismatch (`NO_RESULT` in the confusion tables) instead of being dropped.
+- The `agreement_excluding_structural` and `agreement_excluding_structural_only_cases` figures were removed: they filtered disagreements out of the denominator. Structural mismatches are now reported as a share of all comparisons (`structural_share_of_comparisons`).
+- Each run's `codeatlas_sha` must equal the scored revision (`--codeatlas-sha`, default `aefd533`); otherwise the run is listed under `rejected_revision` and the script exits with status 1. All 13 runs were made with `aefd533`, so none was refused.
+
+The headline numbers did not change, because no run failed: verdict 7/12 (0.583, Wilson 95% [0.320, 0.807]), 5 of the 5 mismatches structural only; C2 and C5 12/12. Only `metrics.json` changed (new keys, the `NO_RESULT` label and the removed "excluding" figures).
+
+## Rescore 2, 4 Dec 2026 (FINAL_AUDIT acceptance, no new run)
+
+The same 13 runs were rescored after the scorer was checked against the audit's acceptance criteria:
+
+- **TECH-005 (eligibility):** the frozen-v4 structural source is now recorded on every rule row, matched or not, so a matched and a mismatched row with the same missing source get the same disposition. `per_rule.<rule>.structural_source_rows` gives the matched and mismatched counts. Unconditional agreement stays reported with its denominator: all rules 32/108, verdict 7/12.
+- **TECH-007 (deciding rule):** `same_deciding_rule` measured overlap (CH-08 expected C2 and returned C2 and C9, which counted as the same). It is replaced by `deciding_rule_overlap` and `deciding_rule_exact`, and the verdict reports both: overlap 5/12 (0.417, Wilson 95% [0.193, 0.680]), exact rule-set agreement 4/12 (0.333, [0.138, 0.609]). The deciding rules are read from the EXPECTED.md verdict line, so the parser's scope applies.
+- **TECH-016 (run identity):** besides the CodeAtlas revision, each run's `case_id` must be its folder and its `policy_sha256` must be the hash of `eval/policies/sandbox.yaml` (LF or CRLF checkout). A missing, null, empty or mismatched case id or policy hash is refused: it is listed under `rejected_case_or_policy`, counted as a mismatch, and the script exits with status 1. The policy file is required; without it nothing is scored. All 13 runs passed.
+- **Manifest authority (Areej's PR #11 review, 5 Dec):** `eval/challenge/cases.csv` decides which cases are counted (a `demo_rehearsal` row is not counted; there is no hardcoded rehearsal list). Scoring stops (`CohortError`, exit 1, nothing written) when the manifest is missing, has an empty or duplicate case id or a row outside the `challenge` set, a case folder has no row or no run, a row has no folder, or a run is labelled anything but the runner's `scored`. Every run's own `set` field says `scored`, including the rehearsal CH-18-R, because the runner labels every non-dev run that way; this is reported in `cohort_check`, not refused. Rescoring the committed runs with these checks reproduces every committed CSV byte for byte and every metric unchanged (7/12 verdicts, 32/108 rules); only `cohort_check` gains fields (`tests/test_score_challenge.py::CommittedResultsTest`).
+
+Headline numbers are unchanged. The overlap and exact figures are new names for what was measured, not new results.

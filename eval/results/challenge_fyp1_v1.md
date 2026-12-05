@@ -75,7 +75,8 @@ SAT = SATISFIED, VIOL = VIOLATED, N/A = NOT_APPLICABLE, INSUF = INSUFFICIENT_EVI
 | verdict | value |
 |---|---|
 | agreement | **7/12 = 0.583 [0.320, 0.807]** |
-| agreement with the same deciding rule | 5/12 = 0.417 [0.193, 0.680] (CH-16 and CH-17 match only because the structural C9 gives REVIEW) |
+| agreement with an overlapping deciding rule | 5/12 = 0.417 [0.193, 0.680] (CH-16 and CH-17 match only because the structural C9 gives REVIEW; CH-08 overlaps: expected C2, returned C2 and C9) |
+| agreement with exactly the same deciding rules | 4/12 = 0.333 [0.138, 0.609] |
 | mismatches, structural only | 5 (CH-01, CH-06, CH-11: PASS → REVIEW; CH-13, CH-14: FAIL → REVIEW) |
 | mismatches including an evidence mismatch | 0 |
 | agreement excluding structural-only cases | 7/7 = 1.000 [0.646, 1.000] |
@@ -119,7 +120,7 @@ re-approval, cannot show in frozen-v4 mode, because C3 is always INSUFFICIENT_EV
 
 - **CH-16, CH-17: verdict matches, deciding rule does not.** Expected REVIEW from C7 (CH-16) and C4 (CH-17). Both
   rules are forced to INSUFFICIENT_EVIDENCE, and REVIEW comes from the structural C9. These are counted as matches in
-  the verdict agreement (7/12), but not in "same deciding rule" (5/12).
+  the verdict agreement (7/12), but not in the deciding-rule overlap (5/12) or exact (4/12) figures.
 - **CH-15: C9 VIOLATED as expected, but for a different reason.** See finding CF1 (section 5). Expected: condition
   (a), because `LoanLedger.__init__` is changed only by the unkeyed `be7a43c`. Actual: flagged only by the structural
   condition (b).
