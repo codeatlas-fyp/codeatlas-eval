@@ -49,6 +49,7 @@ from score_governance import OUTCOMES, RULES, VERDICTS, confusion, rate, write_c
 ROOT = Path(__file__).resolve().parent.parent
 CHALLENGE = ROOT / "eval" / "challenge"
 OUT = ROOT / "eval" / "results" / "challenge_fyp1_v1"
+CATEGORIES = frozenset({"supported_approval", "stale_approval", "non_owner_approval", "edit_after_cutoff", "governance_change", "no_key", "semantic_no_match", "requirement_changed", "unexplained_change", "test_evidence", "assignee_mismatch", "demo_rehearsal"})
 REHEARSAL_CATEGORY = "demo_rehearsal"  # cases.csv category_provisional of a case that is never counted
 POLICY = ROOT / "eval" / "policies" / "sandbox.yaml"
 CODEATLAS_SHA = "aefd533ab3f4b5881516304301ba85ac2a6716f2"
@@ -165,6 +166,9 @@ def read_manifest(challenge_dir: Path) -> dict[str, bool]:
     other_set = sorted(cid for cid, row in zip(ids, rows) if row.get("set") != "challenge")
     if other_set:
         problems.append(f"manifest rows not in the challenge set: {other_set}")
+    invalid_categories = [cid for cid, row in zip(ids, rows) if row.get("category_provisional") not in CATEGORIES]
+    if invalid_categories:
+        problems.append(f"unrecognized cohort categories: {invalid_categories}")
     if problems:
         raise CohortError("; ".join(problems))
     return {cid: row.get("category_provisional") != REHEARSAL_CATEGORY for cid, row in zip(ids, rows)}
@@ -186,13 +190,24 @@ def identity_problem(cid: str, run: dict[str, Any], policies: set[str]) -> str:
     return ""
 
 
+def read_run(path: Path) -> dict[str, Any]:
+    """Missing/malformed run artifacts remain no-result comparisons in the full denominator."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("run record must be an object")
+        return data
+    except (OSError, ValueError) as error:
+        return {"status": "failed", "error": f"invalid or missing run artifact: {error}"}
+
+
 def compare_case(case_dir: Path, counted: bool, policies: set[str], codeatlas_sha: str = CODEATLAS_SHA
                  ) -> tuple[list[dict[str, Any]], dict[str, Any], dict[str, Any]]:
     cid = case_dir.name
     exp_text = (case_dir / "EXPECTED.md").read_text(encoding="utf-8")
     exp_rules, exp_verdict = read_expected(exp_text)
     exp_dec = expected_deciding(exp_text)
-    run = json.loads((case_dir / "run" / "run.json").read_text(encoding="utf-8"))
+    run = read_run(case_dir / "run" / "run.json")
     ev = run.get("evidence") or {}
     runrow = {"case_id": cid, "counted": counted, "set": run.get("set"), "status": run.get("status"), "verdict": (run.get("verdict") or {}).get("value", ""),
               "ruleset_version": (run.get("verdict") or {}).get("ruleset_version", ""),
@@ -263,8 +278,8 @@ def score(challenge_dir: Path | None = None, codeatlas_sha: str = CODEATLAS_SHA,
     policies = policy_hashes(policy)
     manifest = read_manifest(challenge_dir)
     case_dirs = sorted(p for p in challenge_dir.glob("CH-*") if p.is_dir())
-    runs_meta = {d.name: json.loads((d / "run" / "run.json").read_text(encoding="utf-8")).get("set")
-                 for d in case_dirs if (d / "run" / "run.json").is_file()}
+    runs_meta = {d.name: read_run(d / "run" / "run.json").get("set")
+                 for d in case_dirs if read_run(d / "run" / "run.json").get("set") is not None}
     check = cohort_check(manifest, [d.name for d in case_dirs], runs_meta)
     if check["problems"]:
         raise CohortError("; ".join(check["problems"]))
@@ -293,8 +308,8 @@ def cohort_check(manifest: dict[str, bool], folders: list[str], run_sets: dict[s
         problems.append(f"case folders not in cases.csv: {not_in_manifest}")
     if without_folder:
         problems.append(f"cases.csv rows without a case folder: {without_folder}")
-    if missing_run:
-        problems.append(f"case folders without run/run.json: {missing_run}")
+    # Missing/invalid run artifacts remain denominator mismatches, and are non-publishable
+    # through rejected_revision/identity checks; missing cohort folders still fail above.
     if wrong_set:
         problems.append(f"runs not labelled 'scored' by the runner (dev or unknown set): {wrong_set}")
     return {

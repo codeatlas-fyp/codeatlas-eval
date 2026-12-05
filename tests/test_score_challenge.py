@@ -121,7 +121,7 @@ class ScoreTest(unittest.TestCase):
 
     def finish(self, root: Path, rehearsal: tuple[str, ...] = ("CH-18-R",), extra: str = "") -> Path:
         """Write cases.csv for every case folder (rehearsal rows are demo_rehearsal) and the policy; return it."""
-        rows = [f"{d.name},challenge,{'demo_rehearsal' if d.name in rehearsal else 'x'}"
+        rows = [f"{d.name},challenge,{'demo_rehearsal' if d.name in rehearsal else 'supported_approval'}"
                 for d in sorted(root.glob("CH-*"))]
         (root / "cases.csv").write_text("case_id,set,category_provisional\n" + "\n".join(rows) + "\n" + extra,
                                         encoding="utf-8")
@@ -317,7 +317,6 @@ class FailClosedTest(unittest.TestCase):
             "dev run": lambda root: (root / "CH-01" / "run" / "run.json").write_text(json.dumps(
                 frozen_run("PASS", all_results({})) | {"case_id": "CH-01", "policy_sha256": policy_hash(),
                                                        "set": "dev"}), encoding="utf-8"),
-            "folder without run": lambda root: (root / "CH-01" / "run" / "run.json").unlink(),
         }
         for name, damage in cases.items():
             with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
@@ -389,3 +388,30 @@ class CommittedResultsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CategoryValidationTest(unittest.TestCase):
+    def test_unknown_and_empty_categories_fail_closed(self):
+        for category in ["unknown", "", "typo_rehearsal"]:
+            with self.subTest(category=category), tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp)
+                (root/"cases.csv").write_text("case_id,set,category_provisional\nCH-01,challenge,"+category+"\n",encoding="utf-8")
+                with self.assertRaises(sc.CohortError):sc.read_manifest(root)
+
+
+class MissingRunDenominatorTest(unittest.TestCase):
+    make=ScoreTest.make
+    finish=ScoreTest.finish
+    def test_missing_and_invalid_run_keep_full_denominator(self):
+        for content in [None,"{broken", "[]"]:
+            with self.subTest(content=content), tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp)
+                self.make(root,"CH-01",expected_md(SAT,"PASS"),frozen_run("PASS",all_results({})))
+                policy=self.finish(root)
+                path=root/"CH-01/run/run.json"
+                if content is None:path.unlink()
+                else:path.write_text(content,encoding="utf-8")
+                result=sc.score(root,policy=policy)
+                self.assertEqual(len(result["rows"]),9)
+                self.assertFalse(any(row["match"] for row in result["rows"]))
+                self.assertEqual(result["metrics"]["verdict"]["agreement"]["n"],1)
