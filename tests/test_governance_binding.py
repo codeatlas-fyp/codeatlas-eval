@@ -542,3 +542,44 @@ def test_working_policy_tampering_fails_closed(inputs, monkeypatch):
     monkeypatch.setattr(Path, "read_bytes", altered)
     with pytest.raises(b.BindingError, match="working policy"):
         bind(inputs)
+
+
+@pytest.mark.parametrize(
+    "raw,declared,expected",
+    [
+        (b"a: 1\n", b.sha(b"a: 1\n"), "tag-raw"),
+        (b"a: 1\n", b.sha(b"a: 1\r\n"), "tag-lf-to-crlf"),
+        (b"a: 1\r\n", b.sha(b"a: 1\r\n"), "tag-raw"),
+    ],
+)
+def test_policy_hash_exact_permitted_forms(raw, declared, expected):
+    assert b.policy_hash_form(raw, declared) == expected
+
+
+@pytest.mark.parametrize(
+    "raw,declared",
+    [
+        (b"a: 1\r\n", b.sha(b"a: 1\r\r\n")),
+        (b"a: 1\r\nb: 2\n", b.sha(b"a: 1\r\r\nb: 2\r\n")),
+        (b"a: 1\nb: 2\n", b.sha(b"a: 1\r\nb: 2\n")),
+        (b"a: 1\n", b.sha(b"a: 2\n")),
+        (b"a: 1\n", "0" * 64),
+    ],
+)
+def test_policy_hash_other_forms_fail_closed(raw, declared):
+    with pytest.raises(b.BindingError, match="policy hash"):
+        b.policy_hash_form(raw, declared)
+
+
+def test_missing_policy_blob_fails_closed(inputs, monkeypatch):
+    oid = git(inputs[0], "rev-parse", b.TAG + ":eval/policies/synthetic.yaml")
+    original = b.read_blobs
+
+    def without_policy(*args):
+        blobs = original(*args)
+        blobs.pop(oid)
+        return blobs
+
+    monkeypatch.setattr(b, "read_blobs", without_policy)
+    with pytest.raises(b.BindingError, match="policy tag blob missing"):
+        bind(inputs)

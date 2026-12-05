@@ -248,39 +248,68 @@ def verify_cases(repo, cases_root, ids, manifest, tree, blobs):
     return case_bytes, stale, baselines, info
 
 
+def policy_hash_form(raw, declared):
+    """Only exact tag bytes or a CR-free tag's exact LF-to-CRLF derivation."""
+    if declared == sha(raw):
+        return "tag-raw"
+    if b"\r" not in raw and declared == sha(raw.replace(b"\n", b"\r\n")):
+        return "tag-lf-to-crlf"
+    raise BindingError(
+        "declared policy hash is neither tag-raw nor permitted CRLF derivation"
+    )
+
+
 def verify_policies(repo, ids, cases, manifest, tree, blobs, config):
     paths = {p for p in tree if p.startswith("eval/policies/") and p.endswith(".yaml")}
     entries = manifest.get("policies", [])
     names = [entry.get("path") for entry in entries]
     if not paths or len(set(names)) != len(names) or set(names) != paths:
         raise BindingError("policy manifest membership mismatch")
-    hashes = {}
+    policy_bytes = {}
     for entry in entries:
         path = entry["path"]
+        if tree[path] not in blobs:
+            raise BindingError("policy tag blob missing")
         raw = blobs[tree[path]]
         if entry.get("blob_oid") != tree[path] or entry.get("sha256") != sha(raw):
             raise BindingError("policy tag identity/checksum mismatch")
         working = Path(repo) / path
         if not working.is_file() or normal(working.read_bytes()) != normal(raw):
             raise BindingError("working policy differs from locked tag")
-        hashes[path] = sha(raw)
+        policy_bytes[path] = raw
     if set(config.get("policy_hashes", {})) != set(ids):
         raise BindingError("policy hash cohort mismatch")
     bindings = []
     for cid in ids:
         case = yaml.safe_load(cases[cid]) or {}
         path = case.get("policy_file")
-        expected = hashes.get(path)
-        if (
-            not expected
-            or case.get("policy_sha256") != expected
-            or config["policy_hashes"].get(cid) != expected
-        ):
+        raw = policy_bytes.get(path)
+        if raw is None:
             raise BindingError(
-                "case/config policy differs from authoritative policy bytes"
+                "case policy path absent from authoritative policy blobs"
             )
+        declared = case.get("policy_sha256")
+        configured = config["policy_hashes"].get(cid)
+        case_form = policy_hash_form(raw, declared)
+        config_form = policy_hash_form(raw, configured)
+        if declared != configured:
+            raise BindingError("case/config policy hashes disagree")
         bindings.append(
-            {"case_id": cid, "path": path, "blob_oid": tree[path], "sha256": expected}
+            {
+                "case_id": cid,
+                "path": path,
+                "blob_oid": tree[path],
+                "sha256": sha(raw),
+                "tag_blob_sha256": sha(raw),
+                "derived_crlf_sha256": sha(raw.replace(b"\n", b"\r\n"))
+                if b"\r" not in raw
+                else None,
+                "declared_sha256": declared,
+                "config_sha256": configured,
+                "matched_form": case_form,
+                "config_matched_form": config_form,
+                "result": "PASS",
+            }
         )
     return bindings
 
