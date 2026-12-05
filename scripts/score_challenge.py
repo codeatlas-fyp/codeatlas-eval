@@ -4,14 +4,33 @@ Expected:   eval/challenge/<ID>/EXPECTED.md, "Expected rule results" table and "
 Actual:     eval/challenge/<ID>/run/run.json (scripts/run_governance_cases.py --allow-challenge).
 
 The challenge set is scored on its own and is NEVER pooled with the real-case baseline
-(eval/results/governance_fyp1_v1). CH-18-R is the demo rehearsal: it is compared and reported separately and is
-not counted in any metric.
+(eval/results/governance_fyp1_v1). The manifest eval/challenge/cases.csv is the authority for which cases are
+counted: a row whose category_provisional is "demo_rehearsal" (CH-18-R) is compared and reported separately and is
+not counted in any metric; every other row is counted.
 
 Every rule C1-C9 and the verdict is compared per case. A mismatch is "structural" when CodeAtlas's frozen-v4 mode
 fixes the predicted outcome whatever the evidence says (the source file:line, CodeAtlas aefd533, is recorded), and
 "evidence" otherwise. No verdict is recomputed. Proportions carry 95% Wilson intervals (z = 1.96).
 
-    python scripts/score_challenge.py [--out eval/results/challenge_fyp1_v1]
+Every metric uses the full denominator: all counted cases, with a failed run or a missing rule counted as a
+mismatch. Structural mismatches are reported as a share of all comparisons; they are never removed from a
+denominator (an earlier version also reported agreement "excluding structural" cases, which filtered
+disagreements out). A run made with a different CodeAtlas revision than CODEATLAS_SHA, or whose case id or policy
+hash is missing, empty or not this case's and the sandbox policy's, is refused: it is listed under
+"rejected_revision" or "rejected_case_or_policy", counted as a mismatch, and the script exits with status 1
+(TECH-016). The policy file is required: without it nothing is scored.
+
+The manifest must agree with the case folders: a missing manifest, a folder without a row, a row without a folder,
+a duplicate or empty case id, a row whose set is not "challenge", or a run labelled with another set than the
+runner's "scored" stops the scoring (CohortError) before any metric is computed ("cohort_check" records what was
+checked). A run's own "set" is runner metadata: the runner labels every non-dev run "scored", including the
+rehearsal, so "scored" on a rehearsal run is reported, not refused.
+
+Structural eligibility is recorded on every rule row, matched or not (TECH-005), and the verdict reports two
+deciding-rule measures (TECH-007): "overlap" (the VIOLATED deciding rules share a rule, as CH-08: C2 vs C2,C9) and
+"exact" (the same set).
+
+    python scripts/score_challenge.py [--out eval/results/challenge_fyp1_v1] [--codeatlas-sha SHA]
 """
 
 from __future__ import annotations
@@ -30,7 +49,8 @@ from score_governance import OUTCOMES, RULES, VERDICTS, confusion, rate, write_c
 ROOT = Path(__file__).resolve().parent.parent
 CHALLENGE = ROOT / "eval" / "challenge"
 OUT = ROOT / "eval" / "results" / "challenge_fyp1_v1"
-REHEARSAL = {"CH-18-R"}
+REHEARSAL_CATEGORY = "demo_rehearsal"  # cases.csv category_provisional of a case that is never counted
+POLICY = ROOT / "eval" / "policies" / "sandbox.yaml"
 CODEATLAS_SHA = "aefd533ab3f4b5881516304301ba85ac2a6716f2"
 
 # CodeAtlas aefd533 frozen-v4 behaviour that fixes an outcome whatever the evidence says.
@@ -109,31 +129,106 @@ def structural(rule: str, result: dict[str, Any], run: dict[str, Any]) -> str:
     return ""
 
 
-def compare_case(case_dir: Path) -> tuple[list[dict[str, Any]], dict[str, Any], dict[str, Any]]:
+class CohortError(ValueError):
+    """The manifest and the case folders or runs disagree: nothing is scored."""
+
+
+def policy_hashes(policy: Path = POLICY) -> set[str]:
+    """SHA-256 of the challenge policy file with LF and with CRLF line endings (Windows checkouts).
+
+    The policy file is required: a missing file raises instead of switching the policy check off."""
+    import hashlib
+
+    if not policy.is_file():
+        raise FileNotFoundError(f"challenge policy file not found: {policy}")
+    lf = policy.read_bytes().replace(b"\r\n", b"\n")
+    return {hashlib.sha256(lf).hexdigest(), hashlib.sha256(lf.replace(b"\n", b"\r\n")).hexdigest()}
+
+
+def read_manifest(challenge_dir: Path) -> dict[str, bool]:
+    """case_id -> counted, from cases.csv; a demo_rehearsal row is not counted. Raises CohortError if the manifest
+    is missing or malformed: it is the authority for the counted set, so there is no fallback."""
+    import csv
+
+    path = challenge_dir / "cases.csv"
+    if not path.is_file():
+        raise CohortError(f"no manifest: {path}")
+    with path.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    problems = []
+    ids = [str(row.get("case_id") or "").strip() for row in rows]
+    if any(not cid for cid in ids):
+        problems.append("a manifest row has no case_id")
+    dupes = sorted({cid for cid in ids if cid and ids.count(cid) > 1})
+    if dupes:
+        problems.append(f"duplicate case_id in manifest: {dupes}")
+    other_set = sorted(cid for cid, row in zip(ids, rows) if row.get("set") != "challenge")
+    if other_set:
+        problems.append(f"manifest rows not in the challenge set: {other_set}")
+    if problems:
+        raise CohortError("; ".join(problems))
+    return {cid: row.get("category_provisional") != REHEARSAL_CATEGORY for cid, row in zip(ids, rows)}
+
+
+def identity_problem(cid: str, run: dict[str, Any], policies: set[str]) -> str:
+    """Why a run cannot be scored as this case under this policy, or "" (TECH-016). Missing, null or empty
+    identities are refused like mismatched ones."""
+    case_id = run.get("case_id")
+    if not isinstance(case_id, str) or not case_id.strip():
+        return f"run has no case id (got {case_id!r}), expected {cid}"
+    if case_id != cid:
+        return f"run is for case {case_id}, not {cid}"
+    policy = run.get("policy_sha256")
+    if not isinstance(policy, str) or not policy.strip():
+        return f"run has no policy hash (got {policy!r})"
+    if policy not in policies:
+        return f"run used policy {policy[:12]}, not the challenge policy"
+    return ""
+
+
+def compare_case(case_dir: Path, counted: bool, policies: set[str], codeatlas_sha: str = CODEATLAS_SHA
+                 ) -> tuple[list[dict[str, Any]], dict[str, Any], dict[str, Any]]:
     cid = case_dir.name
     exp_text = (case_dir / "EXPECTED.md").read_text(encoding="utf-8")
     exp_rules, exp_verdict = read_expected(exp_text)
     exp_dec = expected_deciding(exp_text)
     run = json.loads((case_dir / "run" / "run.json").read_text(encoding="utf-8"))
-    counted = cid not in REHEARSAL
     ev = run.get("evidence") or {}
-    runrow = {"case_id": cid, "counted": counted, "status": run.get("status"), "verdict": (run.get("verdict") or {}).get("value", ""),
+    runrow = {"case_id": cid, "counted": counted, "set": run.get("set"), "status": run.get("status"), "verdict": (run.get("verdict") or {}).get("value", ""),
               "ruleset_version": (run.get("verdict") or {}).get("ruleset_version", ""),
               "bundle_hash": run.get("bundle_hash", ""), "codeatlas_sha": run.get("codeatlas_sha"),
               "policy_sha256": run.get("policy_sha256"), "decision_cutoff_utc": run.get("decision_cutoff_utc"),
               "criteria": len(ev.get("criteria") or []), "candidates_top5": len(ev.get("candidates_top5") or []),
               "frozen_keys": ",".join(ev.get("frozen_jira_cutoff_keys") or []), "wall_ms": run.get("wall_ms"),
               "error": run.get("error", "")}
-    if run.get("status") != "ok":
-        return [], {"case_id": cid, "counted": counted, "expected": exp_verdict, "actual": "", "match": False,
-                    "mismatch_kind": "run failed", "rule_mismatches": "", "structural_rule_mismatches": 0}, runrow
+    failure = ""
+    if run.get("codeatlas_sha") != codeatlas_sha:
+        failure = "wrong revision"
+        runrow["error"] = (f"run made with CodeAtlas {str(run.get('codeatlas_sha'))[:12]}, "
+                           f"scoring requires {codeatlas_sha[:12]}")
+    elif problem := identity_problem(cid, run, policies):
+        failure = "wrong case or policy"
+        runrow["error"] = problem
+    elif run.get("status") != "ok":
+        failure = "run failed"
+    if failure:
+        rows = [{"case_id": cid, "counted": counted, "rule": rule, "expected": exp_rules[rule], "actual": "",
+                 "match": False, "mismatch_kind": failure, "structural_source": "", "actual_message": ""}
+                for rule in RULES]
+        return rows, {"case_id": cid, "counted": counted, "expected": exp_verdict, "actual": "", "match": False,
+                      "mismatch_kind": failure, "expected_deciding": ",".join(exp_dec), "actual_deciding": "",
+                      "deciding_rule_overlap": False, "deciding_rule_exact": False,
+                      "rule_mismatches": ",".join(RULES),
+                      "structural_rule_mismatches": 0}, runrow
     actual = {r["case"]: r for r in run["results"]}
     rows = []
     for rule in RULES:
         res = actual.get(rule, {})
         pred = res.get("outcome", "")
         match = pred == exp_rules[rule]
-        src = "" if match else structural(rule, res, run)
+        # Eligibility is decided from the evidence alone, for matches and mismatches alike (TECH-005): a
+        # frozen-v4 structural source is recorded on every row it applies to, whatever the outcome.
+        src = structural(rule, res, run)
         rows.append({"case_id": cid, "counted": counted, "rule": rule, "expected": exp_rules[rule], "actual": pred,
                      "match": match, "mismatch_kind": "" if match else ("structural" if src else "evidence"),
                      "structural_source": src, "actual_message": str(res.get("message") or "")})
@@ -143,61 +238,127 @@ def compare_case(case_dir: Path) -> tuple[list[dict[str, Any]], dict[str, Any], 
     kind = "" if vmatch else ("structural only" if mism and all(r["structural_source"] for r in mism)
                               else "includes evidence" if mism else "no rule mismatch")
     act_dec = actual_deciding(run)
-    same = (not exp_dec and not act_dec) or bool(set(exp_dec) & set(act_dec))
+    # TECH-007: "overlap" means the two sets of VIOLATED deciding rules share a rule (CH-08: C2 vs C2,C9);
+    # "exact" means they are the same set.
+    overlap = (not exp_dec and not act_dec) or bool(set(exp_dec) & set(act_dec))
+    exact = set(exp_dec) == set(act_dec)
     verdict = {"case_id": cid, "counted": counted, "expected": exp_verdict, "actual": pred_verdict, "match": vmatch,
                "mismatch_kind": kind, "expected_deciding": ",".join(exp_dec), "actual_deciding": ",".join(act_dec),
-               "same_deciding_rule": same, "rule_mismatches": ",".join(r["rule"] for r in mism),
+               "deciding_rule_overlap": overlap, "deciding_rule_exact": exact,
+               "rule_mismatches": ",".join(r["rule"] for r in mism),
                "structural_rule_mismatches": sum(1 for r in mism if r["structural_source"])}
     return rows, verdict, runrow
 
 
-def score(challenge_dir: Path = CHALLENGE) -> dict[str, Any]:
+def score(challenge_dir: Path | None = None, codeatlas_sha: str = CODEATLAS_SHA,
+          policy: Path | None = None) -> dict[str, Any]:
+    """Score every CH-* case. The policy file is required (the sandbox policy for the committed set); the manifest
+    cases.csv decides which cases are counted, and any material disagreement raises CohortError."""
+    if challenge_dir is None:
+        challenge_dir = CHALLENGE
+    if policy is None:
+        if challenge_dir != CHALLENGE:
+            raise ValueError("a challenge folder other than eval/challenge needs its policy file")
+        policy = POLICY
+    policies = policy_hashes(policy)
+    manifest = read_manifest(challenge_dir)
+    case_dirs = sorted(p for p in challenge_dir.glob("CH-*") if p.is_dir())
+    runs_meta = {d.name: json.loads((d / "run" / "run.json").read_text(encoding="utf-8")).get("set")
+                 for d in case_dirs if (d / "run" / "run.json").is_file()}
+    check = cohort_check(manifest, [d.name for d in case_dirs], runs_meta)
+    if check["problems"]:
+        raise CohortError("; ".join(check["problems"]))
     rows: list[dict[str, Any]] = []
     verdicts: list[dict[str, Any]] = []
     runs: list[dict[str, Any]] = []
-    for case_dir in sorted(p for p in challenge_dir.glob("CH-*") if p.is_dir()):
-        r, v, run = compare_case(case_dir)
+    for case_dir in case_dirs:
+        r, v, run = compare_case(case_dir, manifest[case_dir.name], policies, codeatlas_sha)
         rows += r
         verdicts.append(v)
         runs.append(run)
-    return {"rows": rows, "verdicts": verdicts, "runs": runs, "metrics": metrics(rows, verdicts)}
+    result = {"rows": rows, "verdicts": verdicts, "runs": runs, "metrics": metrics(rows, verdicts, codeatlas_sha)}
+    result["metrics"]["cohort_check"] = check
+    return result
 
 
-def metrics(rows: list[dict[str, Any]], verdicts: list[dict[str, Any]]) -> dict[str, Any]:
+def cohort_check(manifest: dict[str, bool], folders: list[str], run_sets: dict[str, Any]) -> dict[str, Any]:
+    """Does the manifest agree with the case folders and each run's own set label? "problems" are material and
+    stop the scoring; the rest is reported."""
+    missing_run = sorted(set(folders) - set(run_sets))
+    not_in_manifest = sorted(set(folders) - set(manifest))
+    without_folder = sorted(set(manifest) - set(folders))
+    wrong_set = sorted(c for c, s in run_sets.items() if s != "scored")
+    problems = []
+    if not_in_manifest:
+        problems.append(f"case folders not in cases.csv: {not_in_manifest}")
+    if without_folder:
+        problems.append(f"cases.csv rows without a case folder: {without_folder}")
+    if missing_run:
+        problems.append(f"case folders without run/run.json: {missing_run}")
+    if wrong_set:
+        problems.append(f"runs not labelled 'scored' by the runner (dev or unknown set): {wrong_set}")
+    return {
+        "manifest": "cases.csv",
+        "counted_from_manifest": sorted(c for c, counted in manifest.items() if counted),
+        "not_counted_from_manifest": sorted(c for c, counted in manifest.items() if not counted),
+        "folders_not_in_manifest": not_in_manifest,
+        "manifest_rows_without_folder": without_folder,
+        "folders_without_run": missing_run,
+        "runs_not_labelled_scored": wrong_set,
+        "run_set_says_scored_for_rehearsal": sorted(c for c, s in run_sets.items()
+                                                    if s == "scored" and c in manifest and not manifest[c]),
+        "problems": problems,
+        "note": ("the counted set follows the manifest; any problem stops the scoring. The runner labels every "
+                 "non-dev run 'scored', so 'scored' on a rehearsal run is reported only"),
+    }
+
+
+def metrics(rows: list[dict[str, Any]], verdicts: list[dict[str, Any]],
+            codeatlas_sha: str = CODEATLAS_SHA) -> dict[str, Any]:
+    """Agreement over every counted case and rule. Nothing is dropped from a denominator."""
     scored = [r for r in rows if r["counted"]]
     per_rule: dict[str, Any] = {}
     for rule in RULES:
         rr = [r for r in scored if r["rule"] == rule]
-        non_struct = [r for r in rr if r["match"] or r["mismatch_kind"] != "structural"]
         per_rule[rule] = {
             "agreement": rate(sum(r["match"] for r in rr), len(rr)),
             "mismatches_structural": sum(1 for r in rr if r["mismatch_kind"] == "structural"),
             "mismatches_evidence": sum(1 for r in rr if r["mismatch_kind"] == "evidence"),
-            "agreement_excluding_structural": rate(sum(r["match"] for r in non_struct), len(non_struct)),
-            "confusion": confusion([(r["expected"], r["actual"]) for r in rr], OUTCOMES),
+            "mismatches_no_result": sum(1 for r in rr if r["mismatch_kind"] in ("run failed", "wrong revision", "wrong case or policy")),
+            "structural_share_of_comparisons": rate(sum(r["mismatch_kind"] == "structural" for r in rr), len(rr)),
+            # TECH-005: structural eligibility is measured on every row, so it is shown for matches too.
+            "structural_source_rows": {"matched": sum(1 for r in rr if r["structural_source"] and r["match"]),
+                                       "mismatched": sum(1 for r in rr if r["structural_source"] and not r["match"])},
+            "confusion": confusion([(r["expected"], r["actual"] or "NO_RESULT") for r in rr],
+                                   (*OUTCOMES, "NO_RESULT")),
         }
-    vs = [v for v in verdicts if v["counted"] and v["mismatch_kind"] != "run failed"]
-    clean = [v for v in vs if v["match"] or v["mismatch_kind"] != "structural only"]
-    non_struct_all = [r for r in scored if r["match"] or r["mismatch_kind"] != "structural"]
+    vs = [v for v in verdicts if v["counted"]]
     return {
-        "codeatlas_sha": CODEATLAS_SHA,
-        "scored_cases": sorted({v["case_id"] for v in verdicts if v["counted"]}),
-        "rehearsal_not_counted": sorted(REHEARSAL),
+        "codeatlas_sha": codeatlas_sha,
+        "denominator": "all counted cases; failed or wrong-revision runs count as mismatches",
+        "scored_cases": sorted(v["case_id"] for v in vs),
+        "rehearsal_not_counted": sorted(v["case_id"] for v in verdicts if not v["counted"]),
         "failed_runs": sorted(v["case_id"] for v in verdicts if v["mismatch_kind"] == "run failed"),
+        "rejected_revision": sorted(v["case_id"] for v in verdicts if v["mismatch_kind"] == "wrong revision"),
+        "rejected_case_or_policy": sorted(v["case_id"] for v in verdicts
+                                          if v["mismatch_kind"] == "wrong case or policy"),
         "per_rule": per_rule,
         "all_rules": {"agreement": rate(sum(r["match"] for r in scored), len(scored)),
                       "mismatches_structural": sum(1 for r in scored if r["mismatch_kind"] == "structural"),
                       "mismatches_evidence": sum(1 for r in scored if r["mismatch_kind"] == "evidence"),
-                      "agreement_excluding_structural": rate(sum(r["match"] for r in non_struct_all),
-                                                             len(non_struct_all)),
+                      "structural_share_of_comparisons": rate(
+                          sum(r["mismatch_kind"] == "structural" for r in scored), len(scored)),
                       "note": "rule-case pairs are not independent (9 per case); descriptive only"},
         "verdict": {"agreement": rate(sum(v["match"] for v in vs), len(vs)),
-                    "agreement_same_deciding_rule": rate(sum(bool(v["match"] and v.get("same_deciding_rule"))
-                                                             for v in vs), len(vs)),
+                    "agreement_deciding_rule_overlap": rate(sum(bool(v["match"] and v.get("deciding_rule_overlap"))
+                                                                for v in vs), len(vs)),
+                    "agreement_deciding_rule_exact": rate(sum(bool(v["match"] and v.get("deciding_rule_exact"))
+                                                              for v in vs), len(vs)),
                     "mismatches_structural_only": sum(1 for v in vs if v["mismatch_kind"] == "structural only"),
                     "mismatches_including_evidence": sum(1 for v in vs if v["mismatch_kind"] == "includes evidence"),
-                    "agreement_excluding_structural_only_cases": rate(sum(v["match"] for v in clean), len(clean)),
-                    "confusion": confusion([(v["expected"], v["actual"]) for v in vs], VERDICTS)},
+                    "mismatches_no_result": sum(1 for v in vs if v["mismatch_kind"] in ("run failed", "wrong revision", "wrong case or policy")),
+                    "confusion": confusion([(v["expected"], v["actual"] or "NO_RESULT") for v in vs],
+                                           (*VERDICTS, "NO_RESULT"))},
     }
 
 
@@ -206,14 +367,16 @@ def write_all(result: dict[str, Any], out: Path) -> None:
     rule_fields = ["case_id", "rule", "expected", "actual", "match", "mismatch_kind", "structural_source",
                    "actual_message"]
     v_fields = ["case_id", "expected", "actual", "match", "mismatch_kind", "expected_deciding", "actual_deciding",
-                "same_deciding_rule", "rule_mismatches",
+                "deciding_rule_overlap", "deciding_rule_exact", "rule_mismatches",
                 "structural_rule_mismatches"]
     write_csv(out / "rule_comparisons.csv", [r for r in result["rows"] if r["counted"]], rule_fields)
     write_csv(out / "verdicts.csv", [v for v in result["verdicts"] if v["counted"]], v_fields)
-    write_csv(out / "rehearsal_CH-18-R_rules.csv", [r for r in result["rows"] if not r["counted"]], rule_fields)
-    write_csv(out / "rehearsal_CH-18-R_verdict.csv", [v for v in result["verdicts"] if not v["counted"]], v_fields)
+    rehearsal = "_".join(sorted(v["case_id"] for v in result["verdicts"] if not v["counted"])) or "none"
+    write_csv(out / f"rehearsal_{rehearsal}_rules.csv", [r for r in result["rows"] if not r["counted"]], rule_fields)
+    write_csv(out / f"rehearsal_{rehearsal}_verdict.csv", [v for v in result["verdicts"] if not v["counted"]],
+              v_fields)
     write_csv(out / "runs.csv", result["runs"],
-              ["case_id", "counted", "status", "verdict", "ruleset_version", "bundle_hash", "codeatlas_sha",
+              ["case_id", "counted", "set", "status", "verdict", "ruleset_version", "bundle_hash", "codeatlas_sha",
                "policy_sha256", "decision_cutoff_utc", "criteria", "candidates_top5", "frozen_keys", "wall_ms",
                "error"])
     conf = []
@@ -232,8 +395,14 @@ def write_all(result: dict[str, Any], out: Path) -> None:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--out", type=Path, default=OUT)
+    p.add_argument("--codeatlas-sha", default=CODEATLAS_SHA,
+                   help="the CodeAtlas commit every run must have been made with (default: the FYP-1 demo SHA)")
     a = p.parse_args(argv)
-    result = score()
+    try:
+        result = score(codeatlas_sha=a.codeatlas_sha)
+    except (CohortError, FileNotFoundError) as error:
+        print(f"REFUSED: {error}", file=sys.stderr)
+        return 1
     write_all(result, a.out)
     m = result["metrics"]
     for rule, x in m["per_rule"].items():
@@ -241,7 +410,18 @@ def main(argv: list[str] | None = None) -> int:
               f"evidence {x['mismatches_evidence']}")
     print(f"verdict: {m['verdict']['agreement']['text']}  structural-only {m['verdict']['mismatches_structural_only']}"
           f"  with evidence {m['verdict']['mismatches_including_evidence']}")
-    return 0
+    print(f"deciding rules: overlap {m['verdict']['agreement_deciding_rule_overlap']['text']}  "
+          f"exact {m['verdict']['agreement_deciding_rule_exact']['text']}")
+    refused = False
+    if m["rejected_revision"]:
+        print(f"REFUSED: runs made with another CodeAtlas revision: {', '.join(m['rejected_revision'])}",
+              file=sys.stderr)
+        refused = True
+    if m["rejected_case_or_policy"]:
+        print(f"REFUSED: runs for another case or policy: {', '.join(m['rejected_case_or_policy'])}",
+              file=sys.stderr)
+        refused = True
+    return 1 if refused else 0
 
 
 if __name__ == "__main__":
