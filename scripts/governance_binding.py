@@ -12,6 +12,7 @@ import yaml
 TAG = "silver-reference-fyp1-v1"
 LOCKED_TAG_OID = "79d4898ea54a3ac055448f20a283c03885c1e9f3"
 REFERENCE_COUNT = 140
+SCOPE_SHA256 = "7b87c3e069ddf26b066a17ad55d42dca7267395683f4cb35dbf933f20b2928a8"
 HEX64 = re.compile(r"[0-9a-f]{64}")
 HEX40 = re.compile(r"[0-9a-f]{40}")
 SCORING_DEFINITIONS_SHA256 = (
@@ -387,7 +388,8 @@ def bind_inputs(
 ):
     protected_output(out, v1_roots)
     # Cheap/config gates precede any reference blob reads.
-    scope_raw = pinned_file(scope, config.get("scope_sha256"))
+    if config.get("scope_sha256") != SCOPE_SHA256:
+        raise BindingError("unapproved locked scope hash")
     if validate_identity(config) != list(ids):
         raise BindingError("caller cohort differs from pinned cohort")
     mandatory = mandatory_exclusions(config)
@@ -417,8 +419,8 @@ def bind_inputs(
         raise BindingError("approved scope absent from locked tag")
     blobs = read_blobs(repo, [tree[path] for path in needed if path in tree])
     approved_scope = blobs[tree["eval/rules_scope.yaml"]]
-    if normal(scope_raw) != normal(approved_scope):
-        raise BindingError("unapproved scope differs from locked tag")
+    if sha(approved_scope) != SCOPE_SHA256:
+        raise BindingError("locked scope blob checksum mismatch")
     verified = {}
     for entry in entries:
         path = entry["path"]
@@ -443,7 +445,7 @@ def bind_inputs(
         "reference_tag_oid": LOCKED_TAG_OID,
         "reference_file_count": len(verified),
         "byte_authority": "locked git blobs",
-        "scope_sha256": sha(scope_raw),
+        "scope_sha256": sha(approved_scope),
         "scope_tag_sha256": sha(approved_scope),
         "packet_manifest_sha256": config["packet_manifest_sha256"],
         "criterion_exclusion_disposition_sha256": MANDATORY_EXCLUSION_SHA256,

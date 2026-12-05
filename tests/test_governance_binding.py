@@ -83,6 +83,9 @@ def inputs(original, tmp_path, monkeypatch):
     head = git(repo, "rev-parse", "HEAD")
     tag = git(repo, "rev-parse", b.TAG)
     monkeypatch.setattr(b, "LOCKED_TAG_OID", tag)
+    monkeypatch.setattr(
+        b, "SCOPE_SHA256", b.sha((repo / "eval/rules_scope.yaml").read_bytes())
+    )
     manifest = b.propose_reference_manifest(repo, ids)
     scope = tmp_path / "scope.yaml"
     write(scope, (repo / "eval/rules_scope.yaml").read_bytes())
@@ -223,19 +226,66 @@ def test_tampered_cohort_or_definitions_file_fails(inputs, field):
         bind(inputs)
 
 
-def test_tampered_scope_fails_before_reference_reads(inputs, monkeypatch):
-    inputs[2].write_bytes(b"tampered")
-    monkeypatch.setattr(
-        b, "git", lambda *a, **kw: pytest.fail("reference access before scope refusal")
-    )
-    with pytest.raises(b.BindingError, match="hash mismatch"):
-        bind(inputs)
+@pytest.mark.parametrize(
+    "content", [b"tampered", b"rules: {C3: {estimable_on_real_data: true}}", None]
+)
+def test_working_scope_is_never_an_input(inputs, content):
+    before = bind(inputs)
+    if content is None:
+        inputs[2].unlink()
+    else:
+        inputs[2].write_bytes(content)
+    after = bind(inputs)
+    assert before[0].scope_bytes == after[0].scope_bytes
+    assert before[1:] == after[1:]
+    ids = inputs[1]
+    checked = {
+        cid: ({"results": [], "verdict": {"value": "UNKNOWN"}}, "synthetic no result")
+        for cid in ids
+    }
+
+    def score(bound):
+        return g.score_release(
+            None,
+            inputs[2],
+            checked,
+            ids,
+            ids[:18],
+            reference_bytes=bound[0],
+            packet_masks=bound[1],
+        )
+
+    assert score(before) == score(after)
 
 
 def test_repinning_an_unapproved_scope_does_not_authorize_it(inputs):
-    write(inputs[2], {"rules": {"C3": {"estimable_on_real_data": True}}})
-    inputs[5]["scope_sha256"] = b.sha(inputs[2].read_bytes())
-    with pytest.raises(b.BindingError, match="unapproved scope"):
+    inputs[5]["scope_sha256"] = "0" * 64
+    with pytest.raises(b.BindingError, match="unapproved locked scope"):
+        bind(inputs)
+
+
+@pytest.mark.parametrize("kind", ["missing", "wrong_bytes"])
+def test_locked_scope_missing_or_wrong_hash_fails_closed(inputs, monkeypatch, kind):
+    if kind == "missing":
+        original = b.locked_tree
+
+        def changed(*args):
+            tree = original(*args)
+            tree.pop("eval/rules_scope.yaml")
+            return tree
+
+        monkeypatch.setattr(b, "locked_tree", changed)
+    else:
+        oid = git(inputs[0], "rev-parse", b.TAG + ":eval/rules_scope.yaml")
+        original = b.read_blobs
+
+        def changed(*args):
+            blobs = original(*args)
+            blobs[oid] = b"wrong scope bytes"
+            return blobs
+
+        monkeypatch.setattr(b, "read_blobs", changed)
+    with pytest.raises(b.BindingError, match="scope"):
         bind(inputs)
 
 
