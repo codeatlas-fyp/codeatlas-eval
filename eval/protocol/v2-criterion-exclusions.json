@@ -1,0 +1,19 @@
+{
+  "authority": "Owner D4 release decision",
+  "dispositions": {
+    "AF-03": {
+      "decision": "exclude",
+      "reason": "Pending re-adjudication of corrected criterion text/identity"
+    },
+    "AF-R03": {
+      "decision": "exclude",
+      "reason": "Pending re-adjudication of corrected criterion text/identity"
+    },
+    "AR-05": {
+      "decision": "exclude",
+      "reason": "Pending re-adjudication of corrected criterion text/identity"
+    }
+  },
+  "metric_family": "criterion_dependent",
+  "schema": 1
+}
