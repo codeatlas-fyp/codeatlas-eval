@@ -417,7 +417,10 @@ def test_final_manifest_pin_real_process_exit(tmp_path, mode):
     # A separate OS process exercises the real CLI error return and sidecar pins.
     # Only upstream synthetic prerequisites and the comparison function are mocked.
     code = r"""
+import builtins
+import io
 import json
+import os
 import sys
 from pathlib import Path
 import pytest
@@ -467,25 +470,55 @@ with pytest.MonkeyPatch.context() as m:
     m.setattr(g.subprocess,'check_output',lambda *a,**k:config['eval_candidate_sha'])
     m.setattr(g,'cohort',lambda path:ids)
     if mode=='record-snapshot':
-        real_read_bytes=Path.read_bytes
-        altered=json.loads(real_read_bytes(record))
+        target=record.resolve()
+        authentic=record.read_bytes()
+        altered=json.loads(authentic)
         altered['verdict']['value']='FAIL'
+        alternate=p.canonical(altered)
+        assert alternate!=authentic
         reads=[]
-        def read_bytes(self):
-            if self==record:
-                reads.append(self)
-                if len(reads)==1:return p.canonical(altered)
-            return real_read_bytes(self)
+        real_read_bytes=Path.read_bytes
+
+        def is_target(path):
+            return isinstance(path,(str,bytes,os.PathLike)) and Path(os.fsdecode(path)).resolve()==target
+
+        def snapshot():
+            reads.append(target)
+            return alternate if len(reads)==1 else authentic
+
+        def read_bytes(path):
+            return snapshot() if is_target(path) else real_read_bytes(path)
+
+        def intercept_open(original):
+            def open_file(file,mode='r',buffering=-1,encoding=None,errors=None,newline=None,*args,**kwargs):
+                if is_target(file) and mode in {'r','rt','tr','rb','br'}:
+                    raw=io.BytesIO(snapshot())
+                    if 'b' in mode:
+                        return raw
+                    return io.TextIOWrapper(raw,encoding=encoding,errors=errors,newline=newline)
+                return original(file,mode,buffering,encoding,errors,newline,*args,**kwargs)
+            return open_file
+
         m.setattr(Path,'read_bytes',read_bytes)
+        m.setattr(builtins,'open',intercept_open(builtins.open))
+        m.setattr(io,'open',intercept_open(io.open))
     m.setattr(b,'pinned_file',lambda path,expected:real_pin(path,expected) if path.name in {'d7-sidecar.json','release-manifest.json'} else b'')
     m.setattr(b,'bind_inputs',lambda *a:(refs,masks,metadata))
-    m.setattr(Path,'read_text',lambda self,*a,**k:config['candidate_sha'] if self==root/'mocked-approval-not-created' else real_read(self,*a,**k))
+    def read_text(path,*args,**kwargs):
+        if path==root/'mocked-approval-not-created':
+            return config['candidate_sha']
+        # Path.read_text delegates to the intercepted io.open.
+        return real_read(path,*args,**kwargs)
+    m.setattr(Path,'read_text',read_text)
     def comparison(*a,**k):
         (root/'comparison-reached').write_text('synthetic stub',encoding='utf-8')
         return {'synthetic_only':True}
     m.setattr(g,'score_release',comparison)
     result=g.main(args)
-    if mode=='record-snapshot':assert len(reads)==1
+    if mode=='record-snapshot':
+        print(f'record_snapshot_reads={len(reads)}')
+        print(f'cli_exit={result} comparison_reached={(root/"comparison-reached").exists()} '
+              f'score_written={(root/"out").exists()}')
 raise SystemExit(result)
 """
     env = os.environ.copy()
@@ -510,6 +543,11 @@ raise SystemExit(result)
         text=True,
         check=False,
     )
+    if mode == "record-snapshot":
+        assert "record_snapshot_reads=1" in process.stdout.splitlines(), (
+            process.stdout + process.stderr
+        )
+        assert process.returncode == 1, process.stdout + process.stderr
     if mode not in {"correct", "seal"}:
         assert process.returncode != 0, process.stdout + process.stderr
         assert "REFUSED:" in process.stdout, process.stdout + process.stderr
