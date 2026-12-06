@@ -10,6 +10,7 @@ import subprocess
 from pathlib import Path
 
 import governance_binding as binding
+import governance_prerun as prerun
 import score_governance as legacy
 import yaml
 
@@ -41,7 +42,7 @@ def cohort(path):
     return ids
 
 
-def validate_records(config, records, ids):
+def validate_records(config, records, ids, *, record_sha256=None):
     if set(ids) != set(config["case_ids"]):
         raise InvalidRelease("cohort/config membership differs")
     if config.get("scoring_definitions_sha256") != DEFINITIONS_SHA256:
@@ -57,7 +58,10 @@ def validate_records(config, records, ids):
     checked = {}
     problems = []
     for cid in ids:
-        run = json.loads(found[cid].read_text(encoding="utf-8"))
+        raw = found[cid].read_bytes()
+        if record_sha256 is not None:
+            record_sha256[cid] = binding.sha(raw)
+        run = json.loads(raw.decode("utf-8"))
         error = ""
         if run.get("case_id") != cid:
             error = "case identity mismatch"
@@ -147,6 +151,7 @@ def score_release(
         elif case.get("historical_diff_status") != "verified":
             ref_exclusion = "unverified historical diff"
         for rule in legacy.RULES:
+            metric_exclusion = prerun.exclusion(cid, rule)
             reference_masks.append(
                 {
                     "case_id": cid,
@@ -162,6 +167,7 @@ def score_release(
             )
             if (
                 ref_exclusion
+                or metric_exclusion
                 or not estimable[rule]
                 or refs[rule] not in legacy.OUTCOMES
             ):
@@ -169,7 +175,9 @@ def score_release(
                     {
                         "case_id": cid,
                         "rule": rule,
-                        "reason": ref_exclusion or "not reference-eligible/estimable",
+                        "reason": metric_exclusion
+                        or ref_exclusion
+                        or "not reference-eligible/estimable",
                     }
                 )
                 continue
@@ -195,12 +203,15 @@ def score_release(
                 or ("invalid reference verdict" if ref not in legacy.VERDICTS else ""),
             }
         )
-        if ref_exclusion or ref not in legacy.VERDICTS:
+        verdict_exclusion = prerun.exclusion(cid, "verdict")
+        if ref_exclusion or verdict_exclusion or ref not in legacy.VERDICTS:
             exclusions.append(
                 {
                     "case_id": cid,
                     "rule": "verdict",
-                    "reason": ref_exclusion or "invalid reference verdict",
+                    "reason": verdict_exclusion
+                    or ref_exclusion
+                    or "invalid reference verdict",
                 }
             )
             continue
@@ -219,7 +230,40 @@ def score_release(
     for label, members in [("full_cohort", ids), ("original_v1_18", original18)]:
         rr = [r for r in rows if r["case_id"] in members]
         vv = [r for r in verdicts if r["case_id"] in members]
+        counts = {}
+        for metric in (*legacy.RULES, "verdict"):
+            included = (
+                len(vv) if metric == "verdict" else sum(x["rule"] == metric for x in rr)
+            )
+            counts[metric] = {
+                "cohort": len(members),
+                "included": included,
+                "excluded": len(members) - included,
+                "exclusions": [
+                    x
+                    for x in exclusions
+                    if x["case_id"] in members and x["rule"] == metric
+                ],
+            }
+        criterion_exclusions = [
+            {
+                "case_id": cid,
+                "reason": prerun.exclusion(cid, "criterion_dependent")
+                or packet_masks[cid]["reason"],
+            }
+            for cid in members
+            if prerun.exclusion(cid, "criterion_dependent")
+            or not packet_masks[cid]["criterion_metrics_eligible"]
+        ]
+        counts["criterion_dependent"] = {
+            "cohort": len(members),
+            "included": len(members) - len(criterion_exclusions),
+            "excluded": len(criterion_exclusions),
+            "exclusions": criterion_exclusions,
+            "implemented": False,
+        }
         views[label] = {
+            "metric_denominators": counts,
             "cohort_n": len(members),
             "rules": measure(rr, RULE_DECIDED, "INSUFFICIENT_EVIDENCE"),
             "verdict": measure(vv, VERDICT_DECIDED, "UNKNOWN"),
@@ -233,6 +277,8 @@ def score_release(
             },
         }
     return {
+        "metric_eligibility_mask": prerun.MASK,
+        "metric_eligibility_sha256": prerun.MASK_SHA256,
         "views": views,
         "rule_rows": rows,
         "verdict_rows": verdicts,
@@ -259,6 +305,10 @@ def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__)
     a.add_argument("--config", type=Path, required=True)
     a.add_argument("--config-sha256", required=True)
+    a.add_argument(
+        "--release-manifest-sha256",
+        help="Required for scoring: independently supplied SHA-256 of raw release-manifest.json bytes",
+    )
     a.add_argument("--definitions", type=Path, required=True)
     a.add_argument("--cohort", type=Path, required=True)
     a.add_argument("--original18", type=Path, required=True)
@@ -266,7 +316,12 @@ def main(argv=None):
     a.add_argument("--cases", type=Path, required=True)
     a.add_argument("--scope", type=Path, required=True)
     a.add_argument("--out", type=Path, required=True)
-    a.add_argument("--approval", type=Path, required=True)
+    a.add_argument("--approval", type=Path)
+    a.add_argument(
+        "--seal-records",
+        action="store_true",
+        help="Bind D7 sidecar and final manifest only; no scoring or approval required",
+    )
     a.add_argument("--reference-manifest", type=Path, required=True)
     a.add_argument("--packet-manifest", type=Path, required=True)
     a.add_argument("--reference-repo", type=Path, default=legacy.ROOT)
@@ -292,14 +347,20 @@ def main(argv=None):
         ).strip()
         if current != config["eval_candidate_sha"]:
             raise InvalidRelease("evaluator revision mismatch")
-        if args.approval.read_text(encoding="utf-8").strip() != sha:
+        if not args.seal_records and (
+            args.approval is None
+            or args.approval.read_text(encoding="utf-8").strip() != sha
+        ):
             raise InvalidRelease("scoring approval SHA missing/mismatched")
         binding.pinned_file(args.cohort, config.get("cohort_sha256"))
         binding.pinned_file(args.original18, config.get("original18_sha256"))
         if Path(config["cases_root"]).resolve() != args.cases.resolve():
             raise InvalidRelease("case input root mismatch")
         ids = cohort(args.cohort)
-        checked, problems = validate_records(config, args.records, ids)
+        record_sha256 = {}
+        checked, problems = validate_records(
+            config, args.records, ids, record_sha256=record_sha256
+        )
         # Bind exact input bytes before parsing reference decisions.
         reference_bytes, packet_masks, binding_metadata = binding.bind_inputs(
             config,
@@ -316,6 +377,26 @@ def main(argv=None):
             ],
             args.packet_disposition,
         )
+        if args.seal_records:
+            if problems:
+                raise InvalidRelease("invalid run identities cannot be sealed")
+            manifest_sha = prerun.seal_records(
+                config,
+                args.config_sha256,
+                args.records,
+                binding_metadata,
+                record_sha256,
+            )
+            print("D7 SEALED (metadata only):", manifest_sha)
+            return 0
+        release_identity = prerun.verify_records(
+            config,
+            args.config_sha256,
+            args.records,
+            binding_metadata,
+            args.release_manifest_sha256,
+            record_sha256,
+        )
         result = score_release(
             args.cases,
             args.scope,
@@ -327,6 +408,7 @@ def main(argv=None):
         )
         result["invalid_run_identities"] = problems
         result["input_bindings"] = binding_metadata
+        result["release_identity"] = release_identity
         result["codeatlas_sha"] = sha
         result["eval_sha"] = current
         result["publishable"] = not problems
