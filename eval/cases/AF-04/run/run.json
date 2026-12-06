@@ -1,0 +1,234 @@
+{
+  "case_id": "AF-04",
+  "set": "scored",
+  "status": "ok",
+  "exit_code": 2,
+  "command": "codeatlas collect-frozen --case eval/cases/AF-04 --repo-path eval/repos/airflow --store <store>",
+  "codeatlas_sha": "bd137772c1a682c3d917a8dd431364acb67fa4e8",
+  "python": "3.12.12",
+  "os": "Windows-11-10.0.26100-SP0",
+  "policy_file": "eval/policies/airflow.yaml",
+  "policy_sha256": "b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55",
+  "decision_cutoff_utc": "2019-10-22T18:37:22Z",
+  "started_at_utc": "2026-12-02T08:52:08Z",
+  "finished_at_utc": "2026-12-02T08:52:30Z",
+  "wall_ms": 22304,
+  "stage_timings_ms": {
+    "resolve_change": 1,
+    "collect_requirements": 1,
+    "diff": 66,
+    "governance": 1,
+    "code": 12821,
+    "criteria": 0,
+    "semantic": 6408,
+    "freeze": 1,
+    "store": 1418,
+    "evaluate": 7
+  },
+  "bundle_hash": "9e04a6823ea4708a717b6900ce23617233251d588ec99af406f94a80b34ae591",
+  "verdict": {
+    "value": "REVIEW",
+    "ruleset_version": "C1@1-frozen4,C2@1,C3@1-frozen4,C4@1-frozen4,C5@3,C6@1-frozen4,C7@0-stub-frozen4,C8@1-frozen4,C9@3",
+    "verdict_hash": "a4f18ca12a393dce9148ad5796dfef8a240808e5b7c928db424fe6a30e3d4f8a"
+  },
+  "results": [
+    {
+      "case": "C1",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-5714: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C2",
+      "outcome": "SATISFIED",
+      "severity": "none",
+      "required": false,
+      "message": "No governance files were modified by this PR.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C3",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "block",
+      "required": true,
+      "message": "AIRFLOW-5714: historical workflow categories and approval identity are unavailable; status: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C4",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-5714: historical assignee transitions do not establish stable Jira account identities; assignee: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C5",
+      "outcome": "NOT_APPLICABLE",
+      "severity": "none",
+      "required": false,
+      "message": "No CODEOWNERS file at the base commit.",
+      "evidence_ids": [
+        "governance:3cfe4a1c9dc49c91839e9c278b97f9c18033fdf4"
+      ]
+    },
+    {
+      "case": "C6",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-5714: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C7",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "Historical requirement labels are unavailable in the frozen case.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C8",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-5714: historical workflow categories and approval identity are unavailable; priority: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C9",
+      "outcome": "VIOLATED",
+      "severity": "review",
+      "required": false,
+      "message": "2 changed entity(ies) flagged by the advisory traceability heuristic: airflow.jobs.scheduler_job.SchedulerJob.manage_slas (entity not in top-5 semantic candidates …), airflow.jobs.scheduler_job.SchedulerJob.manage_slas (entity not in top-5 semantic candidates …)",
+      "evidence_ids": [
+        "changed:airflow/jobs/scheduler_job.py:503-503:airflow.jobs.scheduler_job.SchedulerJob.manage_slas",
+        "changed:airflow/jobs/scheduler_job.py:505-505:airflow.jobs.scheduler_job.SchedulerJob.manage_slas"
+      ]
+    }
+  ],
+  "evidence": {
+    "cited": [
+      {
+        "evidence_id": "changed:airflow/jobs/scheduler_job.py:503-503:airflow.jobs.scheduler_job.SchedulerJob.manage_slas",
+        "source": "analysis",
+        "source_ref": "diff:airflow/jobs/scheduler_job.py:503-503"
+      },
+      {
+        "evidence_id": "changed:airflow/jobs/scheduler_job.py:505-505:airflow.jobs.scheduler_job.SchedulerJob.manage_slas",
+        "source": "analysis",
+        "source_ref": "diff:airflow/jobs/scheduler_job.py:505-505"
+      },
+      {
+        "evidence_id": "governance:3cfe4a1c9dc49c91839e9c278b97f9c18033fdf4",
+        "source": null,
+        "source_ref": null
+      }
+    ],
+    "change": {
+      "base_sha": "3cfe4a1c9dc49c91839e9c278b97f9c18033fdf4",
+      "head_sha": "0f04be2fc2dc6f756d5b71e68afd12974a5f2d38",
+      "merge_base_sha": "e344f61f6777fa2aa371da48dac79596b93257c1",
+      "pr_number": 6384,
+      "repo": "apache/airflow"
+    },
+    "collected_at": "2019-10-22T18:37:22Z",
+    "codeatlas_version": "0.1.0",
+    "model_ids": [],
+    "extractor_versions": {
+      "calls": "calls@0.3.0",
+      "code": "code@0.1.0",
+      "criteria": "criteria@0.1.0",
+      "github": "0.1.0",
+      "governance": "governance@0.1.0",
+      "jira": "0.1.0",
+      "keys": "keys@0.1.0",
+      "lifecycle": "0.1.0",
+      "semantic": "semantic-run@1"
+    },
+    "effective_policy_hash": "b1fb0daaffd98a2b3a8949fb92f4e537a9b912ffa5bae3177f45d7225e7c85aa",
+    "policy_source": "frozen manifest sha256:f8a605be197e4f889b9c99ab681b0e551c6aa6b6df427acd55a2c355643adec4",
+    "work_items": [
+      {
+        "key": "AIRFLOW-5714",
+        "found_in": "commit",
+        "commit_sha": "0f04be2fc2dc6f756d5b71e68afd12974a5f2d38",
+        "evidence_id": "keys:commit:0f04be2fc2dc6f756d5b71e68afd12974a5f2d38:AIRFLOW-5714"
+      },
+      {
+        "key": "AIRFLOW-5714",
+        "found_in": "commit",
+        "commit_sha": "104927f8291d00749d5db3cb9f1fbc5023e8d15f",
+        "evidence_id": "keys:commit:104927f8291d00749d5db3cb9f1fbc5023e8d15f:AIRFLOW-5714"
+      },
+      {
+        "key": "AIRFLOW-5714",
+        "found_in": "pr_title",
+        "commit_sha": null,
+        "evidence_id": "keys:pr_title:-:AIRFLOW-5714"
+      }
+    ],
+    "changed": [
+      {
+        "entity_id": "airflow.jobs.scheduler_job.SchedulerJob.manage_slas",
+        "change": "modified",
+        "file": "airflow/jobs/scheduler_job.py",
+        "hunk_lines": [
+          503,
+          503
+        ],
+        "commit_shas": [
+          "0f04be2fc2dc6f756d5b71e68afd12974a5f2d38",
+          "104927f8291d00749d5db3cb9f1fbc5023e8d15f"
+        ],
+        "evidence_id": "changed:airflow/jobs/scheduler_job.py:503-503:airflow.jobs.scheduler_job.SchedulerJob.manage_slas"
+      },
+      {
+        "entity_id": "airflow.jobs.scheduler_job.SchedulerJob.manage_slas",
+        "change": "modified",
+        "file": "airflow/jobs/scheduler_job.py",
+        "hunk_lines": [
+          505,
+          505
+        ],
+        "commit_shas": [
+          "0f04be2fc2dc6f756d5b71e68afd12974a5f2d38",
+          "104927f8291d00749d5db3cb9f1fbc5023e8d15f"
+        ],
+        "evidence_id": "changed:airflow/jobs/scheduler_job.py:505-505:airflow.jobs.scheduler_job.SchedulerJob.manage_slas"
+      },
+      {
+        "entity_id": "tests.jobs.test_scheduler_job.TestSchedulerJob",
+        "change": "modified",
+        "file": "tests/jobs/test_scheduler_job.py",
+        "hunk_lines": [
+          1989,
+          2028
+        ],
+        "commit_shas": [
+          "0f04be2fc2dc6f756d5b71e68afd12974a5f2d38",
+          "104927f8291d00749d5db3cb9f1fbc5023e8d15f"
+        ],
+        "evidence_id": "changed:tests/jobs/test_scheduler_job.py:1989-2028:tests.jobs.test_scheduler_job.TestSchedulerJob"
+      }
+    ],
+    "criteria": [],
+    "candidates_top5": [],
+    "semantic_run": null,
+    "frozen_jira_cutoff_keys": [
+      "AIRFLOW-5714"
+    ],
+    "collection_notes": [
+      "AIRFLOW-5714: cutoff text and state are snapshots; lifecycle history is incomplete",
+      "AIRFLOW-5714: semantic ranking unavailable without a historical version identity",
+      "Offline frozen evidence; status and membership depend on recorded sources.",
+      "no CODEOWNERS at base 3cfe4a1c9dc4",
+      "no acceptance criteria found in the linked requirements",
+      "semantic ranker codet5p unavailable: disabled (bm25_only)",
+      "semantic ranker minilm unavailable: disabled (bm25_only)"
+    ]
+  }
+}

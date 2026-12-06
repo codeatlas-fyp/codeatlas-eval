@@ -1,0 +1,29 @@
+case_id,repo,status,verdict,error,error_source
+AF-01,AF,ok,REVIEW,,
+AF-02,AF,failed,,error (ConfigError): Frozen decision review is missing its actor or commit.,src/codeatlas/collect/frozen.py:371
+AF-03,AF,ok,REVIEW,,
+AF-04,AF,ok,REVIEW,,
+AF-05,AF,failed,,error (ConfigError): Frozen decision review is missing its actor or commit.,src/codeatlas/collect/frozen.py:371
+AF-06,AF,ok,REVIEW,,
+AF-07,AF,ok,REVIEW,,
+AF-08,AF,ok,UNKNOWN,,
+AF-R01,AF,failed,,error (ConfigError): Frozen decision review is missing its actor or commit.,src/codeatlas/collect/frozen.py:371
+AF-R02,AF,failed,,error (ConfigError): Frozen decision review is missing its actor or commit.,src/codeatlas/collect/frozen.py:371
+AF-R03,AF,ok,REVIEW,,
+AR-01,AR,ok,REVIEW,,
+AR-02,AR,failed,,error (ConfigError): Frozen requirement links cannot be reproduced from historical sources.,src/codeatlas/collect/frozen.py:425
+AR-03,AR,ok,REVIEW,,
+AR-04,AR,failed,,error (ConfigError): Frozen decision review is missing its actor or commit.,src/codeatlas/collect/frozen.py:371
+AR-05,AR,failed,,error (ConfigError): Frozen decision review is missing its actor or commit.,src/codeatlas/collect/frozen.py:371
+AR-06,AR,failed,,error (ConfigError): Frozen decision review is missing its actor or commit.,src/codeatlas/collect/frozen.py:371
+AR-07,AR,ok,UNKNOWN,,
+AR-08,AR,failed,,error (ConfigError): Frozen decision review is missing its actor or commit.,src/codeatlas/collect/frozen.py:371
+AR-R01,AR,failed,,error (ConfigError): Frozen decision review is missing its actor or commit.,src/codeatlas/collect/frozen.py:371
+SP-01,SP,ok,REVIEW,,
+SP-02,SP,ok,REVIEW,,
+SP-03,SP,ok,REVIEW,,
+SP-04,SP,ok,REVIEW,,
+SP-05,SP,ok,UNKNOWN,,
+SP-06,SP,ok,REVIEW,,
+SP-07,SP,ok,UNKNOWN,,
+SP-08,SP,ok,REVIEW,,

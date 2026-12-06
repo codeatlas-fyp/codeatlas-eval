@@ -1,0 +1,179 @@
+{
+  "case_id": "SP-03",
+  "set": "scored",
+  "status": "ok",
+  "exit_code": 2,
+  "command": "codeatlas collect-frozen --case eval/cases/SP-03 --repo-path eval/repos/spark --store <store>",
+  "codeatlas_sha": "bd137772c1a682c3d917a8dd431364acb67fa4e8",
+  "python": "3.12.12",
+  "os": "Windows-11-10.0.26100-SP0",
+  "policy_file": "eval/policies/spark.yaml",
+  "policy_sha256": "b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55",
+  "decision_cutoff_utc": "2022-06-16T03:14:02Z",
+  "started_at_utc": "2026-12-02T08:54:22Z",
+  "finished_at_utc": "2026-12-02T08:54:37Z",
+  "wall_ms": 14348,
+  "stage_timings_ms": {
+    "resolve_change": 5,
+    "collect_requirements": 0,
+    "diff": 83,
+    "governance": 1,
+    "code": 7148,
+    "criteria": 0,
+    "semantic": 4523,
+    "freeze": 1,
+    "store": 1118,
+    "evaluate": 2
+  },
+  "bundle_hash": "7f08f9c071cfdf6365d74c61e4c8088624a8df7dff3816132535f6ba78ec7b3c",
+  "verdict": {
+    "value": "REVIEW",
+    "ruleset_version": "C1@1-frozen4,C2@1,C3@1-frozen4,C4@1-frozen4,C5@3,C6@1-frozen4,C7@0-stub-frozen4,C8@1-frozen4,C9@3",
+    "verdict_hash": "120d56719c94974b493e7cddc86b929668f1058687708dc4822043d860ae8a54"
+  },
+  "results": [
+    {
+      "case": "C1",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "no work item: no Jira key in the branch, PR or commits",
+      "evidence_ids": []
+    },
+    {
+      "case": "C2",
+      "outcome": "SATISFIED",
+      "severity": "none",
+      "required": false,
+      "message": "No governance files were modified by this PR.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C3",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "block",
+      "required": true,
+      "message": "no work item: no Jira key in the branch, PR or commits",
+      "evidence_ids": []
+    },
+    {
+      "case": "C4",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "no work item: no Jira key in the branch, PR or commits",
+      "evidence_ids": []
+    },
+    {
+      "case": "C5",
+      "outcome": "NOT_APPLICABLE",
+      "severity": "none",
+      "required": false,
+      "message": "No CODEOWNERS file at the base commit.",
+      "evidence_ids": [
+        "governance:9612db3fc9c38204b2bf9f724dedb9ec5f636556"
+      ]
+    },
+    {
+      "case": "C6",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "no work item: no Jira key in the branch, PR or commits",
+      "evidence_ids": []
+    },
+    {
+      "case": "C7",
+      "outcome": "NOT_APPLICABLE",
+      "severity": "review",
+      "required": false,
+      "message": "no requirement asks for test evidence",
+      "evidence_ids": []
+    },
+    {
+      "case": "C8",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "no work item: no Jira key in the branch, PR or commits",
+      "evidence_ids": []
+    },
+    {
+      "case": "C9",
+      "outcome": "VIOLATED",
+      "severity": "review",
+      "required": false,
+      "message": "1 changed entity(ies) flagged by the advisory traceability heuristic: python.pyspark.pandas.namespace.read_csv (all 4 commit(s) had no work-item key…)",
+      "evidence_ids": [
+        "changed:python/pyspark/pandas/namespace.py:275-275:python.pyspark.pandas.namespace.read_csv"
+      ]
+    }
+  ],
+  "evidence": {
+    "cited": [
+      {
+        "evidence_id": "changed:python/pyspark/pandas/namespace.py:275-275:python.pyspark.pandas.namespace.read_csv",
+        "source": "analysis",
+        "source_ref": "diff:python/pyspark/pandas/namespace.py:275-275"
+      },
+      {
+        "evidence_id": "governance:9612db3fc9c38204b2bf9f724dedb9ec5f636556",
+        "source": null,
+        "source_ref": null
+      }
+    ],
+    "change": {
+      "base_sha": "9612db3fc9c38204b2bf9f724dedb9ec5f636556",
+      "head_sha": "905aadc02f932c213a06b35d8fcdf4357e3ba011",
+      "merge_base_sha": "3319361ca67212d2ae373bb46c5b6f2d80d792a4",
+      "pr_number": 34406,
+      "repo": "apache/spark"
+    },
+    "collected_at": "2022-06-16T03:14:02Z",
+    "codeatlas_version": "0.1.0",
+    "model_ids": [],
+    "extractor_versions": {
+      "calls": "calls@0.3.0",
+      "code": "code@0.1.0",
+      "criteria": "criteria@0.1.0",
+      "github": "0.1.0",
+      "governance": "governance@0.1.0",
+      "jira": "0.1.0",
+      "keys": "keys@0.1.0",
+      "lifecycle": "0.1.0",
+      "semantic": "semantic-run@1"
+    },
+    "effective_policy_hash": "b1fb0daaffd98a2b3a8949fb92f4e537a9b912ffa5bae3177f45d7225e7c85aa",
+    "policy_source": "frozen manifest sha256:d0f58f091493aa1bc898e710837066b51a878f9a6218a1028ba770dcb65ebde9",
+    "work_items": [],
+    "changed": [
+      {
+        "entity_id": "python.pyspark.pandas.namespace.read_csv",
+        "change": "modified",
+        "file": "python/pyspark/pandas/namespace.py",
+        "hunk_lines": [
+          275,
+          275
+        ],
+        "commit_shas": [
+          "1ecd94baccf86fafab983dc172893a1c33f2e279",
+          "4d4bd7e75eb71ed28090eadd0dae76eeded68e13",
+          "905aadc02f932c213a06b35d8fcdf4357e3ba011",
+          "e58cbfb9d63a1b83866eae11b105ac1ea8493c74"
+        ],
+        "evidence_id": "changed:python/pyspark/pandas/namespace.py:275-275:python.pyspark.pandas.namespace.read_csv"
+      }
+    ],
+    "criteria": [],
+    "candidates_top5": [],
+    "semantic_run": null,
+    "frozen_jira_cutoff_keys": [],
+    "collection_notes": [
+      "Offline frozen evidence; status and membership depend on recorded sources.",
+      "no CODEOWNERS at base 9612db3fc9c3",
+      "no work-item key found in the branch, PR title, PR body or commits",
+      "semantic ranker codet5p unavailable: disabled (bm25_only)",
+      "semantic ranker minilm unavailable: disabled (bm25_only)"
+    ]
+  }
+}

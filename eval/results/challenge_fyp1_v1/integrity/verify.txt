@@ -1,0 +1,16 @@
+CH-01: OK
+CH-02: OK
+CH-03: OK
+CH-06: OK
+CH-08: OK
+CH-10: OK
+CH-11: OK
+CH-13: OK
+CH-14: OK
+CH-15: OK
+CH-16: OK
+CH-17: OK
+CH-18-R: OK
+
+13 OK, 0 INVALID, 0 with stale labels
+verify exit=0

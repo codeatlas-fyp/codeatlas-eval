@@ -1,0 +1,35 @@
+# exit code 2
+# --- stderr ---
+{"ts": "2026-12-02T20:56:35.167580Z", "level": "INFO", "event": "stage_start", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "resolve_change"}
+{"ts": "2026-12-02T20:56:35.169631Z", "level": "INFO", "event": "stage_end", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "resolve_change", "duration_ms": 1}
+{"ts": "2026-12-02T20:56:35.169631Z", "level": "INFO", "event": "stage_start", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "collect_requirements"}
+{"ts": "2026-12-02T20:56:35.169631Z", "level": "INFO", "event": "stage_end", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "collect_requirements", "duration_ms": 0}
+{"ts": "2026-12-02T20:56:35.169631Z", "level": "INFO", "event": "stage_start", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "diff"}
+{"ts": "2026-12-02T20:56:35.172209Z", "level": "INFO", "event": "stage_end", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "diff", "duration_ms": 2}
+{"ts": "2026-12-02T20:56:35.172209Z", "level": "INFO", "event": "stage_start", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "governance"}
+{"ts": "2026-12-02T20:56:35.172209Z", "level": "INFO", "event": "stage_end", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "governance", "duration_ms": 1}
+{"ts": "2026-12-02T20:56:35.172209Z", "level": "INFO", "event": "stage_start", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "code"}
+{"ts": "2026-12-02T20:56:35.188739Z", "level": "INFO", "event": "stage_end", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "code", "duration_ms": 17}
+{"ts": "2026-12-02T20:56:35.188739Z", "level": "INFO", "event": "stage_start", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "criteria"}
+{"ts": "2026-12-02T20:56:35.188739Z", "level": "INFO", "event": "stage_end", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "criteria", "duration_ms": 0}
+{"ts": "2026-12-02T20:56:35.188739Z", "level": "INFO", "event": "stage_start", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "semantic"}
+{"ts": "2026-12-02T20:56:35.200658Z", "level": "INFO", "event": "stage_end", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "semantic", "duration_ms": 12}
+{"ts": "2026-12-02T20:56:35.200658Z", "level": "INFO", "event": "stage_start", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "freeze"}
+{"ts": "2026-12-02T20:56:35.202364Z", "level": "INFO", "event": "stage_end", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "freeze", "duration_ms": 0}
+{"ts": "2026-12-02T20:56:35.202364Z", "level": "INFO", "event": "stage_start", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "store"}
+{"ts": "2026-12-02T20:56:35.229113Z", "level": "INFO", "event": "stage_end", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "store", "duration_ms": 30}
+{"ts": "2026-12-02T20:56:35.229113Z", "level": "INFO", "event": "stage_start", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "evaluate"}
+{"ts": "2026-12-02T20:56:35.229113Z", "level": "INFO", "event": "stage_end", "run_id": "23588428a707408d81dda99ff93fab65", "stage": "evaluate", "duration_ms": 1}
+
+# --- stdout ---
+bundle  54286ab13428c3797a7ac43d5c5ab6db3dfcac50eae3e6e778c20d6b913c6691
+verdict REVIEW  (verdict_hash 89455056147e2c1496cd80af6fbf14b0384e4746b0854e06625d7b7bcadb4ab4)
+  C1  INSUFFICIENT_EVIDENCE  review SBX-73: the cutoff snapshot does not establish the requirement's complete edit timeline
+  C2  SATISFIED              none   No governance files were modified by this PR.
+  C3  INSUFFICIENT_EVIDENCE  block  SBX-73: historical workflow categories and approval identity are unavailable
+  C4  INSUFFICIENT_EVIDENCE  review SBX-73: historical assignee transitions do not establish stable Jira account identities
+  C5  SATISFIED              none   All owned paths have an owner APPROVED review at head 0750bd0aa045.
+  C6  INSUFFICIENT_EVIDENCE  review SBX-73: the cutoff snapshot does not establish the requirement's complete edit timeline
+  C7  INSUFFICIENT_EVIDENCE  review Historical requirement labels are unavailable in the frozen case.
+  C8  INSUFFICIENT_EVIDENCE  review SBX-73: historical workflow categories and approval identity are unavailable
+  C9  VIOLATED               review 1 changed entity(ies) flagged by the advisory traceability heuristic: loans.Loan.is_overdue (entity not in top-5 semantic candidates �)

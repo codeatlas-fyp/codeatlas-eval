@@ -1,0 +1,6 @@
+reference \ predicted,PASS,FAIL,REVIEW,UNKNOWN,total
+PASS,0,0,8,4,12
+FAIL,0,0,0,0,0
+REVIEW,0,0,6,0,6
+UNKNOWN,0,0,0,0,0
+total,0,0,14,4,18

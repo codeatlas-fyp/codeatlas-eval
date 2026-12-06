@@ -1,0 +1,225 @@
+{
+  "case_id": "AF-03",
+  "set": "scored",
+  "status": "ok",
+  "exit_code": 2,
+  "command": "codeatlas collect-frozen --case eval/cases/AF-03 --repo-path eval/repos/airflow --store <store>",
+  "codeatlas_sha": "bd137772c1a682c3d917a8dd431364acb67fa4e8",
+  "python": "3.12.12",
+  "os": "Windows-11-10.0.26100-SP0",
+  "policy_file": "eval/policies/airflow.yaml",
+  "policy_sha256": "b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55",
+  "decision_cutoff_utc": "2019-12-12T17:16:36Z",
+  "started_at_utc": "2026-12-02T08:51:51Z",
+  "finished_at_utc": "2026-12-02T08:52:08Z",
+  "wall_ms": 17130,
+  "stage_timings_ms": {
+    "resolve_change": 1,
+    "collect_requirements": 1,
+    "diff": 63,
+    "governance": 1,
+    "code": 10158,
+    "criteria": 0,
+    "semantic": 3992,
+    "freeze": 1,
+    "store": 1419,
+    "evaluate": 13
+  },
+  "bundle_hash": "e9d75eed53b3d1b812368dd23d110c5dadcabddb156f7c76586ea8d2e138a712",
+  "verdict": {
+    "value": "REVIEW",
+    "ruleset_version": "C1@1-frozen4,C2@1,C3@1-frozen4,C4@1-frozen4,C5@3,C6@1-frozen4,C7@0-stub-frozen4,C8@1-frozen4,C9@3",
+    "verdict_hash": "a16fe0822134acc09bea8c312dbeb4b74e6e1b94224da70bf2cb234b5f111b4c"
+  },
+  "results": [
+    {
+      "case": "C1",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-5744: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C2",
+      "outcome": "SATISFIED",
+      "severity": "none",
+      "required": false,
+      "message": "No governance files were modified by this PR.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C3",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "block",
+      "required": true,
+      "message": "AIRFLOW-5744: historical workflow categories and approval identity are unavailable; status: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C4",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-5744: historical assignee transitions do not establish stable Jira account identities; assignee: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C5",
+      "outcome": "NOT_APPLICABLE",
+      "severity": "none",
+      "required": false,
+      "message": "No CODEOWNERS file at the base commit.",
+      "evidence_ids": [
+        "governance:0f9983f472025621a09fe69a5fcb458663c05847"
+      ]
+    },
+    {
+      "case": "C6",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-5744: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C7",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "Historical requirement labels are unavailable in the frozen case.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C8",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-5744: historical workflow categories and approval identity are unavailable; priority: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C9",
+      "outcome": "VIOLATED",
+      "severity": "review",
+      "required": false,
+      "message": "2 changed entity(ies) flagged by the advisory traceability heuristic: airflow.contrib.hooks.spark_submit_hook.SparkSubmitHook._build_spark_submit_command (entity not in top-5 semantic candidates …), airflow.contrib.hooks.spark_submit_hook.SparkSubmitHook._build_spark_submit_command (entity not in top-5 semantic candidates …)",
+      "evidence_ids": [
+        "changed:airflow/contrib/hooks/spark_submit_hook.py:230-230:airflow.contrib.hooks.spark_submit_hook.SparkSubmitHook._build_spark_submit_command",
+        "changed:airflow/contrib/hooks/spark_submit_hook.py:239-240:airflow.contrib.hooks.spark_submit_hook.SparkSubmitHook._build_spark_submit_command"
+      ]
+    }
+  ],
+  "evidence": {
+    "cited": [
+      {
+        "evidence_id": "changed:airflow/contrib/hooks/spark_submit_hook.py:230-230:airflow.contrib.hooks.spark_submit_hook.SparkSubmitHook._build_spark_submit_command",
+        "source": "analysis",
+        "source_ref": "diff:airflow/contrib/hooks/spark_submit_hook.py:230-230"
+      },
+      {
+        "evidence_id": "changed:airflow/contrib/hooks/spark_submit_hook.py:239-240:airflow.contrib.hooks.spark_submit_hook.SparkSubmitHook._build_spark_submit_command",
+        "source": "analysis",
+        "source_ref": "diff:airflow/contrib/hooks/spark_submit_hook.py:239-240"
+      },
+      {
+        "evidence_id": "governance:0f9983f472025621a09fe69a5fcb458663c05847",
+        "source": null,
+        "source_ref": null
+      }
+    ],
+    "change": {
+      "base_sha": "0f9983f472025621a09fe69a5fcb458663c05847",
+      "head_sha": "14b3e52ce08c79ee9a5b7ee383b5263a61497edb",
+      "merge_base_sha": "6882d355b91a47a5d3190102914e40b784c04c29",
+      "pr_number": 6796,
+      "repo": "apache/airflow"
+    },
+    "collected_at": "2019-12-12T17:16:36Z",
+    "codeatlas_version": "0.1.0",
+    "model_ids": [],
+    "extractor_versions": {
+      "calls": "calls@0.3.0",
+      "code": "code@0.1.0",
+      "criteria": "criteria@0.1.0",
+      "github": "0.1.0",
+      "governance": "governance@0.1.0",
+      "jira": "0.1.0",
+      "keys": "keys@0.1.0",
+      "lifecycle": "0.1.0",
+      "semantic": "semantic-run@1"
+    },
+    "effective_policy_hash": "b1fb0daaffd98a2b3a8949fb92f4e537a9b912ffa5bae3177f45d7225e7c85aa",
+    "policy_source": "frozen manifest sha256:d06596227d5ab30184b39111232358466b736b36ab6109422e1f5ba995054ed9",
+    "work_items": [
+      {
+        "key": "AIRFLOW-5744",
+        "found_in": "commit",
+        "commit_sha": "14b3e52ce08c79ee9a5b7ee383b5263a61497edb",
+        "evidence_id": "keys:commit:14b3e52ce08c79ee9a5b7ee383b5263a61497edb:AIRFLOW-5744"
+      },
+      {
+        "key": "AIRFLOW-5744",
+        "found_in": "pr_title",
+        "commit_sha": null,
+        "evidence_id": "keys:pr_title:-:AIRFLOW-5744"
+      }
+    ],
+    "changed": [
+      {
+        "entity_id": "airflow.contrib.hooks.spark_submit_hook.SparkSubmitHook._build_spark_submit_command",
+        "change": "modified",
+        "file": "airflow/contrib/hooks/spark_submit_hook.py",
+        "hunk_lines": [
+          230,
+          230
+        ],
+        "commit_shas": [
+          "14b3e52ce08c79ee9a5b7ee383b5263a61497edb"
+        ],
+        "evidence_id": "changed:airflow/contrib/hooks/spark_submit_hook.py:230-230:airflow.contrib.hooks.spark_submit_hook.SparkSubmitHook._build_spark_submit_command"
+      },
+      {
+        "entity_id": "airflow.contrib.hooks.spark_submit_hook.SparkSubmitHook._build_spark_submit_command",
+        "change": "modified",
+        "file": "airflow/contrib/hooks/spark_submit_hook.py",
+        "hunk_lines": [
+          239,
+          240
+        ],
+        "commit_shas": [
+          "14b3e52ce08c79ee9a5b7ee383b5263a61497edb"
+        ],
+        "evidence_id": "changed:airflow/contrib/hooks/spark_submit_hook.py:239-240:airflow.contrib.hooks.spark_submit_hook.SparkSubmitHook._build_spark_submit_command"
+      },
+      {
+        "entity_id": "tests.contrib.hooks.test_spark_submit_hook.TestSparkSubmitHook.test_resolve_spark_submit_env_vars_yarn",
+        "change": "modified",
+        "file": "tests/contrib/hooks/test_spark_submit_hook.py",
+        "hunk_lines": [
+          492,
+          492
+        ],
+        "commit_shas": [
+          "14b3e52ce08c79ee9a5b7ee383b5263a61497edb"
+        ],
+        "evidence_id": "changed:tests/contrib/hooks/test_spark_submit_hook.py:492-492:tests.contrib.hooks.test_spark_submit_hook.TestSparkSubmitHook.test_resolve_spark_submit_env_vars_yarn"
+      }
+    ],
+    "criteria": [],
+    "candidates_top5": [],
+    "semantic_run": null,
+    "frozen_jira_cutoff_keys": [
+      "AIRFLOW-5744"
+    ],
+    "collection_notes": [
+      "AIRFLOW-5744: cutoff text and state are snapshots; lifecycle history is incomplete",
+      "AIRFLOW-5744: semantic ranking unavailable without a historical version identity",
+      "Offline frozen evidence; status and membership depend on recorded sources.",
+      "no CODEOWNERS at base 0f9983f47202",
+      "no acceptance criteria found in the linked requirements",
+      "semantic ranker codet5p unavailable: disabled (bm25_only)",
+      "semantic ranker minilm unavailable: disabled (bm25_only)"
+    ]
+  }
+}

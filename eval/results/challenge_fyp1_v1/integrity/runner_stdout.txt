@@ -1,0 +1,14 @@
+CH-01   ok     REVIEW  1354 ms
+CH-02   ok     FAIL  1206 ms
+CH-03   ok     FAIL  1080 ms
+CH-06   ok     REVIEW  1100 ms
+CH-08   ok     REVIEW  1075 ms
+CH-10   ok     REVIEW  1098 ms
+CH-11   ok     REVIEW  1119 ms
+CH-13   ok     REVIEW  1117 ms
+CH-14   ok     REVIEW  1128 ms
+CH-15   ok     REVIEW  1149 ms
+CH-16   ok     REVIEW  1106 ms
+CH-17   ok     REVIEW  1090 ms
+CH-18-R ok     REVIEW  1064 ms
+exit=0

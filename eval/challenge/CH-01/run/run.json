@@ -1,0 +1,211 @@
+{
+  "case_id": "CH-01",
+  "set": "scored",
+  "status": "ok",
+  "exit_code": 2,
+  "command": "codeatlas collect-frozen --case eval/challenge/CH-01 --repo-path eval/repos/sandbox --store <store>",
+  "codeatlas_sha": "aefd533ab3f4b5881516304301ba85ac2a6716f2",
+  "python": "3.12.12",
+  "os": "Windows-11-10.0.26100-SP0",
+  "policy_file": "eval/policies/sandbox.yaml",
+  "policy_sha256": "8aa9103e367aea6d5b8b0552f5c0f2a686fe87a88ee6ea07c6167e6375feec1b",
+  "decision_cutoff_utc": "2026-12-01T16:35:20Z",
+  "started_at_utc": "2026-12-02T20:56:30Z",
+  "finished_at_utc": "2026-12-02T20:56:31Z",
+  "wall_ms": 1354,
+  "stage_timings_ms": {
+    "resolve_change": 1,
+    "collect_requirements": 1,
+    "diff": 12,
+    "governance": 1,
+    "code": 72,
+    "criteria": 0,
+    "semantic": 14,
+    "freeze": 0,
+    "store": 26,
+    "evaluate": 1
+  },
+  "bundle_hash": "f2073cb8c5e199cefd904d7589cec9245a60148d019ff54b58944bb1e9d8f70a",
+  "verdict": {
+    "value": "REVIEW",
+    "ruleset_version": "C1@1-frozen4,C2@1,C3@1-frozen4,C4@1-frozen4,C5@3,C6@1-frozen4,C7@0-stub-frozen4,C8@1-frozen4,C9@4",
+    "verdict_hash": "5229e961e34675bce356c68a0c39e8dc6889110a38acc30b2f00992f98e43ce3"
+  },
+  "results": [
+    {
+      "case": "C1",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "SBX-64: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C2",
+      "outcome": "SATISFIED",
+      "severity": "none",
+      "required": false,
+      "message": "No governance files were modified by this PR.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C3",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "block",
+      "required": true,
+      "message": "SBX-64: historical workflow categories and approval identity are unavailable",
+      "evidence_ids": []
+    },
+    {
+      "case": "C4",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "SBX-64: historical assignee transitions do not establish stable Jira account identities",
+      "evidence_ids": []
+    },
+    {
+      "case": "C5",
+      "outcome": "SATISFIED",
+      "severity": "none",
+      "required": false,
+      "message": "All owned paths have an owner APPROVED review at head 6c5b7f44e18b.",
+      "evidence_ids": [
+        "github:review:7:6134822887",
+        "github:review:7:6135293404"
+      ]
+    },
+    {
+      "case": "C6",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "SBX-64: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C7",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "Historical requirement labels are unavailable in the frozen case.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C8",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "SBX-64: historical workflow categories and approval identity are unavailable",
+      "evidence_ids": []
+    },
+    {
+      "case": "C9",
+      "outcome": "VIOLATED",
+      "severity": "review",
+      "required": false,
+      "message": "1 changed entity(ies) flagged by the advisory traceability heuristic: loans.Loan.days_overdue (entity not in top-5 semantic candidates …)",
+      "evidence_ids": [
+        "changed:loans.py:32-33:loans.Loan.days_overdue"
+      ]
+    }
+  ],
+  "evidence": {
+    "cited": [
+      {
+        "evidence_id": "changed:loans.py:32-33:loans.Loan.days_overdue",
+        "source": "analysis",
+        "source_ref": "diff:loans.py:32-33"
+      },
+      {
+        "evidence_id": "github:review:7:6134822887",
+        "source": "github",
+        "source_ref": "https://github.com/codeatlas-fyp/codeatlas-sandbox/pull/7#pullrequestreview-6134822887"
+      },
+      {
+        "evidence_id": "github:review:7:6135293404",
+        "source": "github",
+        "source_ref": "https://github.com/codeatlas-fyp/codeatlas-sandbox/pull/7#pullrequestreview-6135293404"
+      }
+    ],
+    "change": {
+      "base_sha": "4ce4c7b9bf02d066dd2cc3f2849cc169384af808",
+      "head_sha": "6c5b7f44e18b2acf2d811ac56898f86780369b38",
+      "merge_base_sha": "070cc54a9c5bbf83423afbe9ac1c2ce12e87c76c",
+      "pr_number": 7,
+      "repo": "codeatlas-fyp/codeatlas-sandbox"
+    },
+    "collected_at": "2026-12-01T16:35:20Z",
+    "codeatlas_version": "0.1.0",
+    "model_ids": [],
+    "extractor_versions": {
+      "calls": "calls@0.3.0",
+      "code": "code@0.1.0",
+      "criteria": "criteria@0.1.0",
+      "github": "0.1.0",
+      "governance": "governance@0.1.0",
+      "jira": "0.1.0",
+      "keys": "keys@0.1.0",
+      "lifecycle": "0.1.0",
+      "semantic": "semantic-run@1"
+    },
+    "effective_policy_hash": "ea1e61a0af49b9d88b423fc1b011f1f63e3447858c0d3e05726b8b57641bc49f",
+    "policy_source": "frozen manifest sha256:9e0d175940c2ede5cede362cae215f376c7d745535ddf0f111e2922e17c2a4e1",
+    "work_items": [
+      {
+        "key": "SBX-64",
+        "found_in": "branch",
+        "commit_sha": null,
+        "evidence_id": "keys:branch:-:SBX-64"
+      },
+      {
+        "key": "SBX-64",
+        "found_in": "commit",
+        "commit_sha": "32dbbb23f66e1be2471f0b4a51d4f45fbf21df37",
+        "evidence_id": "keys:commit:32dbbb23f66e1be2471f0b4a51d4f45fbf21df37:SBX-64"
+      },
+      {
+        "key": "SBX-64",
+        "found_in": "commit",
+        "commit_sha": "6c5b7f44e18b2acf2d811ac56898f86780369b38",
+        "evidence_id": "keys:commit:6c5b7f44e18b2acf2d811ac56898f86780369b38:SBX-64"
+      },
+      {
+        "key": "SBX-64",
+        "found_in": "pr_title",
+        "commit_sha": null,
+        "evidence_id": "keys:pr_title:-:SBX-64"
+      }
+    ],
+    "changed": [
+      {
+        "entity_id": "loans.Loan.days_overdue",
+        "change": "modified",
+        "file": "loans.py",
+        "hunk_lines": [
+          32,
+          33
+        ],
+        "commit_shas": [
+          "32dbbb23f66e1be2471f0b4a51d4f45fbf21df37",
+          "6c5b7f44e18b2acf2d811ac56898f86780369b38"
+        ],
+        "evidence_id": "changed:loans.py:32-33:loans.Loan.days_overdue"
+      }
+    ],
+    "criteria": [],
+    "candidates_top5": [],
+    "semantic_run": null,
+    "frozen_jira_cutoff_keys": [
+      "SBX-64"
+    ],
+    "collection_notes": [
+      "Offline frozen evidence; status and membership depend on recorded sources.",
+      "SBX-64: cutoff text and state are snapshots; lifecycle history is incomplete",
+      "SBX-64: semantic ranking unavailable without a historical version identity",
+      "no acceptance criteria found in the linked requirements",
+      "semantic ranker codet5p unavailable: disabled (bm25_only)",
+      "semantic ranker minilm unavailable: disabled (bm25_only)"
+    ]
+  }
+}

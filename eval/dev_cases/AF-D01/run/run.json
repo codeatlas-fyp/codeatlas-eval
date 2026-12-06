@@ -1,0 +1,234 @@
+{
+  "case_id": "AF-D01",
+  "set": "dev",
+  "status": "ok",
+  "exit_code": 2,
+  "command": "codeatlas collect-frozen --case eval/dev_cases/AF-D01 --repo-path eval/repos/airflow --store <store>",
+  "codeatlas_sha": "bd137772c1a682c3d917a8dd431364acb67fa4e8",
+  "python": "3.12.12",
+  "os": "Windows-11-10.0.26100-SP0",
+  "policy_file": "eval/policies/airflow.yaml",
+  "policy_sha256": "b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55",
+  "decision_cutoff_utc": "2019-11-23T16:35:15Z",
+  "started_at_utc": "2026-12-02T08:55:41Z",
+  "finished_at_utc": "2026-12-02T08:55:56Z",
+  "wall_ms": 14299,
+  "stage_timings_ms": {
+    "resolve_change": 1,
+    "collect_requirements": 0,
+    "diff": 33,
+    "governance": 1,
+    "code": 8168,
+    "criteria": 0,
+    "semantic": 3627,
+    "freeze": 1,
+    "store": 1111,
+    "evaluate": 5
+  },
+  "bundle_hash": "717a55f4e69c5c4401f055bec86ed5968f5145cb92151511c09447fa3606c18b",
+  "verdict": {
+    "value": "REVIEW",
+    "ruleset_version": "C1@1-frozen4,C2@1,C3@1-frozen4,C4@1-frozen4,C5@3,C6@1-frozen4,C7@0-stub-frozen4,C8@1-frozen4,C9@3",
+    "verdict_hash": "3e78ac417a32a27d20fb700955cb7eb5b1b76637db3cfe1707e43809650f4908"
+  },
+  "results": [
+    {
+      "case": "C1",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-6020: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C2",
+      "outcome": "SATISFIED",
+      "severity": "none",
+      "required": false,
+      "message": "No governance files were modified by this PR.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C3",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "block",
+      "required": true,
+      "message": "AIRFLOW-6020: historical workflow categories and approval identity are unavailable; status: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C4",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-6020: historical assignee transitions do not establish stable Jira account identities; assignee: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C5",
+      "outcome": "NOT_APPLICABLE",
+      "severity": "none",
+      "required": false,
+      "message": "No CODEOWNERS file at the base commit.",
+      "evidence_ids": [
+        "governance:391dc97b92665c776bbff47d691a2410f5ad2c57"
+      ]
+    },
+    {
+      "case": "C6",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-6020: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C7",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "Historical requirement labels are unavailable in the frozen case.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C8",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-6020: historical workflow categories and approval identity are unavailable; priority: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C9",
+      "outcome": "VIOLATED",
+      "severity": "review",
+      "required": false,
+      "message": "2 changed entity(ies) flagged by the advisory traceability heuristic: airflow.executors.kubernetes_executor.KubernetesJobWatcher._run (entity not in top-5 semantic candidates …), airflow.executors.kubernetes_executor.KubernetesExecutor.clear_not_launched_queued_tasks (entity not in top-5 semantic candidates …)",
+      "evidence_ids": [
+        "changed:airflow/executors/kubernetes_executor.py:277-277:airflow.executors.kubernetes_executor.KubernetesJobWatcher._run",
+        "changed:airflow/executors/kubernetes_executor.py:655-655:airflow.executors.kubernetes_executor.KubernetesExecutor.clear_not_launched_queued_tasks"
+      ]
+    }
+  ],
+  "evidence": {
+    "cited": [
+      {
+        "evidence_id": "changed:airflow/executors/kubernetes_executor.py:277-277:airflow.executors.kubernetes_executor.KubernetesJobWatcher._run",
+        "source": "analysis",
+        "source_ref": "diff:airflow/executors/kubernetes_executor.py:277-277"
+      },
+      {
+        "evidence_id": "changed:airflow/executors/kubernetes_executor.py:655-655:airflow.executors.kubernetes_executor.KubernetesExecutor.clear_not_launched_queued_tasks",
+        "source": "analysis",
+        "source_ref": "diff:airflow/executors/kubernetes_executor.py:655-655"
+      },
+      {
+        "evidence_id": "governance:391dc97b92665c776bbff47d691a2410f5ad2c57",
+        "source": null,
+        "source_ref": null
+      }
+    ],
+    "change": {
+      "base_sha": "391dc97b92665c776bbff47d691a2410f5ad2c57",
+      "head_sha": "aaee331b894f5f7221748db5caf364841e5e18d3",
+      "merge_base_sha": "39e2e70695a24e29f0000fad6c3629be81adacd2",
+      "pr_number": 6614,
+      "repo": "apache/airflow"
+    },
+    "collected_at": "2019-11-23T16:35:15Z",
+    "codeatlas_version": "0.1.0",
+    "model_ids": [],
+    "extractor_versions": {
+      "calls": "calls@0.3.0",
+      "code": "code@0.1.0",
+      "criteria": "criteria@0.1.0",
+      "github": "0.1.0",
+      "governance": "governance@0.1.0",
+      "jira": "0.1.0",
+      "keys": "keys@0.1.0",
+      "lifecycle": "0.1.0",
+      "semantic": "semantic-run@1"
+    },
+    "effective_policy_hash": "b1fb0daaffd98a2b3a8949fb92f4e537a9b912ffa5bae3177f45d7225e7c85aa",
+    "policy_source": "frozen manifest sha256:0fdec861c46b902a4e8b800a4874b13b31f1cfb1242e8330600124c13f3a778b",
+    "work_items": [
+      {
+        "key": "AIRFLOW-6020",
+        "found_in": "branch",
+        "commit_sha": null,
+        "evidence_id": "keys:branch:-:AIRFLOW-6020"
+      },
+      {
+        "key": "AIRFLOW-6020",
+        "found_in": "commit",
+        "commit_sha": "4aec00d0bc534bbb1ab6870e5eeb93f18bbfa773",
+        "evidence_id": "keys:commit:4aec00d0bc534bbb1ab6870e5eeb93f18bbfa773:AIRFLOW-6020"
+      },
+      {
+        "key": "AIRFLOW-6020",
+        "found_in": "commit",
+        "commit_sha": "69bd7b50a78a19c861956291d1c69871685ee180",
+        "evidence_id": "keys:commit:69bd7b50a78a19c861956291d1c69871685ee180:AIRFLOW-6020"
+      },
+      {
+        "key": "AIRFLOW-6020",
+        "found_in": "commit",
+        "commit_sha": "aaee331b894f5f7221748db5caf364841e5e18d3",
+        "evidence_id": "keys:commit:aaee331b894f5f7221748db5caf364841e5e18d3:AIRFLOW-6020"
+      },
+      {
+        "key": "AIRFLOW-6020",
+        "found_in": "pr_title",
+        "commit_sha": null,
+        "evidence_id": "keys:pr_title:-:AIRFLOW-6020"
+      }
+    ],
+    "changed": [
+      {
+        "entity_id": "airflow.executors.kubernetes_executor.KubernetesJobWatcher._run",
+        "change": "modified",
+        "file": "airflow/executors/kubernetes_executor.py",
+        "hunk_lines": [
+          277,
+          277
+        ],
+        "commit_shas": [
+          "4aec00d0bc534bbb1ab6870e5eeb93f18bbfa773",
+          "69bd7b50a78a19c861956291d1c69871685ee180",
+          "aaee331b894f5f7221748db5caf364841e5e18d3"
+        ],
+        "evidence_id": "changed:airflow/executors/kubernetes_executor.py:277-277:airflow.executors.kubernetes_executor.KubernetesJobWatcher._run"
+      },
+      {
+        "entity_id": "airflow.executors.kubernetes_executor.KubernetesExecutor.clear_not_launched_queued_tasks",
+        "change": "modified",
+        "file": "airflow/executors/kubernetes_executor.py",
+        "hunk_lines": [
+          655,
+          655
+        ],
+        "commit_shas": [
+          "4aec00d0bc534bbb1ab6870e5eeb93f18bbfa773",
+          "69bd7b50a78a19c861956291d1c69871685ee180",
+          "aaee331b894f5f7221748db5caf364841e5e18d3"
+        ],
+        "evidence_id": "changed:airflow/executors/kubernetes_executor.py:655-655:airflow.executors.kubernetes_executor.KubernetesExecutor.clear_not_launched_queued_tasks"
+      }
+    ],
+    "criteria": [],
+    "candidates_top5": [],
+    "semantic_run": null,
+    "frozen_jira_cutoff_keys": [
+      "AIRFLOW-6020"
+    ],
+    "collection_notes": [
+      "AIRFLOW-6020: cutoff text and state are snapshots; lifecycle history is incomplete",
+      "AIRFLOW-6020: semantic ranking unavailable without a historical version identity",
+      "Offline frozen evidence; status and membership depend on recorded sources.",
+      "no CODEOWNERS at base 391dc97b9266",
+      "no acceptance criteria found in the linked requirements",
+      "semantic ranker codet5p unavailable: disabled (bm25_only)",
+      "semantic ranker minilm unavailable: disabled (bm25_only)"
+    ]
+  }
+}

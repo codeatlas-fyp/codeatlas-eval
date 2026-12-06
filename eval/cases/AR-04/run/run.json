@@ -1,0 +1,19 @@
+{
+  "case_id": "AR-04",
+  "set": "scored",
+  "status": "failed",
+  "exit_code": 4,
+  "command": "codeatlas collect-frozen --case eval/cases/AR-04 --repo-path eval/repos/arrow --store <store>",
+  "codeatlas_sha": "bd137772c1a682c3d917a8dd431364acb67fa4e8",
+  "python": "3.12.12",
+  "os": "Windows-11-10.0.26100-SP0",
+  "policy_file": "eval/policies/arrow.yaml",
+  "policy_sha256": "b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55",
+  "decision_cutoff_utc": "2022-04-13T13:25:19Z",
+  "started_at_utc": "2026-12-02T08:53:39Z",
+  "finished_at_utc": "2026-12-02T08:53:40Z",
+  "wall_ms": 1105,
+  "stage_timings_ms": {},
+  "error": "error (ConfigError): Frozen decision review is missing its actor or commit.",
+  "error_source": "src/codeatlas/collect/frozen.py:371"
+}

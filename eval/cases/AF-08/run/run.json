@@ -1,0 +1,355 @@
+{
+  "case_id": "AF-08",
+  "set": "scored",
+  "status": "ok",
+  "exit_code": 2,
+  "command": "codeatlas collect-frozen --case eval/cases/AF-08 --repo-path eval/repos/airflow --store <store>",
+  "codeatlas_sha": "bd137772c1a682c3d917a8dd431364acb67fa4e8",
+  "python": "3.12.12",
+  "os": "Windows-11-10.0.26100-SP0",
+  "policy_file": "eval/policies/airflow.yaml",
+  "policy_sha256": "b4bf5557a5562e42cad25f8f8bae25ef09f13b159cdfc62d6a1b0e762ffddb55",
+  "decision_cutoff_utc": "2019-12-22T11:48:29Z",
+  "started_at_utc": "2026-12-02T08:52:59Z",
+  "finished_at_utc": "2026-12-02T08:53:11Z",
+  "wall_ms": 12085,
+  "stage_timings_ms": {
+    "resolve_change": 0,
+    "collect_requirements": 0,
+    "diff": 37,
+    "governance": 1,
+    "code": 6537,
+    "criteria": 0,
+    "semantic": 3293,
+    "freeze": 1,
+    "store": 970,
+    "evaluate": 4
+  },
+  "bundle_hash": "a9fadadc63aecb6961918c650a8584bc7ec87e5944601aea6c9b1ef0dffb09b1",
+  "verdict": {
+    "value": "UNKNOWN",
+    "ruleset_version": "C1@1-frozen4,C2@1,C3@1-frozen4,C4@1-frozen4,C5@3,C6@1-frozen4,C7@0-stub-frozen4,C8@1-frozen4,C9@3",
+    "verdict_hash": "ade34c0ae496e39dd5090d4f2e114fcb67038c74a2c27e80d3923ba5e976bd03"
+  },
+  "results": [
+    {
+      "case": "C1",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-6316: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C2",
+      "outcome": "SATISFIED",
+      "severity": "none",
+      "required": false,
+      "message": "No governance files were modified by this PR.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C3",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "block",
+      "required": true,
+      "message": "AIRFLOW-6316: historical workflow categories and approval identity are unavailable; status: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C4",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-6316: historical assignee transitions do not establish stable Jira account identities; assignee: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C5",
+      "outcome": "NOT_APPLICABLE",
+      "severity": "none",
+      "required": false,
+      "message": "No CODEOWNERS file at the base commit.",
+      "evidence_ids": [
+        "governance:a6bc4165ff3d3588ec5dc802f411e071adf80cb3"
+      ]
+    },
+    {
+      "case": "C6",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-6316: the cutoff snapshot does not establish the requirement's complete edit timeline",
+      "evidence_ids": []
+    },
+    {
+      "case": "C7",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "Historical requirement labels are unavailable in the frozen case.",
+      "evidence_ids": []
+    },
+    {
+      "case": "C8",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "severity": "review",
+      "required": true,
+      "message": "AIRFLOW-6316: historical workflow categories and approval identity are unavailable; priority: source apache_mail_archive carries no history of this field; not taken from the issue as fetched",
+      "evidence_ids": []
+    },
+    {
+      "case": "C9",
+      "outcome": "NOT_APPLICABLE",
+      "severity": "none",
+      "required": false,
+      "message": "No non-test code entities changed in this PR.",
+      "evidence_ids": []
+    }
+  ],
+  "evidence": {
+    "cited": [
+      {
+        "evidence_id": "governance:a6bc4165ff3d3588ec5dc802f411e071adf80cb3",
+        "source": null,
+        "source_ref": null
+      }
+    ],
+    "change": {
+      "base_sha": "a6bc4165ff3d3588ec5dc802f411e071adf80cb3",
+      "head_sha": "38194ee1622f83f4d879b9669e7b601055bcd507",
+      "merge_base_sha": "65ef8f3f810d90efa1d868f0bda460c0d13321f2",
+      "pr_number": 6868,
+      "repo": "apache/airflow"
+    },
+    "collected_at": "2019-12-22T11:48:29Z",
+    "codeatlas_version": "0.1.0",
+    "model_ids": [],
+    "extractor_versions": {
+      "calls": "calls@0.3.0",
+      "code": "code@0.1.0",
+      "criteria": "criteria@0.1.0",
+      "github": "0.1.0",
+      "governance": "governance@0.1.0",
+      "jira": "0.1.0",
+      "keys": "keys@0.1.0",
+      "lifecycle": "0.1.0",
+      "semantic": "semantic-run@1"
+    },
+    "effective_policy_hash": "b1fb0daaffd98a2b3a8949fb92f4e537a9b912ffa5bae3177f45d7225e7c85aa",
+    "policy_source": "frozen manifest sha256:66fce2220a94ba99752e0dd866f17acefedbe2ebce4178748d84be98eaab3ade",
+    "work_items": [
+      {
+        "key": "AIRFLOW-6316",
+        "found_in": "commit",
+        "commit_sha": "38194ee1622f83f4d879b9669e7b601055bcd507",
+        "evidence_id": "keys:commit:38194ee1622f83f4d879b9669e7b601055bcd507:AIRFLOW-6316"
+      },
+      {
+        "key": "AIRFLOW-6316",
+        "found_in": "pr_title",
+        "commit_sha": null,
+        "evidence_id": "keys:pr_title:-:AIRFLOW-6316"
+      }
+    ],
+    "changed": [
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/example_dags/tutorial.py",
+        "hunk_lines": [
+          101,
+          101
+        ],
+        "commit_shas": [
+          "38194ee1622f83f4d879b9669e7b601055bcd507"
+        ],
+        "evidence_id": "changed:airflow/example_dags/tutorial.py:101-101:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/example_dags/tutorial.py",
+        "hunk_lines": [
+          103,
+          103
+        ],
+        "commit_shas": [
+          "38194ee1622f83f4d879b9669e7b601055bcd507"
+        ],
+        "evidence_id": "changed:airflow/example_dags/tutorial.py:103-103:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/example_dags/tutorial.py",
+        "hunk_lines": [
+          119,
+          119
+        ],
+        "commit_shas": [
+          "38194ee1622f83f4d879b9669e7b601055bcd507"
+        ],
+        "evidence_id": "changed:airflow/example_dags/tutorial.py:119-119:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/example_dags/tutorial.py",
+        "hunk_lines": [
+          122,
+          122
+        ],
+        "commit_shas": [
+          "38194ee1622f83f4d879b9669e7b601055bcd507"
+        ],
+        "evidence_id": "changed:airflow/example_dags/tutorial.py:122-122:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/example_dags/tutorial.py",
+        "hunk_lines": [
+          25,
+          25
+        ],
+        "commit_shas": [
+          "38194ee1622f83f4d879b9669e7b601055bcd507"
+        ],
+        "evidence_id": "changed:airflow/example_dags/tutorial.py:25-25:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/example_dags/tutorial.py",
+        "hunk_lines": [
+          29,
+          30
+        ],
+        "commit_shas": [
+          "38194ee1622f83f4d879b9669e7b601055bcd507"
+        ],
+        "evidence_id": "changed:airflow/example_dags/tutorial.py:29-30:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/example_dags/tutorial.py",
+        "hunk_lines": [
+          32,
+          32
+        ],
+        "commit_shas": [
+          "38194ee1622f83f4d879b9669e7b601055bcd507"
+        ],
+        "evidence_id": "changed:airflow/example_dags/tutorial.py:32-32:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/example_dags/tutorial.py",
+        "hunk_lines": [
+          35,
+          37
+        ],
+        "commit_shas": [
+          "38194ee1622f83f4d879b9669e7b601055bcd507"
+        ],
+        "evidence_id": "changed:airflow/example_dags/tutorial.py:35-37:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/example_dags/tutorial.py",
+        "hunk_lines": [
+          63,
+          63
+        ],
+        "commit_shas": [
+          "38194ee1622f83f4d879b9669e7b601055bcd507"
+        ],
+        "evidence_id": "changed:airflow/example_dags/tutorial.py:63-63:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/example_dags/tutorial.py",
+        "hunk_lines": [
+          65,
+          65
+        ],
+        "commit_shas": [
+          "38194ee1622f83f4d879b9669e7b601055bcd507"
+        ],
+        "evidence_id": "changed:airflow/example_dags/tutorial.py:65-65:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/example_dags/tutorial.py",
+        "hunk_lines": [
+          72,
+          72
+        ],
+        "commit_shas": [
+          "38194ee1622f83f4d879b9669e7b601055bcd507"
+        ],
+        "evidence_id": "changed:airflow/example_dags/tutorial.py:72-72:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/example_dags/tutorial.py",
+        "hunk_lines": [
+          75,
+          75
+        ],
+        "commit_shas": [
+          "38194ee1622f83f4d879b9669e7b601055bcd507"
+        ],
+        "evidence_id": "changed:airflow/example_dags/tutorial.py:75-75:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "airflow/example_dags/tutorial.py",
+        "hunk_lines": [
+          82,
+          92
+        ],
+        "commit_shas": [
+          "38194ee1622f83f4d879b9669e7b601055bcd507"
+        ],
+        "evidence_id": "changed:airflow/example_dags/tutorial.py:82-92:unresolved"
+      },
+      {
+        "entity_id": null,
+        "change": "unresolved",
+        "file": "docs/conf.py",
+        "hunk_lines": [
+          130,
+          131
+        ],
+        "commit_shas": [
+          "38194ee1622f83f4d879b9669e7b601055bcd507"
+        ],
+        "evidence_id": "changed:docs/conf.py:130-131:unresolved"
+      }
+    ],
+    "criteria": [],
+    "candidates_top5": [],
+    "semantic_run": null,
+    "frozen_jira_cutoff_keys": [
+      "AIRFLOW-6316"
+    ],
+    "collection_notes": [
+      "AIRFLOW-6316: cutoff text and state are snapshots; lifecycle history is incomplete",
+      "AIRFLOW-6316: semantic ranking unavailable without a historical version identity",
+      "Offline frozen evidence; status and membership depend on recorded sources.",
+      "no CODEOWNERS at base a6bc4165ff3d",
+      "no acceptance criteria found in the linked requirements",
+      "semantic ranker codet5p unavailable: disabled (bm25_only)",
+      "semantic ranker minilm unavailable: disabled (bm25_only)"
+    ]
+  }
+}

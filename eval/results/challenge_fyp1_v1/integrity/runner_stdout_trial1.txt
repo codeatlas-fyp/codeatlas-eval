@@ -1,0 +1,14 @@
+CH-01   failed error (ConfigError): Frozen case local repository is unavailable.  1071 ms
+CH-02   failed error (ConfigError): Frozen case local repository is unavailable.  1098 ms
+CH-03   failed error (ConfigError): Frozen case local repository is unavailable.  952 ms
+CH-06   failed error (ConfigError): Frozen case local repository is unavailable.  992 ms
+CH-08   failed error (ConfigError): Frozen case local repository is unavailable.  1019 ms
+CH-10   failed error (ConfigError): Frozen case local repository is unavailable.  988 ms
+CH-11   failed error (ConfigError): Frozen case local repository is unavailable.  1013 ms
+CH-13   failed error (ConfigError): Frozen case local repository is unavailable.  976 ms
+CH-14   failed error (ConfigError): Frozen case local repository is unavailable.  1094 ms
+CH-15   failed error (ConfigError): Frozen case local repository is unavailable.  1042 ms
+CH-16   failed error (ConfigError): Frozen case local repository is unavailable.  1112 ms
+CH-17   failed error (ConfigError): Frozen case local repository is unavailable.  957 ms
+CH-18-R failed error (ConfigError): Frozen case local repository is unavailable.  1051 ms
+exit=0
