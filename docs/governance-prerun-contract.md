@@ -65,3 +65,20 @@ The sidecar is byte-sensitive: exact-byte LF evaluator checkouts remain required
 for the unchanged mandatory exclusion guard. No policy-hash allowances or guard
 constants are broadened. No labels, reference/case/policy/packet/cohort bytes are
 changed by this PR.
+
+
+## Independently pinned final-manifest bytes
+
+Normal scoring additionally requires `--release-manifest-sha256 <SHA-256>`,
+provided independently just like `--config-sha256`. Preserve the manifest hash
+returned by the metadata sealing step in the reviewed external run record; do
+not derive the expected pin from an untrusted manifest at scoring time. Before
+JSON parsing or any field comparison, the unchanged `pinned_file` guard checks
+raw `release-manifest.json` bytes against this expected hash. Missing, malformed,
+wrong pins and even whitespace-only changes refuse with nonzero exit before
+label comparison. The manifest never contains its own hash. The accepted raw
+manifest hash remains recorded in the scoring result. `--seal-records` remains
+metadata-only and needs neither the manifest pin nor scoring approval.
+
+Six additional subprocess-level synthetic CLI tests cover whitespace tampering,
+missing/wrong/malformed pins, correct-pin acceptance, and unchanged sealing.

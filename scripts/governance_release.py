@@ -302,6 +302,10 @@ def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__)
     a.add_argument("--config", type=Path, required=True)
     a.add_argument("--config-sha256", required=True)
+    a.add_argument(
+        "--release-manifest-sha256",
+        help="Required for scoring: independently supplied SHA-256 of raw release-manifest.json bytes",
+    )
     a.add_argument("--definitions", type=Path, required=True)
     a.add_argument("--cohort", type=Path, required=True)
     a.add_argument("--original18", type=Path, required=True)
@@ -376,7 +380,11 @@ def main(argv=None):
             print("D7 SEALED (metadata only):", manifest_sha)
             return 0
         release_identity = prerun.verify_records(
-            config, args.config_sha256, args.records, binding_metadata
+            config,
+            args.config_sha256,
+            args.records,
+            binding_metadata,
+            args.release_manifest_sha256,
         )
         result = score_release(
             args.cases,

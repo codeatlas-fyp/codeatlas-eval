@@ -3,6 +3,8 @@
 import copy
 import hashlib
 import json
+import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -134,7 +136,9 @@ def seal(synthetic):
 
 def verify(synthetic):
     root, _, _, _, _, _, config, metadata = synthetic
-    return p.verify_records(config, "f" * 64, root, metadata)
+    manifest = root / "release-manifest.json"
+    expected = b.sha(manifest.read_bytes()) if manifest.exists() else "0" * 64
+    return p.verify_records(config, "f" * 64, root, metadata, expected)
 
 
 def test_valid_sidecar_is_hashed_in_final_manifest_and_mask_bound(synthetic):
@@ -274,7 +278,9 @@ def test_cli_refuses_missing_unbound_or_mismatched_sidecar_nonzero(
         b,
         "pinned_file",
         lambda path, expected: (
-            real_pinned(path, expected) if path.name == "d7-sidecar.json" else b""
+            real_pinned(path, expected)
+            if path.name in {"d7-sidecar.json", "release-manifest.json"}
+            else b""
         ),
     )
     monkeypatch.setattr(b, "bind_inputs", lambda *a: (refs, masks, metadata))
@@ -320,6 +326,9 @@ def test_cli_refuses_missing_unbound_or_mismatched_sidecar_nonzero(
             else root / name
         )
         args += ["--" + name, str(value)]
+    manifest = root / "release-manifest.json"
+    expected = b.sha(manifest.read_bytes()) if manifest.exists() else "0" * 64
+    args += ["--release-manifest-sha256", expected]
     assert g.main(args) != 0
     assert not (root / "out").exists()
 
@@ -378,3 +387,92 @@ def test_cli_seals_metadata_without_scoring_or_approval(synthetic, monkeypatch):
     # Direct verification uses the actual hash guard, restored after the CLI stub.
     assert (root / "release-manifest.json").is_file()
     assert not (root / "out").exists()
+
+
+@pytest.mark.parametrize(
+    "mode", ["whitespace", "missing", "wrong", "malformed", "correct", "seal"]
+)
+def test_final_manifest_pin_real_process_exit(tmp_path, mode):
+    # A separate OS process exercises the real CLI error return and sidecar pins.
+    # Only upstream synthetic prerequisites and the comparison function are mocked.
+    code = r"""
+import sys
+from pathlib import Path
+import pytest
+import codeatlas, governance_binding
+print('codeatlas.__file__='+codeatlas.__file__,flush=True)
+print('governance_binding.__file__='+governance_binding.__file__,flush=True)
+assert Path(codeatlas.__file__).is_relative_to(Path(sys.argv[3]))
+assert Path(governance_binding.__file__).is_relative_to(Path(sys.argv[4]))
+import test_governance_prerun as t
+import governance_release as g
+import governance_prerun as p
+import governance_binding as b
+root=Path(sys.argv[1]);mode=sys.argv[2]
+x=t.synthetic.__wrapped__(root)
+_,ids,_,refs,masks,checked,config,metadata=x
+config['cases_root']=str(root/'cases')
+config['scoring_definitions_sha256']=g.DEFINITIONS_SHA256
+cp=root/'config.json';t.dump(cp,config);ch=b.sha(cp.read_bytes())
+if mode!='seal':p.seal_records(config,ch,root,metadata)
+manifest=root/'release-manifest.json'
+expected=b.sha(manifest.read_bytes()) if manifest.exists() else None
+if mode=='whitespace':manifest.write_bytes(manifest.read_bytes()+b' \n')
+if mode=='wrong':expected='0'*64
+if mode=='malformed':expected='invalid'
+args=['--config',str(cp),'--config-sha256',ch]
+if mode=='seal':args+=['--seal-records']
+else:args+=['--approval',str(root/'mocked-approval-not-created')]
+if mode not in {'missing','seal'}:args+=['--release-manifest-sha256',expected]
+for name in ['definitions','cohort','original18','records','cases','scope','out','reference-manifest','packet-manifest']:
+    value=root if name=='records' else root/'cases' if name=='cases' else root/name
+    args+=['--'+name,str(value)]
+real_pin=b.pinned_file;real_read=Path.read_text
+with pytest.MonkeyPatch.context() as m:
+    m.setattr(g,'digest',lambda path:ch if path==cp else g.DEFINITIONS_SHA256)
+    m.setattr(g.subprocess,'check_output',lambda *a,**k:config['eval_candidate_sha'])
+    m.setattr(g,'cohort',lambda path:ids)
+    m.setattr(g,'validate_records',lambda *a:(checked,[]))
+    m.setattr(b,'pinned_file',lambda path,expected:real_pin(path,expected) if path.name in {'d7-sidecar.json','release-manifest.json'} else b'')
+    m.setattr(b,'bind_inputs',lambda *a:(refs,masks,metadata))
+    m.setattr(Path,'read_text',lambda self,*a,**k:config['candidate_sha'] if self==root/'mocked-approval-not-created' else real_read(self,*a,**k))
+    def comparison(*a,**k):
+        (root/'comparison-reached').write_text('synthetic stub',encoding='utf-8')
+        return {'synthetic_only':True}
+    m.setattr(g,'score_release',comparison)
+    result=g.main(args)
+raise SystemExit(result)
+"""
+    env = os.environ.copy()
+    application = Path(__import__("codeatlas").__file__).resolve().parents[2]
+    evaluator = Path(__file__).resolve().parents[1]
+    env["PYTHONPATH"] = os.pathsep.join(
+        [str(application / "src"), str(evaluator / "scripts"), str(evaluator / "tests")]
+    )
+    process = subprocess.run(
+        [
+            sys.executable,
+            "-B",
+            "-c",
+            code,
+            str(tmp_path),
+            mode,
+            str(application),
+            str(evaluator),
+        ],
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if mode in {"whitespace", "missing", "wrong", "malformed"}:
+        assert process.returncode != 0, process.stdout + process.stderr
+        assert "REFUSED:" in process.stdout, process.stdout + process.stderr
+        assert not (tmp_path / "comparison-reached").exists()
+        assert not (tmp_path / "out").exists()
+    else:
+        assert process.returncode == 0, process.stdout + process.stderr
+        assert (tmp_path / "comparison-reached").exists() == (mode == "correct")
+        if mode == "seal":
+            assert (tmp_path / "release-manifest.json").exists()
+            assert not (tmp_path / "out").exists()

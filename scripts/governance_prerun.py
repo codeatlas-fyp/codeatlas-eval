@@ -88,11 +88,12 @@ def seal_records(config, config_sha256, records, metadata):
     return binding.sha(manifest.read_bytes())
 
 
-def verify_records(config, config_sha256, records, metadata):
+def verify_records(config, config_sha256, records, metadata, expected_manifest_sha256):
     """Recompute context; never trust a self-declared successful check."""
     expected = context(config, config_sha256, records, metadata)
     manifest_path = records / "release-manifest.json"
-    manifest = json.loads(manifest_path.read_bytes())
+    manifest_raw = binding.pinned_file(manifest_path, expected_manifest_sha256)
+    manifest = json.loads(manifest_raw)
     if manifest.get("version") != MANIFEST_VERSION:
         raise binding.BindingError("D7 release manifest version mismatch")
     descriptor = manifest.get("d7_sidecar", {})
@@ -109,7 +110,7 @@ def verify_records(config, config_sha256, records, metadata):
     }:
         raise binding.BindingError("D7 final manifest identity/binding mismatch")
     return {
-        "release_manifest_sha256": binding.sha(manifest_path.read_bytes()),
+        "release_manifest_sha256": binding.sha(manifest_raw),
         "d7_sidecar_sha256": binding.sha(raw),
         "metric_eligibility_version": MASK_VERSION,
         "metric_eligibility_sha256": MASK_SHA256,
