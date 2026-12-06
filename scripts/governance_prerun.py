@@ -32,14 +32,7 @@ def exclusion(case_id, metric):
     return item.get("reason", "") if metric in item.get("metrics", []) else ""
 
 
-def record_hashes(records, ids):
-    paths = {p.parent.name: p for p in (records / "cases").glob("*/run.json")}
-    if set(paths) != set(ids):
-        raise binding.BindingError("D7 record membership mismatch")
-    return {cid: binding.sha(paths[cid].read_bytes()) for cid in sorted(ids)}
-
-
-def context(config, config_sha256, records, metadata):
+def context(config, config_sha256, record_sha256, metadata):
     for field in ("candidate_sha", "eval_candidate_sha"):
         if not re.fullmatch(r"[0-9a-f]{40}", config.get(field, "")):
             raise binding.BindingError("D7 exact merged revisions required")
@@ -48,6 +41,8 @@ def context(config, config_sha256, records, metadata):
     ids = config["case_ids"]
     if not ids or len(ids) != len(set(ids)) or set(config["policy_hashes"]) != set(ids):
         raise binding.BindingError("D7 cohort/policy membership mismatch")
+    if set(record_sha256) != set(ids):
+        raise binding.BindingError("D7 record membership mismatch")
     policies = metadata.get("policy_bindings", [])
     if len(policies) != len(ids) or {p["case_id"] for p in policies} != set(ids):
         raise binding.BindingError("D7 verified policy bindings required")
@@ -62,14 +57,14 @@ def context(config, config_sha256, records, metadata):
         "policy_hashes": config["policy_hashes"],
         "policy_bindings": policies,
         "metric_eligibility": {"version": MASK_VERSION, "sha256": MASK_SHA256},
-        "record_sha256": record_hashes(records, ids),
+        "record_sha256": record_sha256,
         "input_bindings": metadata,
     }
 
 
-def seal_records(config, config_sha256, records, metadata):
+def seal_records(config, config_sha256, records, metadata, record_sha256):
     """Metadata-only finalisation after collection and a fresh bind_inputs check."""
-    expected = context(config, config_sha256, records, metadata)
+    expected = context(config, config_sha256, record_sha256, metadata)
     sidecar = records / "d7-sidecar.json"
     manifest = records / "release-manifest.json"
     if sidecar.exists() or manifest.exists():
@@ -88,9 +83,11 @@ def seal_records(config, config_sha256, records, metadata):
     return binding.sha(manifest.read_bytes())
 
 
-def verify_records(config, config_sha256, records, metadata, expected_manifest_sha256):
+def verify_records(
+    config, config_sha256, records, metadata, expected_manifest_sha256, record_sha256
+):
     """Recompute context; never trust a self-declared successful check."""
-    expected = context(config, config_sha256, records, metadata)
+    expected = context(config, config_sha256, record_sha256, metadata)
     manifest_path = records / "release-manifest.json"
     manifest_raw = binding.pinned_file(manifest_path, expected_manifest_sha256)
     manifest = json.loads(manifest_raw)

@@ -42,7 +42,7 @@ def cohort(path):
     return ids
 
 
-def validate_records(config, records, ids):
+def validate_records(config, records, ids, *, record_sha256=None):
     if set(ids) != set(config["case_ids"]):
         raise InvalidRelease("cohort/config membership differs")
     if config.get("scoring_definitions_sha256") != DEFINITIONS_SHA256:
@@ -58,7 +58,10 @@ def validate_records(config, records, ids):
     checked = {}
     problems = []
     for cid in ids:
-        run = json.loads(found[cid].read_text(encoding="utf-8"))
+        raw = found[cid].read_bytes()
+        if record_sha256 is not None:
+            record_sha256[cid] = binding.sha(raw)
+        run = json.loads(raw.decode("utf-8"))
         error = ""
         if run.get("case_id") != cid:
             error = "case identity mismatch"
@@ -354,7 +357,10 @@ def main(argv=None):
         if Path(config["cases_root"]).resolve() != args.cases.resolve():
             raise InvalidRelease("case input root mismatch")
         ids = cohort(args.cohort)
-        checked, problems = validate_records(config, args.records, ids)
+        record_sha256 = {}
+        checked, problems = validate_records(
+            config, args.records, ids, record_sha256=record_sha256
+        )
         # Bind exact input bytes before parsing reference decisions.
         reference_bytes, packet_masks, binding_metadata = binding.bind_inputs(
             config,
@@ -375,7 +381,11 @@ def main(argv=None):
             if problems:
                 raise InvalidRelease("invalid run identities cannot be sealed")
             manifest_sha = prerun.seal_records(
-                config, args.config_sha256, args.records, binding_metadata
+                config,
+                args.config_sha256,
+                args.records,
+                binding_metadata,
+                record_sha256,
             )
             print("D7 SEALED (metadata only):", manifest_sha)
             return 0
@@ -385,6 +395,7 @@ def main(argv=None):
             args.records,
             binding_metadata,
             args.release_manifest_sha256,
+            record_sha256,
         )
         result = score_release(
             args.cases,

@@ -59,6 +59,7 @@ def synthetic(tmp_path):
     }
     config = {
         "case_ids": ids,
+        "scoring_definitions_sha256": g.DEFINITIONS_SHA256,
         "candidate_sha": "a" * 40,
         "eval_candidate_sha": "b" * 40,
         "policy_hashes": {cid: "c" * 64 for cid in ids},
@@ -129,16 +130,26 @@ def test_unmasked_comparisons_unchanged_and_failed_runs_stay_in_denominator(synt
     assert result["views"]["full_cohort"]["per_rule"]["C9"]["no_result"] == 1
 
 
+def snapshot_hashes(config, root):
+    hashes = {}
+    g.validate_records(config, root, config["case_ids"], record_sha256=hashes)
+    return hashes
+
+
 def seal(synthetic):
     root, _, _, _, _, _, config, metadata = synthetic
-    return p.seal_records(config, "f" * 64, root, metadata)
+    return p.seal_records(
+        config, "f" * 64, root, metadata, snapshot_hashes(config, root)
+    )
 
 
 def verify(synthetic):
     root, _, _, _, _, _, config, metadata = synthetic
     manifest = root / "release-manifest.json"
     expected = b.sha(manifest.read_bytes()) if manifest.exists() else "0" * 64
-    return p.verify_records(config, "f" * 64, root, metadata, expected)
+    return p.verify_records(
+        config, "f" * 64, root, metadata, expected, snapshot_hashes(config, root)
+    )
 
 
 def test_valid_sidecar_is_hashed_in_final_manifest_and_mask_bound(synthetic):
@@ -246,13 +257,13 @@ def test_sealing_never_overwrites_evidence(synthetic):
 def test_cli_refuses_missing_unbound_or_mismatched_sidecar_nonzero(
     synthetic, monkeypatch, artifact
 ):
-    root, ids, _, refs, masks, checked, config, metadata = synthetic
+    root, ids, _, refs, masks, _checked, config, metadata = synthetic
     config["scoring_definitions_sha256"] = g.DEFINITIONS_SHA256
     config["cases_root"] = str(root / "cases")
     config_path = root / "config.json"
     dump(config_path, config)
     config_sha = b.sha(config_path.read_bytes())
-    p.seal_records(config, config_sha, root, metadata)
+    p.seal_records(config, config_sha, root, metadata, snapshot_hashes(config, root))
     if artifact in ["d7-sidecar.json", "release-manifest.json"]:
         (root / artifact).unlink()
     else:
@@ -272,7 +283,6 @@ def test_cli_refuses_missing_unbound_or_mismatched_sidecar_nonzero(
         g.subprocess, "check_output", lambda *a, **k: config["eval_candidate_sha"]
     )
     monkeypatch.setattr(g, "cohort", lambda path: ids)
-    monkeypatch.setattr(g, "validate_records", lambda *a: (checked, []))
     real_pinned = b.pinned_file
     monkeypatch.setattr(
         b,
@@ -334,7 +344,7 @@ def test_cli_refuses_missing_unbound_or_mismatched_sidecar_nonzero(
 
 
 def test_cli_seals_metadata_without_scoring_or_approval(synthetic, monkeypatch):
-    root, ids, _, refs, masks, checked, config, metadata = synthetic
+    root, ids, _, refs, masks, _checked, config, metadata = synthetic
     config["cases_root"] = str(root / "cases")
     config["scoring_definitions_sha256"] = g.DEFINITIONS_SHA256
     config_path = root / "config.json"
@@ -349,7 +359,6 @@ def test_cli_seals_metadata_without_scoring_or_approval(synthetic, monkeypatch):
         g.subprocess, "check_output", lambda *a, **k: config["eval_candidate_sha"]
     )
     monkeypatch.setattr(g, "cohort", lambda path: ids)
-    monkeypatch.setattr(g, "validate_records", lambda *a: (checked, []))
     monkeypatch.setattr(b, "pinned_file", lambda *a: b"")
     monkeypatch.setattr(b, "bind_inputs", lambda *a: (refs, masks, metadata))
     monkeypatch.setattr(
@@ -390,12 +399,25 @@ def test_cli_seals_metadata_without_scoring_or_approval(synthetic, monkeypatch):
 
 
 @pytest.mark.parametrize(
-    "mode", ["whitespace", "missing", "wrong", "malformed", "correct", "seal"]
+    "mode",
+    [
+        "whitespace",
+        "missing",
+        "wrong",
+        "malformed",
+        "correct",
+        "seal",
+        "sidecar-identity",
+        "record-bytes",
+        "sidecar-bytes",
+        "record-snapshot",
+    ],
 )
 def test_final_manifest_pin_real_process_exit(tmp_path, mode):
     # A separate OS process exercises the real CLI error return and sidecar pins.
     # Only upstream synthetic prerequisites and the comparison function are mocked.
     code = r"""
+import json
 import sys
 from pathlib import Path
 import pytest
@@ -414,10 +436,22 @@ _,ids,_,refs,masks,checked,config,metadata=x
 config['cases_root']=str(root/'cases')
 config['scoring_definitions_sha256']=g.DEFINITIONS_SHA256
 cp=root/'config.json';t.dump(cp,config);ch=b.sha(cp.read_bytes())
-if mode!='seal':p.seal_records(config,ch,root,metadata)
+if mode!='seal':p.seal_records(config,ch,root,metadata,t.snapshot_hashes(config,root))
 manifest=root/'release-manifest.json'
 expected=b.sha(manifest.read_bytes()) if manifest.exists() else None
 if mode=='whitespace':manifest.write_bytes(manifest.read_bytes()+b' \n')
+sidecar=root/'d7-sidecar.json'
+record=root/'cases/SBX-00/run.json'
+if mode=='sidecar-identity':
+    identity=json.loads(sidecar.read_bytes())
+    identity['merged_shas']['evaluator']='0'*40
+    t.dump(sidecar,identity)
+    doc=json.loads(manifest.read_bytes())
+    doc['d7_sidecar']['sha256']=b.sha(sidecar.read_bytes())
+    t.dump(manifest,doc)
+    expected=b.sha(manifest.read_bytes())
+if mode=='record-bytes':record.write_bytes(record.read_bytes()+b' ')
+if mode=='sidecar-bytes':sidecar.write_bytes(sidecar.read_bytes()+b' ')
 if mode=='wrong':expected='0'*64
 if mode=='malformed':expected='invalid'
 args=['--config',str(cp),'--config-sha256',ch]
@@ -432,7 +466,17 @@ with pytest.MonkeyPatch.context() as m:
     m.setattr(g,'digest',lambda path:ch if path==cp else g.DEFINITIONS_SHA256)
     m.setattr(g.subprocess,'check_output',lambda *a,**k:config['eval_candidate_sha'])
     m.setattr(g,'cohort',lambda path:ids)
-    m.setattr(g,'validate_records',lambda *a:(checked,[]))
+    if mode=='record-snapshot':
+        real_read_bytes=Path.read_bytes
+        altered=json.loads(real_read_bytes(record))
+        altered['verdict']['value']='FAIL'
+        reads=[]
+        def read_bytes(self):
+            if self==record:
+                reads.append(self)
+                if len(reads)==1:return p.canonical(altered)
+            return real_read_bytes(self)
+        m.setattr(Path,'read_bytes',read_bytes)
     m.setattr(b,'pinned_file',lambda path,expected:real_pin(path,expected) if path.name in {'d7-sidecar.json','release-manifest.json'} else b'')
     m.setattr(b,'bind_inputs',lambda *a:(refs,masks,metadata))
     m.setattr(Path,'read_text',lambda self,*a,**k:config['candidate_sha'] if self==root/'mocked-approval-not-created' else real_read(self,*a,**k))
@@ -441,6 +485,7 @@ with pytest.MonkeyPatch.context() as m:
         return {'synthetic_only':True}
     m.setattr(g,'score_release',comparison)
     result=g.main(args)
+    if mode=='record-snapshot':assert len(reads)==1
 raise SystemExit(result)
 """
     env = os.environ.copy()
@@ -465,9 +510,13 @@ raise SystemExit(result)
         text=True,
         check=False,
     )
-    if mode in {"whitespace", "missing", "wrong", "malformed"}:
+    if mode not in {"correct", "seal"}:
         assert process.returncode != 0, process.stdout + process.stderr
         assert "REFUSED:" in process.stdout, process.stdout + process.stderr
+        if mode in {"sidecar-identity", "record-bytes", "record-snapshot"}:
+            assert "D7 sidecar identity/binding mismatch" in process.stdout
+        if mode == "sidecar-bytes":
+            assert "pinned input hash mismatch: d7-sidecar.json" in process.stdout
         assert not (tmp_path / "comparison-reached").exists()
         assert not (tmp_path / "out").exists()
     else:
